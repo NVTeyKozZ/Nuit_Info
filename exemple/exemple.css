@@ -1,14 +1,45 @@
 body{
 	background-color: #7DCEDB;
+	display: grid;
+	grid-template-areas:
+		"menu_cont . . ."
+		"menu_cont article article ."
+		"menu_cont article article ."	
+		"menu_cont . . .";
+	grid-template-columns: 120px 1fr 1fr 120px;
+	grid-template-rows: 120px 1fr 1fr 120px;
+}
+
+.menu_cont {
+	grid-area: menu_cont;
+	height: 100%;
+	margin: 10px;
 }
 
 .menu {
 	display: none;
-	width: 10%;
 }
+
 .menu_button{
-	width: 10%;
-	background-color: white;
-	padding: 10px;
-	height : auto;
+	display: block;
+	background: none;
+	border-radius: 5px;
+	border: 2px solid black;
+	width: 100px;
+	padding: 8px;
+	font-size: 20px;
 }
+
+.menu_item {
+	list-style-type: none;
+}
+
+article {
+	grid-area: article;
+	margin: 20px;
+	padding: 18px;
+	border: 2px black solid;
+	border-radius: 15px;
+}
+
+
