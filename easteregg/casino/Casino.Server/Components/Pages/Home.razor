@@ -64,12 +64,23 @@
             {
                 <p>Carte actuelle : <strong>@Table.NomCarte(table.Carte)</strong></p>
             }
-            <label>Mise <input type="number" min="1" max="@Table.MiseMax" @bind="mise" /></label>
-            @foreach (var choix in actif.Choix)
+            @if (actif.Id == "duel")
+            {
+                <p>Jetons de l’IA : <strong>@table.JetonsIa</strong> · Votre carte : <strong>@Table.NomCarte(table.Duel.CarteJoueur)</strong></p>
+                @if (table.Duel.Phase != PhaseDuel.Fini)
+                {
+                    <p class="annonce" aria-live="polite">🤖 @table.Duel.Parole</p>
+                }
+            }
+            else
+            {
+                <label>Mise <input type="number" min="1" max="@Table.MiseMax" @bind="mise" /></label>
+            }
+            @foreach (var choix in table.ChoixPossibles)
             {
                 <button @onclick="() => Miser(choix)">@choix</button>
             }
-            @if (table.Jetons == 0)
+            @if (table.Jetons < table.Minimum && !(actif.Id == "duel" && table.Duel.Phase == PhaseDuel.Reponse))
             {
                 <button @onclick="table.Recharger">Recharger mes jetons fictifs</button>
             }
@@ -100,7 +111,7 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (table is null || !Godot.Disponible) return;
-        var etat = new { type = "casino", jeu = table.JeuActif?.Id ?? "", carte = table.Carte, resultat = table.Dernier };
+        var etat = new { type = "casino", jeu = table.JeuActif?.Id ?? "", carte = table.JeuActif?.Id == "duel" ? table.Duel.CarteJoueur : table.Carte, resultat = table.Dernier };
         var empreinte = $"{etat.jeu}/{etat.carte}/{etat.resultat?.Numero}";
         if (empreinte == envoye) return;
         envoye = empreinte;

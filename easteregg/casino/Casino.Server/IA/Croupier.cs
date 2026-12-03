@@ -53,9 +53,10 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
 
     private static readonly (string, string)[] Exemples =
     [
-        ("Bonjour !", """{"action": "discuter", "reponse": "Bonjour et bienvenue ! Roulette, machine à sous ou plus haut ou plus bas ?"}"""),
+        ("Bonjour !", """{"action": "discuter", "reponse": "Bonjour et bienvenue ! Roulette, machine à sous, cartes ou duel contre moi ?"}"""),
         ("on fait tourner la bille ?", """{"action": "lancer:roulette", "reponse": "Faites vos jeux !"}"""),
         ("j'ai envie de tirer des cartes", """{"action": "lancer:cartes", "reponse": "Je bats le paquet."}"""),
+        ("je te défie", """{"action": "lancer:duel", "reponse": "Défi accepté."}"""),
         ("mets-moi les rouleaux", """{"action": "lancer:machine", "reponse": "Les rouleaux sont prêts."}"""),
         ("quelles sont mes chances au rouge ?", """{"action": "discuter", "reponse": "18 cases sur 37, soit environ 49 %. Le zéro avantage la maison."}"""),
     ];
@@ -78,7 +79,7 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
             Jeu en cours : {{jeuActif?.Nom ?? "aucun"}}.
             Réponds en JSON {"action": ..., "reponse": ...}.
             Si le joueur demande à jouer à un jeu précis, action vaut "lancer:" suivi de son identifiant.
-            Sinon action vaut "discuter" ; s'il veut jouer sans préciser, propose les trois jeux.
+            Sinon action vaut "discuter" ; s'il veut jouer sans préciser, propose les jeux.
             """);
         // Quelques exemples : un petit modèle les suit bien mieux qu'une longue consigne.
         foreach (var (joueur, reponse) in Exemples)
@@ -123,7 +124,8 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
     }
 
     private static string? JeuCite(string m) =>
-        m.Contains("roulette") ? "roulette"
+        m.Contains("duel") || m.Contains("bluff") || m.Contains("contre toi") ? "duel"
+        : m.Contains("roulette") ? "roulette"
         : m.Contains("machine") || m.Contains("rouleaux") ? "machine"
         : m.Contains("carte") || m.Contains("plus haut") ? "cartes"
         : null;
@@ -131,7 +133,7 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
     private static string? DemandeExplicite(string message)
     {
         var m = message.ToLowerInvariant();
-        string[] envies = ["jouer", "lance", "je veux", "je voudrais", "envie", "démarre", "ouvre"];
+        string[] envies = ["jouer", "lance", "je veux", "je voudrais", "défie", "envie", "démarre", "ouvre"];
         return envies.Any(m.Contains) ? JeuCite(m) : null;
     }
 
@@ -140,7 +142,7 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
     {
         var id = JeuCite(message.ToLowerInvariant());
         return id is null
-            ? new("Je peux lancer la roulette, la machine à sous ou plus haut ou plus bas.", null, false)
+            ? new("Je peux lancer la roulette, la machine à sous, plus haut ou plus bas, ou un duel de bluff.", null, false)
             : new($"Très bien, voici : {Catalogue.Trouver(id)!.Nom}.", id, false);
     }
 

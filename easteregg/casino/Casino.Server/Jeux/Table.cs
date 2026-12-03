@@ -24,6 +24,15 @@ public class Table(string code)
     public Jeu? JeuActif { get; private set; }
     public int Carte { get; private set; } = Tirer(2, 15);
     public Resultat? Dernier { get; private set; }
+
+    /// <summary>La main en cours survit à un changement de jeu : on ne peut pas fuir une mauvaise carte.</summary>
+    public DuelBluff Duel { get; } = new();
+    public int JetonsIa { get; private set; } = JetonsDeDepart;
+
+    public IReadOnlyList<string> ChoixPossibles => JeuActif?.Id == "duel" ? Duel.Choix : JeuActif?.Choix ?? [];
+
+    /// <summary>Solde minimal pour continuer le jeu en cours.</summary>
+    public int Minimum => JeuActif?.Id == "duel" ? DuelBluff.Enjeu : 1;
     public DateTime Activite { get; private set; } = DateTime.UtcNow;
 
     /// <summary>Le joueur doit l'activer pour qu'une IA externe (MCP) puisse miser ses jetons.</summary>
@@ -48,10 +57,35 @@ public class Table(string code)
         {
             JeuActif = jeu;
             Dernier = null;
+            if (jeu.Id == "duel" && Duel.Phase == PhaseDuel.Fini) Duel.Distribuer();
             Activite = DateTime.UtcNow;
         }
         Change?.Invoke();
         return true;
+    }
+
+    private (Resultat?, string?) JouerDuel(string choix)
+    {
+        if (Duel.Phase != PhaseDuel.Reponse && Jetons < DuelBluff.Enjeu) return (null, $"Il faut au moins {DuelBluff.Enjeu} jetons pour une main.");
+        if (choix == "distribuer")
+        {
+            if (JetonsIa < DuelBluff.Enjeu) JetonsIa = JetonsDeDepart;
+            Dernier = null;
+        }
+        if (Duel.Jouer(choix) is not { } fin) return (null, null);
+        JetonsIa -= fin.Net;
+        var texte = fin.Texte + (fin.Net > 0 ? $" Gagné : +{fin.Net}." : fin.Net == 0 ? " Égalité." : $" Perdu : {fin.Net}.");
+        return (Enregistrer("duel", choix, Math.Abs(fin.Net), fin.Net, fin.Cartes, texte), null);
+    }
+
+    private Resultat Enregistrer(string jeu, string choix, int mise, int net, int[] tirage, string texte)
+    {
+        Jetons += net;
+        var resultat = new Resultat(++numero, jeu, choix, mise, net, tirage, texte);
+        Dernier = resultat;
+        historique.Insert(0, resultat);
+        if (historique.Count > 10) historique.RemoveAt(10);
+        return resultat;
     }
 
     /// <summary>Retour au menu.</summary>
@@ -67,58 +101,61 @@ public class Table(string code)
 
     public (Resultat? Resultat, string? Erreur) Miser(int mise, string? choix)
     {
-        Resultat resultat;
+        Resultat? resultat;
+        string? refus = null;
         lock (verrou)
         {
             if (JeuActif is not { } jeu) return (null, "Aucun jeu n'est lancé à cette table.");
-            if (choix is null || !jeu.Choix.Contains(choix)) return (null, $"Choix invalide. Choix possibles : {string.Join(", ", jeu.Choix)}.");
-            if (mise < 1 || mise > MiseMax) return (null, $"La mise doit être comprise entre 1 et {MiseMax}.");
-            if (mise > Jetons) return (null, $"Solde insuffisant : {Jetons} jeton(s).");
-
-            int net;
-            int[] tirage;
-            string texte;
-            switch (jeu.Id)
+            if (choix is null || !ChoixPossibles.Contains(choix)) return (null, $"Choix invalide. Choix possibles : {string.Join(", ", ChoixPossibles)}.");
+            if (jeu.Id == "duel") (resultat, refus) = JouerDuel(choix);
+            else
             {
-                case "roulette":
-                {
-                    var n = Tirer(0, 37);
-                    var couleur = n == 0 ? "vert" : Rouges.Contains(n) ? "rouge" : "noir";
-                    net = couleur != choix ? -mise : choix == "vert" ? mise * 35 : mise;
-                    tirage = [n];
-                    texte = $"La bille tombe sur le {n} {couleur}.";
-                    break;
-                }
-                case "machine":
-                {
-                    tirage = [Tirer(0, Symboles.Length), Tirer(0, Symboles.Length), Tirer(0, Symboles.Length)];
-                    var differents = tirage.Distinct().Count();
-                    net = differents == 1 ? mise * 10 : differents == 2 ? 0 : -mise;
-                    texte = $"Les rouleaux affichent {string.Join(" ", tirage.Select(i => Symboles[i]))}.";
-                    break;
-                }
-                default:
-                {
-                    var avant = Carte;
-                    var gagnantes = choix == "haut" ? 14 - avant : avant - 2;
-                    if (gagnantes == 0) return (null, "Ce pari ne peut pas gagner avec cette carte.");
-                    var apres = Tirer(2, 15);
-                    var gagne = choix == "haut" ? apres > avant : apres < avant;
-                    // Retour moyen de 95 % : le paiement est inversement proportionnel à la probabilité.
-                    net = gagne ? Math.Max(0, (int)(mise * 13 * 0.95 / gagnantes) - mise) : -mise;
-                    Carte = apres;
-                    tirage = [avant, apres];
-                    texte = $"{NomCarte(avant)}, puis {NomCarte(apres)}.";
-                    break;
-                }
-            }
+                if (mise < 1 || mise > MiseMax) return (null, $"La mise doit être comprise entre 1 et {MiseMax}.");
+                if (mise > Jetons) return (null, $"Solde insuffisant : {Jetons} jeton(s).");
 
-            Jetons += net;
-            texte += net > 0 ? $" Gagné : +{net}." : net == 0 ? " Mise remboursée." : $" Perdu : {net}.";
-            resultat = new Resultat(++numero, jeu.Id, choix, mise, net, tirage, texte);
-            Dernier = resultat;
-            historique.Insert(0, resultat);
-            if (historique.Count > 10) historique.RemoveAt(10);
+                int net;
+                int[] tirage;
+                string texte;
+                switch (jeu.Id)
+                {
+                    case "roulette":
+                    {
+                        var n = Tirer(0, 37);
+                        var couleur = n == 0 ? "vert" : Rouges.Contains(n) ? "rouge" : "noir";
+                        net = couleur != choix ? -mise : choix == "vert" ? mise * 35 : mise;
+                        tirage = [n];
+                        texte = $"La bille tombe sur le {n} {couleur}.";
+                        break;
+                    }
+                    case "machine":
+                    {
+                        tirage = [Tirer(0, Symboles.Length), Tirer(0, Symboles.Length), Tirer(0, Symboles.Length)];
+                        var differents = tirage.Distinct().Count();
+                        net = differents == 1 ? mise * 10 : differents == 2 ? 0 : -mise;
+                        texte = $"Les rouleaux affichent {string.Join(" ", tirage.Select(i => Symboles[i]))}.";
+                        break;
+                    }
+                    default:
+                    {
+                        var avant = Carte;
+                        var gagnantes = choix == "haut" ? 14 - avant : avant - 2;
+                        if (gagnantes == 0) return (null, "Ce pari ne peut pas gagner avec cette carte.");
+                        var apres = Tirer(2, 15);
+                        var gagne = choix == "haut" ? apres > avant : apres < avant;
+                        // Retour moyen de 95 % : le paiement est inversement proportionnel à la probabilité.
+                        net = gagne ? Math.Max(0, (int)(mise * 13 * 0.95 / gagnantes) - mise) : -mise;
+                        Carte = apres;
+                        tirage = [avant, apres];
+                        texte = $"{NomCarte(avant)}, puis {NomCarte(apres)}.";
+                        break;
+                    }
+                }
+
+                texte += net > 0 ? $" Gagné : +{net}." : net == 0 ? " Mise remboursée." : $" Perdu : {net}.";
+                resultat = Enregistrer(jeu.Id, choix, mise, net, tirage, texte);
+                refus = null;
+            }
+            if (refus is not null) return (null, refus);
             Activite = DateTime.UtcNow;
         }
         Change?.Invoke();
@@ -141,7 +178,7 @@ public class Table(string code)
     {
         lock (verrou)
         {
-            if (Jetons > 0) return;
+            if (Jetons >= Minimum) return;
             Jetons = JetonsDeDepart;
         }
         Change?.Invoke();

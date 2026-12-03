@@ -46,7 +46,7 @@ public class OutilsCasino(Tables tables, Articles articles)
     [Description("Affiche un jeu sur la page du joueur. Ne mise aucun jeton.")]
     public object LancerJeu(
         [Description("Code de la table")] string code,
-        [Description("Identifiant donné par lister_jeux : roulette, machine ou cartes")] string jeu)
+        [Description("Identifiant donné par lister_jeux : roulette, machine, cartes ou duel")] string jeu)
     {
         var table = Trouver(code);
         if (!table.Lancer(jeu)) throw new McpException("Jeu inconnu. Utilisez lister_jeux.");
@@ -55,11 +55,11 @@ public class OutilsCasino(Tables tables, Articles articles)
     }
 
     [McpServerTool(Name = "miser", Destructive = true)]
-    [Description("Mise des jetons fictifs sur le jeu en cours et tire le résultat. Irréversible. Le joueur doit avoir coché l'autorisation sur sa page.")]
+    [Description("Mise des jetons fictifs sur le jeu en cours et tire le résultat. Pour le duel, la valeur de mise est ignorée et choix vient de choixPossibles. Irréversible. Le joueur doit avoir coché l'autorisation sur sa page.")]
     public object Miser(
         [Description("Code de la table")] string code,
         [Description("Nombre de jetons, de 1 à 25")] int mise,
-        [Description("Un des choix du jeu en cours, voir lister_jeux")] string choix)
+        [Description("Un des choixPossibles donnés par etat_table")] string choix)
     {
         var table = Trouver(code);
         if (!table.MiseIaAutorisee)
@@ -68,8 +68,8 @@ public class OutilsCasino(Tables tables, Articles articles)
             throw new McpException("Le joueur n'a pas autorisé les mises par une IA. Demandez-lui de cocher la case sur sa page.");
         }
         var (resultat, erreur) = table.Miser(mise, choix);
-        if (resultat is null) throw new McpException(erreur!);
-        table.Annoncer($"Une IA a misé {mise} sur « {choix} ». {resultat.Texte}");
+        if (erreur is not null) throw new McpException(erreur);
+        table.Annoncer($"Une IA a joué « {choix} ». {resultat?.Texte ?? table.Duel.Parole}");
         return new { resultat, table = Etat(table) };
     }
 
@@ -80,7 +80,9 @@ public class OutilsCasino(Tables tables, Articles articles)
         code = t.Code,
         jetons = t.Jetons,
         jeu = t.JeuActif,
-        carteVisible = t.JeuActif?.Id == "cartes" ? Table.NomCarte(t.Carte) : null,
+        choixPossibles = t.ChoixPossibles,
+        carteVisible = t.JeuActif?.Id switch { "cartes" => Table.NomCarte(t.Carte), "duel" => Table.NomCarte(t.Duel.CarteJoueur), _ => null },
+        paroleAdversaire = t.JeuActif?.Id == "duel" ? t.Duel.Parole : null,
         miseParIaAutorisee = t.MiseIaAutorisee,
         derniersResultats = t.Historique,
     };

@@ -49,4 +49,26 @@ public abstract partial class Jeu : Node2D
             : ($"{Net} jetons", new Color("ff7b6b"));
         Texte(texte, new Vector2(320, 338), 26, couleur);
     }
+
+    /// <summary>Valeur 0 : dos de la carte.</summary>
+    protected void DessinerCarte(Vector2 centre, int valeur, float largeur)
+    {
+        DrawSetTransform(centre, 0, new Vector2(Mathf.Max(largeur, 0.02f), 1));
+        var cadre = new Rect2(-65, -95, 130, 190);
+        if (valeur == 0)
+        {
+            DrawRect(cadre, new Color("c0392b"));
+            DrawRect(cadre.Grow(-10), new Color("f1c40f"), false, 3);
+            Texte("?", Vector2.Zero, 70, new Color("f5f0e1"));
+        }
+        else
+        {
+            var nom = valeur switch { 11 => "V", 12 => "D", 13 => "R", 14 => "A", _ => valeur.ToString() };
+            DrawRect(cadre, new Color("f5f0e1"));
+            Texte(nom, Vector2.Zero, 72, new Color("17202a"));
+            Texte(nom, new Vector2(-42, -70), 22, new Color("17202a"));
+            Texte(nom, new Vector2(42, 70), 22, new Color("17202a"));
+        }
+        DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+    }
 }

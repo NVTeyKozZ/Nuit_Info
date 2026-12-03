@@ -17,7 +17,7 @@ Les jeux se choisissent dans le menu déroulant ou en le demandant au croupier.
 
 ## Jeux Godot
 
-Trois scènes 2D (`CasinoGodot/`, C#), exportées pour le navigateur par [2dog](https://2dog.dev) et
+Quatre scènes 2D (`CasinoGodot/`, C#), exportées pour le navigateur par [2dog](https://2dog.dev) et
 affichées dans la page. Le serveur tire les résultats, Godot les anime. À construire avant de lancer le serveur :
 
     dotnet workload install wasm-tools
@@ -31,6 +31,13 @@ Qwen2.5 1.5B exécuté sur CPU par LLamaSharp. Une grammaire GBNF l'oblige à r�
 avec une action prise dans la liste des jeux. Si le modèle manque une demande explicite,
 une détection par mots-clés prend le relais. Le croupier mise à la demande (« mise 5 sur rouge ») seulement si la case d'autorisation est cochée.
 L'ordre de mise est reconnu par une règle fixe, pas par le modèle : montant et choix viennent du joueur.
+
+## Duel de bluff contre l'IA
+
+Une carte chacun, la plus haute gagne. Entrée 2 jetons ; une mise porte l'enjeu à 7, l'adversaire suit ou se couche.
+L'adversaire est un algorithme (`Casino.Server/Jeux/Duel.cs`), pas le modèle de langage : il estime la fréquence
+à laquelle vous misez ou vous couchez selon la force de votre carte, puis choisit le coup au meilleur gain moyen,
+avec un peu de hasard. Il ne voit jamais votre carte pendant la main.
 
 ## MCP (transport HTTP)
 
