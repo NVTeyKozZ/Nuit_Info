@@ -1,0 +1,38 @@
+{
+  "id": 13,
+  "nom": "LIMINA",
+  "description": "Dispositif de translation liminale censé offrir un espace de vie infini. Il ouvre une porte vers un niveau où le temps et la géométrie ne sont plus fiables.",
+  "annee_creation": "2043 / 1987 / 20▒▒",
+  "lieu": "Osaka, Japon / Niveau 0 / introuvable",
+  "createur": "Hanamori Spatial Labs (société fondée en 2051)",
+  "domaine": "Architecture / Physique de l'espace",
+  "probleme_resolu": "Manque de logements et d'espace dans les villes surpeuplées.",
+  "impact": "Révolution annoncée de l'habitat humain. Aucun retour enregistré.",
+  "risques_ethiques": "Disparition de personnes, impossibilité de vérifier ce qui se trouve de l'autre côté, absence de sortie garantie.",
+  "easter_egg": {
+    "declencheur": "Cliquer sur l'image de la porte en bas de la page HTML.",
+    "resultat": "Une fenêtre s'ouvre avec l'embed d'un nouveau site décrivant les Backrooms.",
+    "incoherences_volontaires": [
+      "Invention numéro 13 alors que la liste en contient 12.",
+      "Trois années de création différentes qui se remplacent à l'écran (2043, 1987, 20▒▒).",
+      "Trois lieux contradictoires : Osaka, Niveau 0, introuvable.",
+      "Société créatrice fondée en 2051, soit huit ans après l'invention.",
+      "Impact « révolutionnaire » mais « aucun retour enregistré ».",
+      "Pagination « 13 / 12 » et code d'erreur 404 en pied de page.",
+      "Le texte affirme qu'il n'y a pas de porte, alors qu'une porte apparaît sur la page.",
+      "La porte est la seule chose qui ne bourdonne pas et qui n'est pas jaune."
+    ],
+    "site_embarque": {
+      "titre": "Encyclopédie des Backrooms",
+      "adresse_fictive": "backrooms://niveau-0/encyclopedie",
+      "sections": [
+        "Origine",
+        "Niveau 0",
+        "Autres niveaux",
+        "Entités",
+        "Survivre",
+        "Retour à la réalité"
+      ]
+    }
+  }
+}

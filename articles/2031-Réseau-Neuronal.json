@@ -1,11 +1,10 @@
 {
   "nom": "Noosphère",
   "description": "Internet relié directement au cerveau par une interface non invasive.",
-  "annee_creation": 2031,
-  "lieu": "Genève, Suisse",
+  "date": "2031-04-16",
+  "image" : "lien.com/image.jpg",
+  "lieu": [ "Genève", "Suisse" ],
   "createur": "Consortium Neuralink–CERN",
-  "domaine": "Numérique / Neurosciences",
-  "probleme_resolu": "Accès lent et limité à l'information et au savoir.",
-  "impact": "Accès instantané au savoir, fin de la barrière de la langue.",
-  "risques_ethiques": "Protection de la vie privée mentale, dépendance, inégalités d'accès."
+  "domaine": [ "Numérique", "Neurosciences" ],
+  "tags": [ "noosphère", "neuralink", "cerveau" ]
 }
