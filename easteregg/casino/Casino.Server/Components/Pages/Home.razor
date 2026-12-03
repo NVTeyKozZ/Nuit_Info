@@ -1,0 +1,19 @@
+@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Casino</PageTitle>
+
+<h1>Le Croupier</h1>
+<p>Le serveur Blazor fonctionne.</p>
+
+<button @onclick="Miser">Miser un jeton</button>
+<p>Jetons : @jetons</p>
+
+@code {
+    private int jetons = 10;
+
+    private void Miser()
+    {
+        if (jetons > 0) jetons--;
+    }
+}
