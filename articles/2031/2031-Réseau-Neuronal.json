@@ -1,10 +1,8 @@
 {
-  "nom": "Noosphère",
+  "titre": "Noosphère",
+  "image" : "2031.png",
   "description": "Internet relié directement au cerveau par une interface non invasive.",
   "date": "2031-04-16",
-  "image" : "lien.com/image.jpg",
-  "lieu": [ "Genève", "Suisse" ],
-  "createur": "Consortium Neuralink–CERN",
-  "domaine": [ "Numérique", "Neurosciences" ],
-  "tags": [ "noosphère", "neuralink", "cerveau" ]
+  "tags": [ "noosphère", "neuralink", "cerveau" ],
+  "credit" : [ "Image de Neoosphère générée par IA"]
 }
