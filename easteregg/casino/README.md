@@ -29,7 +29,8 @@ Sans cette construction, la page fonctionne en mode texte.
 
 Qwen2.5 1.5B exécuté sur CPU par LLamaSharp. Une grammaire GBNF l'oblige à répondre en JSON
 avec une action prise dans la liste des jeux. Si le modèle manque une demande explicite,
-une détection par mots-clés prend le relais. Le croupier ne peut ni miser ni modifier les jetons.
+une détection par mots-clés prend le relais. Le croupier mise à la demande (« mise 5 sur rouge ») seulement si la case d'autorisation est cochée.
+L'ordre de mise est reconnu par une règle fixe, pas par le modèle : montant et choix viennent du joueur.
 
 ## MCP (transport HTTP)
 
@@ -49,7 +50,7 @@ Puis, par exemple : « Rejoins la table ABCD2345, lance la roulette et mise 5 su
 
 ## Sécurité
 
-- Miser à la table d'un joueur exige son code **et** une case cochée sur sa page.
+- Miser à la table d'un joueur exige une case cochée sur sa page (et son code pour MCP).
 - Liste fermée de jeux et de choix, mise plafonnée à 25, hasard côté serveur.
 - `lire_article` n'accepte qu'un slug présent dans la liste ; le texte est signalé comme donnée.
 - 120 requêtes par minute et par adresse sur `/mcp`.

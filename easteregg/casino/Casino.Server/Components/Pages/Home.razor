@@ -16,7 +16,7 @@
 
     <label class="ia">
         <input type="checkbox" checked="@(table?.MiseIaAutorisee ?? false)" @onchange="e => table?.AutoriserMiseIa(e.Value is true)" />
-        Autoriser une IA externe (MCP) à miser mes jetons
+        Autoriser l’IA (croupier ou MCP) à miser mes jetons
     </label>
     @if (table?.AnnonceIa is { } annonce)
     {
@@ -127,6 +127,14 @@
         StateHasChanged();
         try
         {
+            if (DemandeDeMise.Lire(message) is { } demande)
+            {
+                var texte = MiserPourLeJoueur(table, demande);
+                // On laisse l'animation se terminer avant d'annoncer le résultat.
+                if (Godot.Disponible) await Task.Delay(2700, arret.Token);
+                messages.Add(("Croupier", texte));
+                return;
+            }
             var reponse = await Croupier.RepondreAsync(message, table.JeuActif, arret.Token);
             messages.Add(("Croupier", reponse.Texte));
             if (reponse.JeuLance is { } id) table.Lancer(id);
@@ -136,6 +144,17 @@
         {
             reflechit = false;
         }
+    }
+
+    private string MiserPourLeJoueur(Table cible, Mise demande)
+    {
+        if (!cible.MiseIaAutorisee) return "Je ne mise pas sans votre accord : cochez la case en haut de la page, puis redemandez-moi.";
+        if (demande is not { Montant: { } montant, Jeu: { } jeu, Choix: { } choix })
+            return "Précisez un seul montant et un seul choix, par exemple « mise 5 sur rouge », « parie 3 sur haut » ou « mise 2 sur la machine ».";
+        erreur = null;
+        if (cible.JeuActif?.Id != jeu) cible.Lancer(jeu);
+        var (resultat, refus) = cible.Miser(montant, choix);
+        return resultat is null ? refus! : $"J'ai misé {montant} pour vous sur « {choix} ». {resultat.Texte}";
     }
 
     private void Miser(string choix) => erreur = table?.Miser(mise, choix).Erreur;
