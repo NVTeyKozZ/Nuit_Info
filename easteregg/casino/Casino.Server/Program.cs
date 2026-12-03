@@ -1,3 +1,4 @@
+using Casino.Server;
 using Casino.Server.Components;
 using Casino.Server.IA;
 using Casino.Server.Jeux;
@@ -13,6 +14,7 @@ builder.Services.AddRazorComponents()
 builder.Services.AddSingleton<Tables>();
 builder.Services.AddSingleton<Croupier>();
 builder.Services.AddSingleton<Articles>();
+builder.Services.AddSingleton<JeuxGodot>();
 builder.Services.AddMcpServer()
     .WithHttpTransport(o => o.Stateless = true)
     .WithTools<OutilsCasino>();
@@ -50,6 +52,7 @@ if (app.Configuration["CASINO_MCP_CLE"] is { Length: > 0 } cle)
 app.UseRateLimiter();
 app.UseAntiforgery();
 
+app.UseJeuxGodot();
 app.MapStaticAssets();
 app.MapMcp("/mcp").RequireRateLimiting("mcp");
 app.MapRazorComponents<App>()

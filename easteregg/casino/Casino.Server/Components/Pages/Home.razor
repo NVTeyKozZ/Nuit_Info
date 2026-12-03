@@ -3,6 +3,8 @@
 @implements IDisposable
 @inject Tables Tables
 @inject Croupier Croupier
+@inject JeuxGodot Godot
+@inject IJSRuntime JS
 
 <PageTitle>Le Croupier</PageTitle>
 
@@ -44,6 +46,11 @@
         }
     </nav>
 
+    @if (Godot.Disponible && interactif)
+    {
+        <iframe id="godot" src="godot/index.html" title="Table de jeu"></iframe>
+    }
+
     @if (table?.JeuActif is { } actif)
     {
         <section class="jeu">
@@ -62,7 +69,7 @@
             {
                 <button @onclick="table.Recharger">Recharger mes jetons fictifs</button>
             }
-            <p aria-live="polite">@(erreur ?? table.Dernier?.Texte)</p>
+            <p @key="table.Dernier?.Numero" class="@(Godot.Disponible && erreur is null ? "revele" : "")" aria-live="polite">@(erreur ?? table.Dernier?.Texte)</p>
         </section>
     }
 </main>
@@ -72,6 +79,7 @@
     private readonly CancellationTokenSource arret = new();
     private Table? table;
     private string saisie = "";
+    private string envoye = "";
     private string? erreur;
     private int mise = 5;
     private bool reflechit, interactif;
@@ -83,6 +91,17 @@
         interactif = true;
         table = Tables.Creer();
         table.Change += Rafraichir;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (table is null || !Godot.Disponible) return;
+        var etat = new { type = "casino", jeu = table.JeuActif?.Id ?? "", carte = table.Carte, resultat = table.Dernier };
+        var empreinte = $"{etat.jeu}/{etat.carte}/{etat.resultat?.Numero}";
+        if (empreinte == envoye) return;
+        envoye = empreinte;
+        try { await JS.InvokeVoidAsync("casino.envoyer", etat); }
+        catch (JSDisconnectedException) { }
     }
 
     private void Rafraichir() => _ = InvokeAsync(StateHasChanged);
