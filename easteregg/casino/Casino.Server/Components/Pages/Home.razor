@@ -1,19 +1,109 @@
 @page "/"
 @rendermode InteractiveServer
+@implements IDisposable
+@inject Tables Tables
+@inject Croupier Croupier
 
-<PageTitle>Casino</PageTitle>
+<PageTitle>Le Croupier</PageTitle>
 
-<h1>Le Croupier</h1>
-<p>Le serveur Blazor fonctionne.</p>
+<main class="casino">
+    <header>
+        <h1>♠ Le Croupier</h1>
+        <div>Jetons : <strong>@table?.Jetons</strong> · Table <code>@table?.Code</code></div>
+    </header>
 
-<button @onclick="Miser">Miser un jeton</button>
-<p>Jetons : @jetons</p>
+    <section class="discussion">
+        @foreach (var (auteur, texte) in messages)
+        {
+            <p class="@(auteur == "Vous" ? "moi" : "lui")"><strong>@auteur :</strong> @texte</p>
+        }
+        @if (reflechit)
+        {
+            <p class="lui"><em>Le croupier réfléchit…</em></p>
+        }
+    </section>
+
+    <form @onsubmit="Envoyer" @onsubmit:preventDefault>
+        <input @bind="saisie" @bind:event="oninput" maxlength="300" placeholder="Je veux jouer…" />
+        <button type="submit" disabled="@(reflechit || !interactif)">Envoyer</button>
+    </form>
+
+    <nav>
+        @foreach (var jeu in Catalogue.Jeux)
+        {
+            <button class="@(table?.JeuActif == jeu ? "actif" : "")" @onclick="() => table?.Lancer(jeu.Id)">@jeu.Nom</button>
+        }
+    </nav>
+
+    @if (table?.JeuActif is { } actif)
+    {
+        <section class="jeu">
+            <h2>@actif.Nom</h2>
+            <p>@actif.Description</p>
+            @if (actif.Id == "cartes")
+            {
+                <p>Carte actuelle : <strong>@Table.NomCarte(table.Carte)</strong></p>
+            }
+            <label>Mise <input type="number" min="1" max="@Table.MiseMax" @bind="mise" /></label>
+            @foreach (var choix in actif.Choix)
+            {
+                <button @onclick="() => Miser(choix)">@choix</button>
+            }
+            @if (table.Jetons == 0)
+            {
+                <button @onclick="table.Recharger">Recharger mes jetons fictifs</button>
+            }
+            <p aria-live="polite">@(erreur ?? table.Dernier?.Texte)</p>
+        </section>
+    }
+</main>
 
 @code {
-    private int jetons = 10;
+    private readonly List<(string Auteur, string Texte)> messages = [("Croupier", "Bienvenue ! Dites-moi à quoi vous voulez jouer.")];
+    private readonly CancellationTokenSource arret = new();
+    private Table? table;
+    private string saisie = "";
+    private string? erreur;
+    private int mise = 5;
+    private bool reflechit, interactif;
 
-    private void Miser()
+    protected override void OnInitialized()
     {
-        if (jetons > 0) jetons--;
+        // La table n'est créée qu'une fois la page connectée, pas pendant le pré-rendu.
+        if (!RendererInfo.IsInteractive) return;
+        interactif = true;
+        table = Tables.Creer();
+        table.Change += Rafraichir;
+    }
+
+    private void Rafraichir() => _ = InvokeAsync(StateHasChanged);
+
+    private async Task Envoyer()
+    {
+        if (reflechit || table is null || string.IsNullOrWhiteSpace(saisie)) return;
+        var message = saisie;
+        saisie = "";
+        messages.Add(("Vous", message));
+        reflechit = true;
+        StateHasChanged();
+        try
+        {
+            var reponse = await Croupier.RepondreAsync(message, table.JeuActif, arret.Token);
+            messages.Add(("Croupier", reponse.Texte));
+            if (reponse.JeuLance is { } id) table.Lancer(id);
+        }
+        catch (OperationCanceledException) { }
+        finally
+        {
+            reflechit = false;
+        }
+    }
+
+    private void Miser(string choix) => erreur = table?.Miser(mise, choix).Erreur;
+
+    public void Dispose()
+    {
+        if (table is not null) table.Change -= Rafraichir;
+        arret.Cancel();
     }
 }

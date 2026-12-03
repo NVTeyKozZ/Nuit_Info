@@ -1,0 +1,122 @@
+using System.Security.Cryptography;
+
+namespace Casino.Server.Jeux;
+
+/// <param name="Tirage">Valeurs tirées, utilisées par l'affichage (numéro, symboles ou carte).</param>
+/// <param name="Net">Variation du solde de jetons.</param>
+public record Resultat(int Numero, string Jeu, string Choix, int Mise, int Net, int[] Tirage, string Texte);
+
+/// <summary>Une partie. Les règles et le hasard sont uniquement côté serveur.</summary>
+public class Table(string code)
+{
+    public const int JetonsDeDepart = 100;
+    public const int MiseMax = 25;
+
+    private static readonly int[] Rouges = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+    private static readonly string[] Symboles = ["🍒", "🍋", "🔔", "⭐", "7️⃣"];
+
+    private readonly object verrou = new();
+    private readonly List<Resultat> historique = [];
+    private int numero;
+
+    public string Code { get; } = code;
+    public int Jetons { get; private set; } = JetonsDeDepart;
+    public Jeu? JeuActif { get; private set; }
+    public int Carte { get; private set; } = Tirer(2, 15);
+    public Resultat? Dernier { get; private set; }
+    public DateTime Activite { get; private set; } = DateTime.UtcNow;
+
+    public event Action? Change;
+
+    public IReadOnlyList<Resultat> Historique
+    {
+        get { lock (verrou) return historique.ToArray(); }
+    }
+
+    public static string NomCarte(int valeur) => valeur switch { 11 => "Valet", 12 => "Dame", 13 => "Roi", 14 => "As", _ => valeur.ToString() };
+
+    public bool Lancer(string? id)
+    {
+        if (Catalogue.Trouver(id) is not { } jeu) return false;
+        lock (verrou)
+        {
+            JeuActif = jeu;
+            Dernier = null;
+            Activite = DateTime.UtcNow;
+        }
+        Change?.Invoke();
+        return true;
+    }
+
+    public (Resultat? Resultat, string? Erreur) Miser(int mise, string? choix)
+    {
+        Resultat resultat;
+        lock (verrou)
+        {
+            if (JeuActif is not { } jeu) return (null, "Aucun jeu n'est lancé à cette table.");
+            if (choix is null || !jeu.Choix.Contains(choix)) return (null, $"Choix invalide. Choix possibles : {string.Join(", ", jeu.Choix)}.");
+            if (mise < 1 || mise > MiseMax) return (null, $"La mise doit être comprise entre 1 et {MiseMax}.");
+            if (mise > Jetons) return (null, $"Solde insuffisant : {Jetons} jeton(s).");
+
+            int net;
+            int[] tirage;
+            string texte;
+            switch (jeu.Id)
+            {
+                case "roulette":
+                {
+                    var n = Tirer(0, 37);
+                    var couleur = n == 0 ? "vert" : Rouges.Contains(n) ? "rouge" : "noir";
+                    net = couleur != choix ? -mise : choix == "vert" ? mise * 35 : mise;
+                    tirage = [n];
+                    texte = $"La bille tombe sur le {n} {couleur}.";
+                    break;
+                }
+                case "machine":
+                {
+                    tirage = [Tirer(0, Symboles.Length), Tirer(0, Symboles.Length), Tirer(0, Symboles.Length)];
+                    var differents = tirage.Distinct().Count();
+                    net = differents == 1 ? mise * 10 : differents == 2 ? 0 : -mise;
+                    texte = $"Les rouleaux affichent {string.Join(" ", tirage.Select(i => Symboles[i]))}.";
+                    break;
+                }
+                default:
+                {
+                    var avant = Carte;
+                    var gagnantes = choix == "haut" ? 14 - avant : avant - 2;
+                    if (gagnantes == 0) return (null, "Ce pari ne peut pas gagner avec cette carte.");
+                    var apres = Tirer(2, 15);
+                    var gagne = choix == "haut" ? apres > avant : apres < avant;
+                    // Retour moyen de 95 % : le paiement est inversement proportionnel à la probabilité.
+                    net = gagne ? Math.Max(0, (int)(mise * 13 * 0.95 / gagnantes) - mise) : -mise;
+                    Carte = apres;
+                    tirage = [avant, apres];
+                    texte = $"{NomCarte(avant)}, puis {NomCarte(apres)}.";
+                    break;
+                }
+            }
+
+            Jetons += net;
+            texte += net > 0 ? $" Gagné : +{net}." : net == 0 ? " Mise remboursée." : $" Perdu : {net}.";
+            resultat = new Resultat(++numero, jeu.Id, choix, mise, net, tirage, texte);
+            Dernier = resultat;
+            historique.Insert(0, resultat);
+            if (historique.Count > 10) historique.RemoveAt(10);
+            Activite = DateTime.UtcNow;
+        }
+        Change?.Invoke();
+        return (resultat, null);
+    }
+
+    public void Recharger()
+    {
+        lock (verrou)
+        {
+            if (Jetons > 0) return;
+            Jetons = JetonsDeDepart;
+        }
+        Change?.Invoke();
+    }
+
+    private static int Tirer(int min, int maxExclu) => RandomNumberGenerator.GetInt32(min, maxExclu);
+}
