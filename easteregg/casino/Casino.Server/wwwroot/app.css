@@ -12,3 +12,5 @@ button { background: #c0392b; color: #fff; cursor: pointer; margin-right: .25rem
 button:disabled { opacity: .5; cursor: wait; }
 button.actif { background: #f1c40f; color: #000; }
 .jeu { margin-top: 1rem; }
+.annonce { background: #f1c40f; color: #000; border-radius: 6px; padding: .4rem .8rem; }
+.ia { display: block; margin-bottom: .5rem; }

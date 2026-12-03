@@ -1,0 +1,46 @@
+# Le Croupier
+
+Casino à jetons fictifs : un croupier IA local, des jeux dont les règles sont côté serveur,
+et un point d'accès MCP pour qu'une IA externe lise le site et joue à votre table.
+
+## Lancer
+
+Il faut le SDK .NET 10 et le modèle (environ 1 Go, hors Git) :
+
+    mkdir -p models
+    curl -L -o models/qwen2.5-1.5b-instruct-q4_k_m.gguf \
+      https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
+    dotnet run --project Casino.Server --launch-profile http
+
+Ouvrir http://localhost:5122. Sans modèle, le croupier répond par simples mots-clés.
+
+## L'IA
+
+Qwen2.5 1.5B exécuté sur CPU par LLamaSharp. Une grammaire GBNF l'oblige à répondre en JSON
+avec une action prise dans la liste des jeux. Si le modèle manque une demande explicite,
+une détection par mots-clés prend le relais. Le croupier ne peut ni miser ni modifier les jetons.
+
+## MCP (transport HTTP)
+
+Point d'accès : `http://localhost:5122/mcp`. Avec Claude Code :
+
+    claude mcp add --transport http casino http://localhost:5122/mcp
+
+Puis, par exemple : « Rejoins la table ABCD2345, lance la roulette et mise 5 sur rouge ».
+
+| Tool | Effet |
+|---|---|
+| `lister_articles`, `lire_article` | lecture des articles du site |
+| `lister_jeux`, `etat_table` | lecture du casino |
+| `creer_table` | nouvelle table réservée à l'IA |
+| `lancer_jeu` | affiche un jeu sur la page du joueur |
+| `miser` | mise et tire le résultat |
+
+## Sécurité
+
+- Miser à la table d'un joueur exige son code **et** une case cochée sur sa page.
+- Liste fermée de jeux et de choix, mise plafonnée à 25, hasard côté serveur.
+- `lire_article` n'accepte qu'un slug présent dans la liste ; le texte est signalé comme donnée.
+- 120 requêtes par minute et par adresse sur `/mcp`.
+- Clé facultative : lancer avec `CASINO_MCP_CLE=secret`, puis ajouter au client
+  `--header "Authorization: Bearer secret"`.

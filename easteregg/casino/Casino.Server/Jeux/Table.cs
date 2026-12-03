@@ -26,6 +26,12 @@ public class Table(string code)
     public Resultat? Dernier { get; private set; }
     public DateTime Activite { get; private set; } = DateTime.UtcNow;
 
+    /// <summary>Le joueur doit l'activer pour qu'une IA externe (MCP) puisse miser ses jetons.</summary>
+    public bool MiseIaAutorisee { get; private set; }
+
+    /// <summary>Dernière action d'une IA externe, affichée au joueur.</summary>
+    public string? AnnonceIa { get; private set; }
+
     public event Action? Change;
 
     public IReadOnlyList<Resultat> Historique
@@ -106,6 +112,18 @@ public class Table(string code)
         }
         Change?.Invoke();
         return (resultat, null);
+    }
+
+    public void AutoriserMiseIa(bool autorisee)
+    {
+        lock (verrou) MiseIaAutorisee = autorisee;
+        Change?.Invoke();
+    }
+
+    public void Annoncer(string texte)
+    {
+        lock (verrou) AnnonceIa = texte;
+        Change?.Invoke();
     }
 
     public void Recharger()
