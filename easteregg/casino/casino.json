@@ -1,6 +1,6 @@
 {
     "titre": "Le Croupier",
-    "image": "easteregg/casino/casino.svg",
+    "image": "images/casino.svg",
     "description": "Discutez avec un croupier IA et jouez à des jeux de hasard, avec des jetons fictifs.",
     "tags": [ "casino", "ia", "jeu", "mcp" ],
     "date": "2026-12-03",
