@@ -33,5 +33,34 @@ function findArticles(data, tags) {
     return articles
 }
 
+async function loadMarkdown(name) {
+    try {
+        const response = await fetch(`./resource/${name}.md`);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.text();
+
+        return data;
+    }
+    catch (err) {
+        console.error(err);
+    }
+}
+
+async function convertMarkdownToHtml(articleName) {
+    let markdown = await loadMarkdown(articleName)
+    markdown = markdown.replaceAll("![image](", "![image](./resource/")
+
+    const html = marked.parse(markdown)
+    console.log(html)
+    const container = document.createElement("article");
+    container.innerHTML = html
+
+    return container;
+}
+
 const data = await loadMaster()
-findArticles(data, ["crypto"])
+const article = await convertMarkdownToHtml("2009-bitcoin")
+document.body.appendChild( article);
