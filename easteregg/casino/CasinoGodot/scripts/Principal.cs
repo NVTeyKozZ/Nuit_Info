@@ -60,7 +60,7 @@ public partial class Principal : Node2D
         scene?.QueueFree();
         scene = null;
         // Chaque jeu est la scène du même nom ; la liste des jeux est tenue par le serveur.
-        if (jeu is "roulette" or "machine" or "cartes" or "duel")
+        if (jeu is "roulette" or "machine" or "cartes" or "duel" or "menteur")
         {
             scene = GD.Load<PackedScene>($"res://scenes/{jeu}.tscn").Instantiate<Jeu>();
             AddChild(scene);

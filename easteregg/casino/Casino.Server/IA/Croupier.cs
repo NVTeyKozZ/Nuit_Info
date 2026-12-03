@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Casino.Server.Jeux;
 using LLama;
 using LLama.Common;
@@ -56,6 +57,7 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
         ("Bonjour !", """{"action": "discuter", "reponse": "Bonjour et bienvenue ! Roulette, machine à sous, cartes ou duel contre moi ?"}"""),
         ("on fait tourner la bille ?", """{"action": "lancer:roulette", "reponse": "Faites vos jeux !"}"""),
         ("j'ai envie de tirer des cartes", """{"action": "lancer:cartes", "reponse": "Je bats le paquet."}"""),
+        ("teste mes connaissances sur l'AGI", """{"action": "lancer:menteur", "reponse": "Voyons si vous repérez mes mensonges."}"""),
         ("je te défie", """{"action": "lancer:duel", "reponse": "Défi accepté."}"""),
         ("mets-moi les rouleaux", """{"action": "lancer:machine", "reponse": "Les rouleaux sont prêts."}"""),
         ("quelles sont mes chances au rouge ?", """{"action": "discuter", "reponse": "18 cases sur 37, soit environ 49 %. Le zéro avantage la maison."}"""),
@@ -124,7 +126,8 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
     }
 
     private static string? JeuCite(string m) =>
-        m.Contains("duel") || m.Contains("bluff") || m.Contains("contre toi") ? "duel"
+        m.Contains("menteur") || m.Contains("affirmation") || Regex.IsMatch(m, @"\bagi\b") ? "menteur"
+        : m.Contains("duel") || m.Contains("bluff") || m.Contains("contre toi") ? "duel"
         : m.Contains("roulette") ? "roulette"
         : m.Contains("machine") || m.Contains("rouleaux") ? "machine"
         : m.Contains("carte") || m.Contains("plus haut") ? "cartes"
@@ -133,7 +136,7 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
     private static string? DemandeExplicite(string message)
     {
         var m = message.ToLowerInvariant();
-        string[] envies = ["jouer", "lance", "je veux", "je voudrais", "défie", "envie", "démarre", "ouvre"];
+        string[] envies = ["jouer", "lance", "je veux", "je voudrais", "défie", "teste", "envie", "démarre", "ouvre"];
         return envies.Any(m.Contains) ? JeuCite(m) : null;
     }
 

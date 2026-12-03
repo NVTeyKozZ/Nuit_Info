@@ -11,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddSingleton(Paquet.Charger(Path.Combine(builder.Environment.ContentRootPath, "Paquets", "agi.json")));
 builder.Services.AddSingleton<Tables>();
 builder.Services.AddSingleton<Croupier>();
 builder.Services.AddSingleton<Articles>();

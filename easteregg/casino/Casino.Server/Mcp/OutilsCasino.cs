@@ -46,7 +46,7 @@ public class OutilsCasino(Tables tables, Articles articles)
     [Description("Affiche un jeu sur la page du joueur. Ne mise aucun jeton.")]
     public object LancerJeu(
         [Description("Code de la table")] string code,
-        [Description("Identifiant donné par lister_jeux : roulette, machine, cartes ou duel")] string jeu)
+        [Description("Identifiant donné par lister_jeux : roulette, machine, cartes, menteur ou duel")] string jeu)
     {
         var table = Trouver(code);
         if (!table.Lancer(jeu)) throw new McpException("Jeu inconnu. Utilisez lister_jeux.");
@@ -82,7 +82,9 @@ public class OutilsCasino(Tables tables, Articles articles)
         jeu = t.JeuActif,
         choixPossibles = t.ChoixPossibles,
         carteVisible = t.JeuActif?.Id switch { "cartes" => Table.NomCarte(t.Carte), "duel" => Table.NomCarte(t.Duel.CarteJoueur), _ => null },
-        paroleAdversaire = t.JeuActif?.Id == "duel" ? t.Duel.Parole : null,
+        paroleAdversaire = t.JeuActif?.Id switch { "duel" => t.Duel.Parole, "menteur" when !t.Menteur.Terminee => t.Menteur.Parole, _ => null },
+        // La carte fausse n'est jamais transmise avant la mise.
+        affirmations = t.JeuActif?.Id == "menteur" ? t.Menteur.Main.Select((c, i) => $"{CroupierMenteur.Lettres[i]} : {c.Texte}").ToArray() : null,
         miseParIaAutorisee = t.MiseIaAutorisee,
         derniersResultats = t.Historique,
     };

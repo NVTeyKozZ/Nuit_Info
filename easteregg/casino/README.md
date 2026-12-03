@@ -17,7 +17,7 @@ Les jeux se choisissent dans le menu déroulant ou en le demandant au croupier.
 
 ## Jeux Godot
 
-Quatre scènes 2D (`CasinoGodot/`, C#), exportées pour le navigateur par [2dog](https://2dog.dev) et
+Cinq scènes 2D (`CasinoGodot/`, C#), exportées pour le navigateur par [2dog](https://2dog.dev) et
 affichées dans la page. Le serveur tire les résultats, Godot les anime. À construire avant de lancer le serveur :
 
     dotnet workload install wasm-tools
@@ -38,6 +38,14 @@ Une carte chacun, la plus haute gagne. Entrée 2 jetons ; une mise porte l'enjeu
 L'adversaire est un algorithme (`Casino.Server/Jeux/Duel.cs`), pas le modèle de langage : il estime la fréquence
 à laquelle vous misez ou vous couchez selon la force de votre carte, puis choisit le coup au meilleur gain moyen,
 avec un peu de hasard. Il ne voit jamais votre carte pendant la main.
+
+## Le croupier menteur (AGI)
+
+Trois affirmations sur l'AGI, une seule fausse. Les cartes sont écrites à l'avance dans
+`Casino.Server/Paquets/agi.json` : aucun fait n'est inventé en direct. L'adversaire est un algorithme :
+il resservira les thèmes où vous vous trompez, place le bluff là où vous accusez le moins, et donne un
+conseil qui devient un piège si vous avez tendance à le suivre. L'article AGI reste à ajouter au site ;
+son nom pourra alors être noté dans le champ `article` du paquet (pas encore utilisé).
 
 ## MCP (transport HTTP)
 

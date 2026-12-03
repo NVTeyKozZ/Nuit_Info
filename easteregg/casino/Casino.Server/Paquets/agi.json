@@ -1,0 +1,24 @@
+{
+  "sujet": "AGI (intelligence artificielle générale)",
+  "article": "",
+  "cartes": [
+    { "theme": "definition", "vrai": true,  "texte": "AGI signifie « Artificial General Intelligence », intelligence artificielle générale.", "explication": "Le G désigne la généralité : réussir des tâches très variées, et non une seule." },
+    { "theme": "definition", "vrai": true,  "texte": "Il n'existe pas de définition de l'AGI acceptée par tous les chercheurs.", "explication": "Les critères proposés varient beaucoup d'un auteur ou d'une entreprise à l'autre." },
+    { "theme": "definition", "vrai": false, "texte": "La définition officielle de l'AGI a été fixée par l'ONU.", "explication": "Aucune définition officielle de ce type n'existe : le terme reste débattu." },
+    { "theme": "definition", "vrai": false, "texte": "Un programme imbattable aux échecs est, par définition, une AGI.", "explication": "C'est une IA spécialisée : exceller dans une seule tâche n'est pas être généraliste." },
+    { "theme": "turing", "vrai": true,  "texte": "En 1950, Alan Turing a proposé le « jeu de l'imitation » pour discuter de l'intelligence des machines.", "explication": "C'est dans l'article « Computing Machinery and Intelligence »." },
+    { "theme": "turing", "vrai": false, "texte": "Le test de Turing mesure la vitesse de calcul d'une machine.", "explication": "Il évalue si, dans une conversation écrite, on peut distinguer la machine d'un humain." },
+    { "theme": "histoire", "vrai": true,  "texte": "L'atelier de Dartmouth, en 1956, est considéré comme l'acte de naissance du domaine de l'IA.", "explication": "Le terme « intelligence artificielle » figure dans la proposition rédigée en 1955." },
+    { "theme": "histoire", "vrai": false, "texte": "L'expression « intelligence artificielle » a été inventée en 1997, après la défaite de Kasparov.", "explication": "Elle date du milieu des années 1950, avec John McCarthy et l'atelier de Dartmouth." },
+    { "theme": "echecs", "vrai": true,  "texte": "En 1997, l'ordinateur Deep Blue a battu le champion du monde d'échecs Garry Kasparov.", "explication": "Deep Blue, conçu par IBM, a remporté le match revanche." },
+    { "theme": "echecs", "vrai": false, "texte": "Deep Blue, vainqueur de Kasparov, savait aussi tenir une conversation et conduire une voiture.", "explication": "Deep Blue ne savait que jouer aux échecs." },
+    { "theme": "go", "vrai": true,  "texte": "En 2016, le programme AlphaGo a battu Lee Sedol, l'un des meilleurs joueurs de go.", "explication": "AlphaGo, de DeepMind, a gagné quatre parties à une." },
+    { "theme": "go", "vrai": false, "texte": "En 2016, AlphaGo a perdu ses cinq parties de go contre Lee Sedol.", "explication": "C'est l'inverse pour l'essentiel : AlphaGo a gagné quatre parties à une." },
+    { "theme": "transformeur", "vrai": true,  "texte": "L'architecture « Transformer » a été présentée en 2017 dans l'article « Attention Is All You Need ».", "explication": "Elle est à la base des grands modèles de langage actuels." },
+    { "theme": "transformeur", "vrai": false, "texte": "L'architecture « Transformer » a été présentée en 1956 à l'atelier de Dartmouth.", "explication": "Elle date de 2017." },
+    { "theme": "eliza", "vrai": true,  "texte": "Dans les années 1960, Joseph Weizenbaum a créé ELIZA, un programme qui simulait une conversation.", "explication": "ELIZA reformulait les phrases de l'utilisateur à partir de règles simples." },
+    { "theme": "eliza", "vrai": false, "texte": "ELIZA, créé dans les années 1960, ressentait réellement les émotions de ses interlocuteurs.", "explication": "ELIZA appliquait des règles de reformulation, sans rien comprendre ni ressentir." },
+    { "theme": "philosophie", "vrai": true,  "texte": "Avec la « chambre chinoise », John Searle conteste que manipuler des symboles suffise à comprendre.", "explication": "Cet argument date de 1980 et reste très discuté." },
+    { "theme": "philosophie", "vrai": false, "texte": "La « chambre chinoise » de John Searle démontre que tout programme comprend ce qu'il manipule.", "explication": "L'argument soutient exactement le contraire." }
+  ]
+}

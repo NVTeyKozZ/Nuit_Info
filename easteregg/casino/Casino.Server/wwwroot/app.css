@@ -18,3 +18,7 @@ button.actif { background: #f1c40f; color: #000; }
 select { font: inherit; padding: .4rem .8rem; border-radius: 6px; margin-left: .5rem; }
 .revele { animation: revele 2.7s steps(1, end); }
 @keyframes revele { from { visibility: hidden; } to { visibility: visible; } }
+.affirmations { list-style: none; padding: 0; }
+.affirmations li { background: #08291f; border: 2px solid transparent; border-radius: 6px; padding: .5rem .8rem; margin-bottom: .4rem; }
+.affirmations li.vraie { border-color: #2ecc71; }
+.affirmations li.fausse { border-color: #ff7b6b; text-decoration: line-through; }

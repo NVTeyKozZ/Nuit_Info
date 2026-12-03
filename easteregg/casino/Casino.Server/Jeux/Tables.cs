@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 namespace Casino.Server.Jeux;
 
 /// <summary>Registre des tables en mémoire. Le code d'une table sert de secret pour agir dessus.</summary>
-public class Tables
+public class Tables(Paquet paquet)
 {
     private const int Maximum = 500;
     private const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -17,7 +17,7 @@ public class Tables
             tables.TryRemove(tables.Values.MinBy(t => t.Activite)!.Code, out _);
 
         Table table;
-        do table = new Table(RandomNumberGenerator.GetString(Alphabet, 8));
+        do table = new Table(RandomNumberGenerator.GetString(Alphabet, 8), paquet);
         while (!tables.TryAdd(table.Code, table));
         return table;
     }

@@ -7,7 +7,7 @@ namespace Casino.Server.Jeux;
 public record Resultat(int Numero, string Jeu, string Choix, int Mise, int Net, int[] Tirage, string Texte);
 
 /// <summary>Une partie. Les règles et le hasard sont uniquement côté serveur.</summary>
-public class Table(string code)
+public class Table(string code, Paquet paquet)
 {
     public const int JetonsDeDepart = 100;
     public const int MiseMax = 25;
@@ -29,7 +29,15 @@ public class Table(string code)
     public DuelBluff Duel { get; } = new();
     public int JetonsIa { get; private set; } = JetonsDeDepart;
 
-    public IReadOnlyList<string> ChoixPossibles => JeuActif?.Id == "duel" ? Duel.Choix : JeuActif?.Choix ?? [];
+    /// <summary>La manche en cours survit à un changement de jeu.</summary>
+    public CroupierMenteur Menteur { get; } = new(paquet);
+
+    public IReadOnlyList<string> ChoixPossibles => JeuActif?.Id switch
+    {
+        "duel" => Duel.Choix,
+        "menteur" => Menteur.Terminee ? ["distribuer"] : CroupierMenteur.Lettres,
+        _ => JeuActif?.Choix ?? [],
+    };
 
     /// <summary>Solde minimal pour continuer le jeu en cours.</summary>
     public int Minimum => JeuActif?.Id == "duel" ? DuelBluff.Enjeu : 1;
@@ -58,6 +66,7 @@ public class Table(string code)
             JeuActif = jeu;
             Dernier = null;
             if (jeu.Id == "duel" && Duel.Phase == PhaseDuel.Fini) Duel.Distribuer();
+            if (jeu.Id == "menteur" && Menteur.Terminee) Menteur.Distribuer();
             Activite = DateTime.UtcNow;
         }
         Change?.Invoke();
@@ -108,6 +117,11 @@ public class Table(string code)
             if (JeuActif is not { } jeu) return (null, "Aucun jeu n'est lancé à cette table.");
             if (choix is null || !ChoixPossibles.Contains(choix)) return (null, $"Choix invalide. Choix possibles : {string.Join(", ", ChoixPossibles)}.");
             if (jeu.Id == "duel") (resultat, refus) = JouerDuel(choix);
+            else if (jeu.Id == "menteur" && choix == "distribuer")
+            {
+                Menteur.Distribuer();
+                (resultat, Dernier) = (null, null);
+            }
             else
             {
                 if (mise < 1 || mise > MiseMax) return (null, $"La mise doit être comprise entre 1 et {MiseMax}.");
@@ -118,6 +132,16 @@ public class Table(string code)
                 string texte;
                 switch (jeu.Id)
                 {
+                    case "menteur":
+                    {
+                        var accusee = Array.IndexOf(CroupierMenteur.Lettres, choix);
+                        var trouve = Menteur.Accuser(accusee);
+                        net = trouve ? mise * 2 : -mise;
+                        tirage = [accusee, Menteur.Bluff];
+                        var lettre = CroupierMenteur.Lettres[Menteur.Bluff];
+                        texte = $"{(trouve ? "Démasqué !" : "Raté.")} Le bluff était la carte {lettre}. {Menteur.Main[Menteur.Bluff].Explication}";
+                        break;
+                    }
                     case "roulette":
                     {
                         var n = Tirer(0, 37);

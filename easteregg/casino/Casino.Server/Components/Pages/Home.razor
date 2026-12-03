@@ -72,6 +72,25 @@
                     <p class="annonce" aria-live="polite">🤖 @table.Duel.Parole</p>
                 }
             }
+            else if (actif.Id == "menteur")
+            {
+                <ol class="affirmations">
+                    @for (var i = 0; i < table.Menteur.Main.Length; i++)
+                    {
+                        var carte = table.Menteur.Main[i];
+                        var revelee = table.Menteur.Terminee && table.Dernier is not null;
+                        <li @key="carte" class="@(revelee ? (carte.Vrai ? "vraie" : "fausse") : "")">
+                            <strong>@CroupierMenteur.Lettres[i]</strong> @carte.Texte
+                        </li>
+                    }
+                </ol>
+                @if (!table.Menteur.Terminee)
+                {
+                    <p class="annonce" aria-live="polite">🤖 @table.Menteur.Parole</p>
+                    <label>Mise <input type="number" min="1" max="@Table.MiseMax" @bind="mise" /></label>
+                    <span>Quelle carte ment ?</span>
+                }
+            }
             else
             {
                 <label>Mise <input type="number" min="1" max="@Table.MiseMax" @bind="mise" /></label>
