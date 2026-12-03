@@ -17,3 +17,14 @@ if nom_md != nom_json:  #compare les deux listes
 
 # puis creer des symlink pour les mardkown dans le dossier public/ressource
 
+base = Path(__file__).parent #__file__ permet de mettre le chemin correct quelque soit l'endroit d'où on lance le script
+articles = base / "articles"
+ressource = base / "public" / "ressource"
+ressource.mkdir(parents=True, exist_ok=True)
+
+for md in articles.glob("*.md"):
+    lien = ressource / md.name
+    if lien.is_symlink() or lien.exists():
+        lien.unlink()                 # évite l'erreur si le lien existe déjà
+    lien.symlink_to(os.path.relpath(md, ressource))
+
