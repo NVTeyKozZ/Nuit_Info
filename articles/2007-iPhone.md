@@ -1,0 +1,6 @@
+# iPhone 
+### 2007, Apple Inc.
+
+L'iPhone 2G, connu à sa sortie sous le nom d'iPhone, est un smartphone modèle de la 1re génération d'iPhone d'Apple. C'est le premier smartphone de la gamme. Après des années de rumeurs, il est annoncé en janvier 2007 et est commercialisé en juin 2007 aux États-Unis.
+
+Le développement du produit commence en 2005 et se poursuit dans le plus grand secret jusqu'à son dévoilement public. L'appareil révolutionne la conception des téléphones portables en éliminant la plupart des boutons matériels et en renonçant à un stylet pour son interface à écran, au profit de quelques boutons physiques et d'un écran tactile. Il est doté d'une connectivité cellulaire GSM quadri-bande avec prise en charge du GPRS et de l'EDGE pour le transfert de données, utilise un accès Internet continu et un traitement embarqué pour prendre en charge des fonctions sans rapport avec la communication vocale. Cette approche est imitée par la plupart des nouveaux modèles de smartphones qui suivent.
