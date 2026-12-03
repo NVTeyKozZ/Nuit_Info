@@ -57,7 +57,7 @@ article {
 }
 
 .article_text {
-	overflow: scroll;
+	overflow-y: scroll;
 }
 
 .year_selector {
