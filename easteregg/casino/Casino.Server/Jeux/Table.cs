@@ -54,6 +54,17 @@ public class Table(string code)
         return true;
     }
 
+    /// <summary>Retour au menu.</summary>
+    public void Quitter()
+    {
+        lock (verrou)
+        {
+            JeuActif = null;
+            Dernier = null;
+        }
+        Change?.Invoke();
+    }
+
     public (Resultat? Resultat, string? Erreur) Miser(int mise, string? choix)
     {
         Resultat resultat;

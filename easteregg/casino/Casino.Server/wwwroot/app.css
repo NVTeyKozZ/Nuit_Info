@@ -15,5 +15,6 @@ button.actif { background: #f1c40f; color: #000; }
 .annonce { background: #f1c40f; color: #000; border-radius: 6px; padding: .4rem .8rem; }
 .ia { display: block; margin-bottom: .5rem; }
 #godot { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; margin-top: 1rem; background: #08291f; }
+select { font: inherit; padding: .4rem .8rem; border-radius: 6px; margin-left: .5rem; }
 .revele { animation: revele 2.7s steps(1, end); }
 @keyframes revele { from { visibility: hidden; } to { visibility: visible; } }

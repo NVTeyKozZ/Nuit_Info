@@ -39,12 +39,16 @@
         <button type="submit" disabled="@(reflechit || !interactif)">Envoyer</button>
     </form>
 
-    <nav>
-        @foreach (var jeu in Catalogue.Jeux)
-        {
-            <button class="@(table?.JeuActif == jeu ? "actif" : "")" @onclick="() => table?.Lancer(jeu.Id)">@jeu.Nom</button>
-        }
-    </nav>
+    <label class="choix">
+        Jeu
+        <select value="@(table?.JeuActif?.Id ?? "")" @onchange="e => Choisir(e.Value?.ToString())" disabled="@(!interactif)">
+            <option value="">— Choisissez un jeu —</option>
+            @foreach (var jeu in Catalogue.Jeux)
+            {
+                <option value="@jeu.Id">@jeu.Nom</option>
+            }
+        </select>
+    </label>
 
     @if (Godot.Disponible && interactif)
     {
@@ -102,6 +106,13 @@
         envoye = empreinte;
         try { await JS.InvokeVoidAsync("casino.envoyer", etat); }
         catch (JSDisconnectedException) { }
+    }
+
+    private void Choisir(string? jeu)
+    {
+        erreur = null;
+        if (string.IsNullOrEmpty(jeu)) table?.Quitter();
+        else table?.Lancer(jeu);
     }
 
     private void Rafraichir() => _ = InvokeAsync(StateHasChanged);

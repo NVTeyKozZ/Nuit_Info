@@ -13,6 +13,17 @@ Il faut le SDK .NET 10 et le modèle (environ 1 Go, hors Git) :
     dotnet run --project Casino.Server --launch-profile http
 
 Ouvrir http://localhost:5122. Sans modèle, le croupier répond par simples mots-clés.
+Les jeux se choisissent dans le menu déroulant ou en le demandant au croupier.
+
+## Jeux Godot
+
+Trois scènes 2D (`CasinoGodot/`, C#), exportées pour le navigateur par [2dog](https://2dog.dev) et
+affichées dans la page. Le serveur tire les résultats, Godot les anime. À construire avant de lancer le serveur :
+
+    dotnet workload install wasm-tools
+    GODOT=/chemin/vers/Godot_v4.7.2-stable_mono_linux.x86_64 CasinoGodot/construire.sh
+
+Sans cette construction, la page fonctionne en mode texte.
 
 ## L'IA
 

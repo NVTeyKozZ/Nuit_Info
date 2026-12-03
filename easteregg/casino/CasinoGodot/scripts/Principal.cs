@@ -1,14 +1,8 @@
 using Godot;
-using System.Collections.Generic;
 
 /// <summary>Charge la scène demandée par la page Blazor et lui transmet les tirages.</summary>
 public partial class Principal : Node2D
 {
-    private static readonly Dictionary<string, string> Scenes = new()
-    {
-        ["roulette"] = "res://scenes/roulette.tscn",
-    };
-
     private readonly bool web = OS.HasFeature("web");
     private string jeuActif = "";
     private Jeu scene;
@@ -34,14 +28,6 @@ public partial class Principal : Node2D
         if (!web) return;
         var message = JavaScriptBridge.Eval("window.casinoFile.shift() || ''", true).AsString();
         if (message.Length > 0) Recevoir(message);
-    }
-
-    // Dans l'éditeur (hors navigateur) : touche 1 pour essayer la roulette.
-    public override void _UnhandledKeyInput(InputEvent evenement)
-    {
-        if (web || evenement is not InputEventKey { Pressed: true, Keycode: Key.Key1 }) return;
-        Afficher("roulette");
-        scene.Jouer([(int)(GD.Randi() % 37)], 5);
     }
 
     private void Recevoir(string json)
@@ -73,9 +59,10 @@ public partial class Principal : Node2D
         jeuActif = jeu;
         scene?.QueueFree();
         scene = null;
-        if (Scenes.TryGetValue(jeu, out var chemin))
+        // Chaque jeu est la scène du même nom ; la liste des jeux est tenue par le serveur.
+        if (jeu is "roulette" or "machine" or "cartes")
         {
-            scene = GD.Load<PackedScene>(chemin).Instantiate<Jeu>();
+            scene = GD.Load<PackedScene>($"res://scenes/{jeu}.tscn").Instantiate<Jeu>();
             AddChild(scene);
         }
         accueil.Visible = scene is null;
