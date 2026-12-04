@@ -13,6 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Construire les images
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Le jeton n'est ajouté que pour ce test : la commande du jury reste « docker compose up ».
+          COMPOSE_FILE: compose.yaml:docker/compose.ci.yaml
         run: |
           set -o pipefail
           if ! docker compose build --progress=plain > build.log 2>&1; then
