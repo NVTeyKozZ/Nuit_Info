@@ -1,0 +1,38 @@
+# Vérifie que « docker compose up --build » suffit, comme le fera le jury.
+name: Docker
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Construire les images
+        run: |
+          set -o pipefail
+          if ! docker compose build --progress=plain > build.log 2>&1; then
+            grep -nE 'ERROR|error ' build.log | tail -6 | while read -r ligne; do echo "::error::$ligne"; done
+            echo "::error::$(tail -n 25 build.log | cut -c1-200 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            exit 1
+          fi
+          if grep -q 'ATTENTION : jeux Godot non construits' build.log; then
+            echo "::warning::$(grep -nE 'error' build.log | tail -n 8 | cut -c1-220 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+          fi
+      - name: Démarrer et interroger chaque service
+        run: |
+          docker compose up -d
+          echec=0
+          for url in http://localhost:8000/ http://localhost:8000/sante http://localhost:5122/ http://localhost:8043/ http://localhost:8044/ http://localhost:8044/SKILL.md; do
+            if curl -sf --retry 60 --retry-delay 3 --retry-all-errors -m 10 -o /dev/null "$url"; then echo "::notice::ok $url"; else echo "::error::ne répond pas : $url"; echec=1; fi
+          done
+          if curl -sf -m 10 -o /dev/null http://localhost:5122/godot/index.html; then echo "::notice::jeux Godot présents"; else echo "::error::jeux Godot absents du casino"; echec=1; fi
+          curl -s -m 10 http://localhost:8000/ | grep -q 2009-bitcoin || { echo "::error::curl ne liste pas les inventions"; echec=1; }
+          if [ "$echec" = 1 ]; then
+            for s in site casino backrooms greenskill; do echo "::error::$s : $(docker compose logs --tail=12 $s 2>&1 | cut -c1-200 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; done
+          fi
+          exit $echec
