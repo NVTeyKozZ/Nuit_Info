@@ -5,6 +5,8 @@ ENV PATH="$PATH:/root/.dotnet/tools"
 RUN dotnet tool install -g Cosmos.Tools --version 3.0.99 && cosmos install --auto
 WORKDIR /src
 COPY public public
+# public/resource contient des liens symboliques vers articles/.
+COPY articles articles
 COPY baremetal baremetal
 RUN cd baremetal/SiteOS && cosmos build -a x64 -c Release
 
