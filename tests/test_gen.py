@@ -50,6 +50,18 @@ def test_lien_symbolique_relatif_vers_le_markdown(tmp_path):
     assert lien.read_text(encoding="utf-8") == "# Contenu"
 
 
+def test_les_images_des_articles_sont_liees(tmp_path):
+    ecrire(tmp_path, "a", {"titre": "A"}, "![image](photo.PNG)")
+    (tmp_path / "articles" / "photo.PNG").write_bytes(b"png")
+    (tmp_path / "articles" / "page.html").write_text("x")
+
+    generer(tmp_path)
+
+    sortie = tmp_path / "public" / "resource"
+    assert (sortie / "photo.PNG").read_bytes() == b"png"
+    assert not (sortie / "page.html").exists()
+
+
 def test_les_accents_sont_conserves(tmp_path):
     ecrire(tmp_path, "réseau", {"titre": "Noosphère"}, "# Noosphère")
 

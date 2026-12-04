@@ -8,12 +8,16 @@ Les seuils et exclusions ne sont pas réglables.
 
 ## GitLab vers GitHub
 
-La pipeline ne tourne que sur GitHub, au `push` sur `main`. Pour garder GitLab comme dépôt de travail :
+La pipeline du défi ne tourne que sur GitHub, au `push` sur `main`, branche protégée.
 
-1. créer le dépôt GitHub public déclaré à l'inscription ;
-2. y ajouter le secret `SONAR_TOKEN` (Settings, Secrets and variables, Actions) ;
-3. dans GitLab : Settings, Repository, Mirroring repositories, direction *Push*, avec un jeton GitHub
-   autorisé à écrire le contenu et les workflows. Ne jamais commiter ce jeton.
+    GitLab main  ->  job miroir-github  ->  GitHub dev  ->  pull request  ->  GitHub main
 
-La règle du défi demande de protéger `main` sur GitHub. Une protection qui exige une pull request
-bloquerait le miroir : vérifier le premier envoi.
+Mise en place :
+
+1. GitHub : créer un jeton *fine-grained* limité à ce dépôt, droits *Contents* et *Workflows* en écriture.
+2. GitLab : Settings, CI/CD, Variables : `MIROIR_GITHUB_TOKEN`, *Masked* et *Protected*. Ne jamais le commiter.
+3. GitLab : supprimer l'ancien miroir (Settings, Repository, Mirroring repositories).
+4. GitHub : secret `SONAR_TOKEN` pour la pipeline.
+
+À chaque livraison : sur GitHub, ouvrir une pull request `dev` vers `main` et fusionner par *merge commit*.
+Ne rien commiter directement sur `dev` : le job refuserait ensuite d'écraser ces commits.

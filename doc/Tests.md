@@ -2,7 +2,7 @@
 
 | Suite | Commande | Tests | Comptée par la pipeline |
 |---|---|---|---|
-| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 11 (couverture 100 %) | oui |
+| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 12 (couverture 100 %) | oui |
 | JavaScript (`tests/js/`) | `npm install` puis `npm test` | 8 | oui |
 | C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
 
@@ -10,7 +10,7 @@
 
 ### Génération de l'index (`gen.py`)
 - chaque article est dans `master.json` ; type `article` par défaut
-- lien symbolique relatif vers chaque Markdown ; accents conservés
+- lien symbolique relatif vers chaque Markdown et chaque image d'article ; accents conservés
 - `.json` sans `.md` et `.md` sans `.json` signalés
 - ancienne sortie remplacée (dossier, fichier ou lien) sans effacer la cible d'un lien
 - JSON invalide : la génération s'arrête

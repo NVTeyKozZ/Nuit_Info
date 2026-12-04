@@ -1,0 +1,52 @@
+# Régénère public/resource (master.json et liens) à chaque push sur la branche principale.
+# Si la variable RESSOURCES_TOKEN existe, le résultat est recommité dans le dépôt (voir doc/Ressources.md).
+stages:
+  - ressources
+  - miroir
+
+generer-ressources:
+  stage: ressources
+  image: python:3.12
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "merge_request_event" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  # Une seule génération à la fois, pour que deux pushs rapprochés ne se marchent pas dessus.
+  resource_group: ressources
+  script:
+    # Le dossier cloné par le runner appartient à un autre utilisateur : sans cette exception, git refuse d'y travailler.
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - python3 gen.py
+    - |
+      git add -A public/resource
+      if git diff --cached --quiet; then
+        echo "Ressources déjà à jour."
+      elif [ -z "$RESSOURCES_TOKEN" ]; then
+        echo "Ressources périmées, mais RESSOURCES_TOKEN absent : rien n'est recommité."
+        git diff --cached --stat
+      else
+        git -c user.name="Bot ressources" -c user.email="ressources@noreply.${CI_SERVER_HOST}" \
+          commit -m "Ressources régénérées automatiquement"
+        # ci.skip : ce commit ne relance pas de pipeline.
+        git push -o ci.skip "https://oauth2:${RESSOURCES_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "HEAD:${CI_COMMIT_BRANCH}"
+      fi
+  artifacts:
+    paths:
+      - public/
+    expire_in: 1 week
+
+# Copie la branche principale vers la branche dev de GitHub. La branche main de GitHub
+# n'est mise à jour que par pull request (voir doc/Qualite.md).
+miroir-github:
+  stage: miroir
+  image: python:3.12
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $MIROIR_GITHUB_TOKEN
+  resource_group: miroir
+  variables:
+    # Historique complet : GitHub refuse un envoi depuis un clone tronqué.
+    GIT_DEPTH: "0"
+  script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    # Reprend la pointe de la branche, qui peut contenir le commit du robot des ressources.
+    - git fetch origin "$CI_COMMIT_BRANCH"
+    # Jamais de push forcé : si dev a divergé, le job échoue et on règle à la main.
+    - git push "https://x-access-token:${MIROIR_GITHUB_TOKEN}@github.com/NVTeyKozZ/Nuit_Info.git" "FETCH_HEAD:refs/heads/dev"
