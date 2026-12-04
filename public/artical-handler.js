@@ -72,7 +72,7 @@ function sansDoublon(action) {
     };
 }
 
-// marked et DOMPurify viennent d'un autre serveur, qui peut être lent ou injoignable.
+// marked et DOMPurify sont servis avec le site (public/vendor), mais un chargement peut quand même rater.
 const bibliothequesPretes = () => Boolean(globalThis.marked && globalThis.DOMPurify);
 
 // On les attend un peu, jamais indéfiniment : la frise passe avant la mise en forme.
@@ -90,7 +90,6 @@ function rechargerScript(ancien) {
         const script = creer("script", "");
         script.src = ancien.src;
         script.integrity = ancien.integrity;
-        script.crossOrigin = "anonymous";
         script.addEventListener("load", fini);
         script.addEventListener("error", fini);
         setTimeout(fini, 5000);
