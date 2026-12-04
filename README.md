@@ -23,6 +23,7 @@
     docker compose up --build -d
 
 La première construction est longue. Ouvrir ensuite http://localhost:8000.
+Les services redémarrent seuls après une panne ou un redémarrage de la machine.
 
     docker compose ps              # état des services
     docker compose logs -f casino  # journal d'un service
@@ -84,15 +85,17 @@ Si le port d'un autre service que `site` change, mettre à jour son adresse (sec
 
 ### Hébergement public
 
-Les liens vers le casino et les deux pages annexes pointent vers `localhost`, c'est-à-dire la machine
-du visiteur. Il faut les remplacer par les adresses publiques.
+Les adresses des easter eggs disent `localhost` : la page les remplace par le nom de la machine qui sert la
+frise. **Si les quatre services tournent sur la même machine avec les mêmes ports, il n'y a rien à changer.**
+
+Sinon (autre machine, autre port, HTTPS) :
 
 1. Modifier le champ `url` de ces fichiers :
    - `easteregg/casino/casino.json` (port 5122)
    - `easteregg/backroom/20..-Erreur.json` (port 8043)
    - `easteregg/greenskill/greenskill.json` (port 8044)
 
-   Par exemple : `"url": "http://mon-serveur.example:5122"`.
+   Par exemple : `"url": "https://casino.mon-serveur.example"`.
 
 2. Régénérer les ressources et reconstruire le site :
 
