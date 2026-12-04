@@ -24,7 +24,10 @@ const el = (id) => (page[id] ??= fauxElement());
 const attendre = () => new Promise((fini) => setTimeout(fini));
 
 async function charger(fichiers, hash = '') {
-  vi.stubGlobal('fetch', async (url) => (url in fichiers ? reponse(fichiers[url]) : reponse('', false)));
+  vi.stubGlobal('fetch', async (url) => {
+    if (url.startsWith('http://eteint')) throw new TypeError('personne ne répond');
+    return url in fichiers ? reponse(fichiers[url]) : reponse('', false);
+  });
   vi.stubGlobal('location', { hash });
   vi.resetModules();
   await import('../../public/artical-handler.js');
@@ -125,10 +128,14 @@ describe('frise des inventions', () => {
     expect(el('liste_licences').enfants[0].textContent).toBe('Aucun crédit déclaré.');
   });
 
-  const chercher = (mot) => {
+  const resultats = () => el('resultats').enfants.map((l) => l.enfants[0]?.textContent ?? l.textContent);
+  const chercherEtAttendre = (mot) => {
     el('recherche').value = mot;
-    el('recherche').declencher('input');
-    return el('resultats').enfants.map((l) => l.enfants[0]?.textContent ?? l.textContent);
+    return el('recherche').declencher('input');
+  };
+  const chercher = (mot) => {
+    chercherEtAttendre(mot);
+    return resultats();
   };
   const AVEC_PASSAGE = { ...SITE, './resource/passages.json': [{ titre: 'Porte', url: 'http://x/', tags: ['Porte', 'ia'] }] };
 
@@ -157,9 +164,29 @@ describe('frise des inventions', () => {
     await charger(AVEC_PASSAGE);
 
     expect(chercher('por')).toEqual(['Rien sous ce mot-clé.']);
-    expect(chercher('porte')).toEqual(['🚪 Passage secret : Porte']);
+    await chercherEtAttendre('porte');
+    expect(resultats()).toEqual(['🚪 Passage secret : Porte']);
+    expect(el('resultats').enfants[0].className).toBe('carte');
     expect(el('resultats').enfants[0].enfants[0].href).toBe('http://x/');
     expect(chercher('ia')).toEqual(['A (2007)', 'B (2009)']);
+  });
+
+  it('ne propose pas une porte dont le serveur est éteint', async () => {
+    await charger({ ...SITE, './resource/passages.json': [{ titre: 'Cave', url: 'http://eteint/', tags: ['cave'] }] });
+
+    await chercherEtAttendre('cave');
+
+    expect(resultats()).toEqual(['Rien sous ce mot-clé.']);
+  });
+
+  it('oublie la réponse d’une porte si la saisie a changé', async () => {
+    await charger({ ...AVEC_PASSAGE, 'http://x/': '' });
+
+    const lente = chercherEtAttendre('porte');
+    chercher('we');
+    await lente;
+
+    expect(resultats()).toEqual(['A (2007)']);
   });
 
   it("n'envoie pas le formulaire et laisse les flèches à la recherche", async () => {
