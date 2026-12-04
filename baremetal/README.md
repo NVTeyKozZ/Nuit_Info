@@ -4,6 +4,15 @@ Un noyau écrit en C# avec [CosmosOS](https://gocosmos.org) (gen3) : il démarre
 DHCP et sert la frise des inventions en HTTP. Les fichiers de `public/` sont rangés dans le noyau à la
 compilation. Les easter eggs n'y sont pas : ils sont hébergés à part.
 
+## Depuis un terminal
+
+    curl localhost:8000                  # la liste des inventions
+    curl localhost:8000/2009-bitcoin     # un article en Markdown (accents et majuscules facultatifs)
+    curl localhost:8000/tag/ia           # recherche par mot-clé
+
+Seuls `curl` et `wget` reçoivent ces réponses ; un navigateur voit la page. Les passages secrets
+n'apparaissent pas dans le terminal.
+
 ## Construire et tester
 
     dotnet tool install -g Cosmos.Tools && cosmos install    # une seule fois

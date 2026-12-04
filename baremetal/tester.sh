@@ -59,6 +59,17 @@ verifier "$(code -X POST "$URL/")" 405 "POST refusé"
 verifier "$(code -I "$URL/index.css")" 200 "HEAD"
 verifier "$(curl -sI -m 10 "$URL/artical-handler.js" | grep -ic 'content-type: text/javascript')" 1 "type du JavaScript"
 
+# Vu d'un terminal : liste, article, recherche ; un navigateur garde la page.
+contient() { curl -s -m 10 "$@" | grep -c -- "$MOTIF"; }
+MOTIF="curl 127.0.0.1:$PORT/2009-bitcoin" ; verifier "$(contient "$URL/")" 1 "curl : liste des inventions"
+MOTIF='<html' ; verifier "$(contient -A 'Mozilla/5.0' "$URL/")" 1 "navigateur : la page"
+curl -s -m 10 -o "$TMP/art" "$URL/2009-bitcoin"; verifier "$(head -1 "$TMP/art")" "$(head -1 "$SITE/resource/2009-bitcoin.md")" "curl : un article en Markdown"
+verifier "$(curl -s -m 10 "$URL/2031-reseau-neuronal" | head -1)" "$(head -1 "$SITE/resource/2031-Réseau-Neuronal.md")" "curl : sans accents ni majuscules"
+MOTIF="/2007-iPhone" ; verifier "$(contient "$URL/tag/APPLE")" 1 "curl : recherche par mot-clé"
+MOTIF="atelier" ; verifier "$(contient "$URL/tag/feuille")" 0 "curl : les passages secrets restent cachés"
+verifier "$(code "$URL/tag/zzz")" 404 "curl : mot-clé inconnu"
+MOTIF="evil" ; verifier "$(contient -H 'Host: <evil>' "$URL/")" 0 "curl : adresse douteuse non recopiée"
+
 rm -f "$TMP"/p*
 for i in 1 2 3 4 5 6; do curl -s -m 30 -o "$TMP/p$i" "$URL/flame.png" & P="${P-} $!"; done
 wait $P
