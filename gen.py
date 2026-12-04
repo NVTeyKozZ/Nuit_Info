@@ -1,30 +1,46 @@
-from pathlib import Path
+import json
 import os
-# TODO prendre l'emplacement du fichier python et pas le current (.)
-dossier = Path("./articles").expanduser()
+import shutil
+from pathlib import Path
 
-nom_md = {f.stem for f in dossier.glob("*.md")}     #créé une liste des fichiers .md sans l'extension
-nom_json = {f.stem for f in dossier.glob("*.json")} #créé une liste des fichiers .json sans l'extension
 
-if nom_md != nom_json:  #compare les deux listes
+base = Path(__file__).resolve().parent
+articles = base / "articles"
+ressource = base / "public" / "resource"
+
+# Repartir d'un dossier propre à chaque génération.
+if ressource.is_symlink():
+    ressource.unlink()
+elif ressource.is_dir():
+    shutil.rmtree(ressource)
+elif ressource.exists():
+    ressource.unlink()
+ressource.mkdir(parents=True)
+
+fichiers_md = sorted(articles.glob("*.md"))
+fichiers_json = sorted(articles.glob("*.json"))
+nom_md = {f.stem for f in fichiers_md}
+nom_json = {f.stem for f in fichiers_json}
+
+if nom_md != nom_json:
     print("Les fichiers .md et .json ne correspondent pas.")
     if nom_md - nom_json:
         print("Il y a des fichiers .md sans .json :", nom_md - nom_json)
     if nom_json - nom_md:
         print("Il y a des fichiers .json sans .md :", nom_json - nom_md)
 
-#prochain exercice : créer un script qui créé le public/ressource/master.json à partir des fichiers .json existants
+master = {}
+for fichier_json in fichiers_json:
+    with fichier_json.open(encoding="utf-8") as fichier:
+        article = json.load(fichier)
+    article.setdefault("type", "article")
+    master[fichier_json.stem] = article
 
-# puis creer des symlink pour les mardkown dans le dossier public/ressource
+with (ressource / "master.json").open("w", encoding="utf-8") as fichier:
+    json.dump(master, fichier, ensure_ascii=False, indent=4)
+    fichier.write("\n")
 
-base = Path(__file__).parent #__file__ permet de mettre le chemin correct quelque soit l'endroit d'où on lance le script
-articles = base / "articles"
-ressource = base / "public" / "ressource"
-ressource.mkdir(parents=True, exist_ok=True)
-
-for md in articles.glob("*.md"):
+for md in fichiers_md:
     lien = ressource / md.name
-    if lien.is_symlink() or lien.exists():
-        lien.unlink()                 # évite l'erreur si le lien existe déjà
     lien.symlink_to(os.path.relpath(md, ressource))
 

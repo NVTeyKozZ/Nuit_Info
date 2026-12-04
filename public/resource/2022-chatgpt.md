@@ -1,0 +1,1 @@
+../../articles/2022-chatgpt.md
