@@ -113,6 +113,18 @@ describe('frise des inventions', () => {
     expect(el('annee').textContent).toBe('2009');
   });
 
+  it('remplit la fenêtre des licences et nettoie le HTML', async () => {
+    await charger({ ...SITE, './resource/licences.json': [{ titre: 'Porte', mentions: ['<a href="x">SCP</a>', '<script>IA'] }] });
+
+    expect(el('liste_licences').enfants.map((l) => l.innerHTML)).toEqual(['<strong>Porte</strong> : <a href="x">SCP</a> ; IA']);
+  });
+
+  it('le dit quand aucun crédit n’est déclaré', async () => {
+    await charger(SITE);
+
+    expect(el('liste_licences').enfants[0].textContent).toBe('Aucun crédit déclaré.');
+  });
+
   it('signale un article introuvable', async () => {
     await charger({ './resource/master.json': INDEX });
 
