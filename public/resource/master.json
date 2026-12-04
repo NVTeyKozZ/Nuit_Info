@@ -1,4 +1,17 @@
 {
+    "1937-Toyota": {
+        "titre": "Toyota",
+        "image": "",
+        "description": "Toyota, une avancée majeure dans l'histoire de l'humanité.",
+        "tags": [
+            "toyota",
+            "industrie",
+            "qualité"
+        ],
+        "date": "1937-08-28",
+        "licence": "Texte Toyota : équipe erreur⁸",
+        "type": "article"
+    },
     "2006-Twitter": {
         "titre": "Twitter",
         "image": "https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Ffr.wikipedia.org%2Fwiki%2FFichier%3ALogo_of_Twitter.svg&ved=0CBcQjRxqFwoTCIj77Kr4t5gDFQAAAAAdAAAAABBV&opi=89978449",
