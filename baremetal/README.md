@@ -43,5 +43,5 @@ simultanés et soixante requêtes à la suite.
 
 ## Particularités de Cosmos contournées
 
-- Un `TcpListener` n'attend qu'une connexion à la fois : le serveur en ouvre douze.
+- Un `TcpListener` n'attend qu'une connexion à la fois : le serveur en ouvre 48.
 - Chaque appel de `Run()` écrit sur le port série : la boucle est à l'intérieur.

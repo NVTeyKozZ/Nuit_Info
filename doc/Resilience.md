@@ -15,7 +15,7 @@ Un onglet caché ne vérifie rien.
 
 ## Dans le noyau (`baremetal/`)
 
-Reprise du DHCP, erreurs attrapées pour chaque visiteur, 64 visiteurs au plus, page de santé `/sante`
+Reprise du DHCP, erreurs attrapées pour chaque visiteur, 48 places d'écoute pour absorber les rafales, 64 visiteurs au plus, page de santé `/sante`
 (voir le [README du noyau](../baremetal/README.md)).
 
 ## Dans Docker
