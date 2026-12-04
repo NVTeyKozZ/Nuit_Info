@@ -23,6 +23,18 @@ async function lire(chemin, format) {
     }
 }
 
+// Un fichier lisible peut quand même contenir n'importe quoi : on ne garde que ce qui a la bonne forme.
+const estObjet = (valeur) => typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur);
+const enListe = (valeur) => Array.isArray(valeur) ? valeur : [];
+const enMots = (valeur) => enListe(valeur).filter((mot) => typeof mot === 'string');
+
+// Les entrées abîmées de l'index sont écartées ; les autres reçoivent au moins un titre et des mots-clés.
+function nettoyerIndex(index) {
+    return Object.fromEntries(Object.entries(index)
+        .filter(([, article]) => estObjet(article))
+        .map(([nom, article]) => [nom, { ...article, titre: article.titre ?? nom, tags: enMots(article.tags) }]));
+}
+
 const loadMaster = () => lire('./resource/master.json', 'json');
 const loadMarkdown = (name) => lire(`./resource/${name}.md`, 'text');
 
@@ -38,7 +50,7 @@ const annee = (article) => String(article?.date ?? '????').slice(0, 4);
 // Les noms des articles qui partagent au moins un mot-clé.
 function findArticles(data, tags) {
     const voulus = new Set(tags.map((tag) => tag.toLowerCase()));
-    return Object.keys(data).filter((nom) => (data[nom].tags ?? []).some((tag) => voulus.has(tag.toLowerCase())));
+    return Object.keys(data).filter((nom) => data[nom].tags.some((tag) => voulus.has(tag.toLowerCase())));
 }
 
 const element = (id) => document.getElementById(id);
@@ -126,7 +138,8 @@ async function montrerLicences() {
     }
     await attendreBibliotheques();
     licencesBrutes = !bibliothequesPretes();
-    const lignes = (licences ?? []).map(ligneLicence);
+    const lignes = enListe(licences).filter(estObjet)
+        .map(({ titre, mentions }) => ligneLicence({ titre: titre ?? "Sans titre", mentions: enListe(mentions) }));
     element("liste_licences").replaceChildren(...(lignes.length ? lignes : [creer("li", "Aucun crédit déclaré.")]));
 }
 
@@ -154,7 +167,10 @@ let passagesLus = false;
 async function chargerPassages() {
     const declares = await lire('./resource/passages.json', 'json');
     if (!declares) return false;
-    passages = declares.map((passage) => ({ ...passage, url: adresseDePorte(passage.url) }));
+    // Une porte sans titre ou sans adresse ne mène nulle part.
+    passages = enListe(declares)
+        .filter((passage) => estObjet(passage) && typeof passage.url === "string" && passage.titre)
+        .map((passage) => ({ ...passage, tags: enMots(passage.tags), url: adresseDePorte(passage.url) }));
     passagesLus = true;
     return true;
 }
@@ -163,7 +179,7 @@ const motsDesArticles = new Map();
 
 function proposerMots() {
     for (const nom of noms) {
-        for (const tag of articles[nom].tags ?? []) motsDesArticles.set(simplifier(tag), tag);
+        for (const tag of articles[nom].tags) motsDesArticles.set(simplifier(tag), tag);
     }
     element("liste_tags").replaceChildren(...[...motsDesArticles.values()].sort((a, b) => a.localeCompare(b)).map((tag) => {
         const option = creer("option", "");
@@ -182,7 +198,7 @@ function boutonArticle(nom) {
 // Un easter egg ne se révèle qu'avec un de ses mots exacts, qu'aucun article n'utilise.
 function trouverPassages(mot) {
     if (motsDesArticles.has(mot)) return [];
-    return passages.filter((passage) => (passage.tags ?? []).some((tag) => simplifier(tag) === mot));
+    return passages.filter((passage) => passage.tags.some((tag) => simplifier(tag) === mot));
 }
 
 // Une porte n'est proposée que si le serveur derrière elle répond.
@@ -227,7 +243,7 @@ async function chercher(saisie) {
         return;
     }
     const lignes = noms
-        .filter((nom) => (articles[nom].tags ?? []).some((tag) => simplifier(tag).startsWith(mot)))
+        .filter((nom) => articles[nom].tags.some((tag) => simplifier(tag).startsWith(mot)))
         .map((nom) => {
             const ligne = creer("li", "");
             ligne.replaceChildren(boutonArticle(nom));
@@ -246,7 +262,7 @@ async function chercher(saisie) {
 }
 
 function montrerEtiquettes(nom) {
-    const tags = articles[nom]?.tags ?? [];
+    const { tags } = articles[nom];
     element("etiquettes").replaceChildren(...tags.map((tag) => {
         // Cliquer sur un mot-clé lance la recherche.
         const bouton = creer("button", `#${tag}`);
@@ -438,11 +454,11 @@ function lireAdresse() {
 // Lit l'index puis affiche la frise ; en cas d'échec, le visiteur peut réessayer.
 const demarrer = sansDoublon(async () => {
     const index = await loadMaster();
-    if (!index) {
+    if (!estObjet(index)) {
         montrerPanne("Impossible de charger la frise. Le serveur ne répond peut-être plus.", demarrer);
         return;
     }
-    Object.assign(articles, index);
+    Object.assign(articles, nettoyerIndex(index));
     noms.push(...trierParDate(articles));
     friseLue = true;
     proposerMots();

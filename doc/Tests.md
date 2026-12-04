@@ -2,9 +2,9 @@
 
 | Suite | Commande | Tests | Comptée par la pipeline |
 |---|---|---|---|
-| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov=construire_pages --cov-branch` | 23 (couverture 100 %) | oui |
-| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 68 | oui |
-| C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
+| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov=construire_pages --cov-branch` | 30 (couverture 100 %) | oui |
+| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 78 | oui |
+| C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 64 | non (C# non pris en charge) |
 
 ## Faits
 
@@ -13,7 +13,7 @@
 - lien symbolique relatif vers chaque Markdown et chaque image d'article ; accents conservés
 - `.json` sans `.md` et `.md` sans `.json` signalés
 - ancienne sortie remplacée (dossier, fichier ou lien) sans effacer la cible d'un lien
-- JSON invalide : la génération s'arrête
+- entrée invalide (JSON mal écrit, mauvais encodage, mauvaise forme) : la génération s'arrête et nomme le fichier
 - lancement direct, avec le dossier du site en argument facultatif
 
 ### Version GitHub Pages (`construire_pages.py`)
@@ -32,6 +32,8 @@
 - duel : phases, paiements, apprentissage de l'IA, main non abandonnable
 - croupier menteur : un seul bluff, thèmes distincts, conseil piégé, paiement
 - sécurité : pas de chemin libre, pas de mise par l'IA sans accord
+- croupier sans modèle : jeux reconnus par mots-clés, message trop long coupé
+- serveur complet : clé `CASINO_MCP_CLE` exigée sur `/mcp`, refus au-delà de 120 appels par minute
 
 ### Front (`public/`)
 - frise triée par date, page secrète ignorée, lien direct par `#nom`
@@ -43,10 +45,12 @@
 
 - cartes spéciales : rencontre, retournement, easter egg affiché dedans
 
+### Entrées invalides et pannes simulées
+- index, portes et crédits mal formés : écartés sans planter la page
+- casino sans index lisible : il démarre avec le paquet de secours
+
 ### Casino, côté navigateur
 - fenêtre de reconnexion Blazor : états, reprise, rechargement, serveur injoignable
 
 ## À faire
-- [ ] `Croupier.cs` : repli par mots-clés sans modèle
-- [ ] clé `CASINO_MCP_CLE` et limite de débit sur `/mcp` (test d'intégration)
 - [ ] scripts Godot : non testés

@@ -12,12 +12,26 @@ IMAGES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 CHAMPS_LICENCE = ("licence", "license", "lisence", "credit", "credits")
 
 
+def lire_json(fichier: Path) -> dict:
+    """Lit un .json d'article ou d'easter egg. En cas d'erreur, le message dit quel fichier corriger."""
+    try:
+        # « utf-8-sig » : certains éditeurs ajoutent une marque invisible au début du fichier.
+        donnees = json.loads(fichier.read_text(encoding="utf-8-sig"))
+    except ValueError as erreur:  # JSON mal écrit, ou fichier qui n'est pas en UTF-8
+        raise ValueError(f"{fichier} : fichier illisible ({erreur})") from erreur
+    if not isinstance(donnees, dict):
+        raise ValueError(f"{fichier} : un objet {{ ... }} est attendu")
+    mots = donnees.get("tags", [])
+    if not isinstance(mots, list) or not all(isinstance(mot, str) for mot in mots):
+        raise ValueError(f'{fichier} : "tags" doit être une liste de mots')
+    return donnees
+
+
 def lire_licences(base: Path) -> list:
     """Rassemble les licences et crédits déclarés dans les .json des articles et des easter eggs."""
     licences = []
     for fichier_json in sorted(base.glob("articles/*.json")) + sorted(base.glob("easteregg/*/*.json")):
-        with fichier_json.open(encoding="utf-8") as fichier:
-            donnees = json.load(fichier)
+        donnees = lire_json(fichier_json)
         mentions = []
         for cle, valeur in donnees.items():
             if cle.lower() in CHAMPS_LICENCE:
@@ -31,8 +45,7 @@ def lire_passages(base: Path) -> list:
     """Les easter eggs hébergés à part : ceux dont le .json donne une adresse."""
     passages = []
     for fichier_json in sorted(base.glob("easteregg/*/*.json")):
-        with fichier_json.open(encoding="utf-8") as fichier:
-            donnees = json.load(fichier)
+        donnees = lire_json(fichier_json)
         if donnees.get("url"):
             passages.append({cle: donnees.get(cle, "") for cle in ("titre", "description", "url", "tags", "date")})
     return passages
@@ -84,8 +97,7 @@ def generer(base: Path) -> None:
 
     master = {}
     for fichier_json in fichiers_json:
-        with fichier_json.open(encoding="utf-8") as fichier:
-            article = json.load(fichier)
+        article = lire_json(fichier_json)
         article.setdefault("type", "article")
         master[fichier_json.stem] = article
 

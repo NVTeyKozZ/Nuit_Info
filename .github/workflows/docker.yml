@@ -1,8 +1,10 @@
 # Vérifie que « docker compose up --build » suffit, comme le fera le jury.
 name: Docker
+# Seulement sur les pull requests (et à la main) : un run à chaque push sur dev noyait l'historique des
+# exécutions, que le défi qualité ne relit que sur les 100 dernières.
 on:
-  push:
-    branches: [dev]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,7 +1,7 @@
 # Docker : réglages détaillés
 
-> **Note :** ces images n'ont encore jamais été construites ni testées avec Docker. Les fichiers ont
-> seulement été relus. En cas d'erreur, voir le [dépannage](#dépannage).
+> Les images sont construites et les quatre services interrogés par GitHub Actions à chaque pull request
+> vers `main` (`.github/workflows/docker.yml`). En cas d'erreur chez vous, voir le [dépannage](#dépannage).
 
 Le démarrage en une commande est décrit dans le [README](../README.md).
 
