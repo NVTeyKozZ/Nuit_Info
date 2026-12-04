@@ -27,6 +27,17 @@ def lire_licences(base: Path) -> list:
     return licences
 
 
+def lire_passages(base: Path) -> list:
+    """Les easter eggs hébergés à part : ceux dont le .json donne une adresse."""
+    passages = []
+    for fichier_json in sorted(base.glob("easteregg/*/*.json")):
+        with fichier_json.open(encoding="utf-8") as fichier:
+            donnees = json.load(fichier)
+        if donnees.get("url"):
+            passages.append({cle: donnees.get(cle, "") for cle in ("titre", "description", "url", "tags")})
+    return passages
+
+
 def ecrire_json(chemin: Path, donnees) -> None:
     with chemin.open("w", encoding="utf-8") as fichier:
         json.dump(donnees, fichier, ensure_ascii=False, indent=4)
@@ -68,6 +79,7 @@ def generer(base: Path) -> None:
 
     ecrire_json(ressource / "master.json", master)
     ecrire_json(ressource / "licences.json", lire_licences(base))
+    ecrire_json(ressource / "passages.json", lire_passages(base))
 
     # Les images placées à côté des articles sont liées elles aussi.
     images = [f for f in sorted(articles.glob("*")) if f.suffix.lower() in IMAGES]
