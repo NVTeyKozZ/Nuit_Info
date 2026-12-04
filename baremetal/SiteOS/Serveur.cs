@@ -15,12 +15,15 @@ public class Serveur
     private const int Morceau = 1024;
     private const int RequeteMax = 4096;
     private const int Places = 12;            // connexions pouvant arriver en même temps
+    private const int VisiteursMax = 64;      // au-delà, le plus ancien laisse sa place
+    private const int ToursMax = 20000 / Pause; // durée maximale d'une visite, même bavarde
 
     private sealed class Visiteur(TcpClient client)
     {
         public readonly TcpClient Client = client;
         public readonly StringBuilder Requete = new();
         public int Attente;
+        public int Age;
     }
 
     // Dans Cosmos, un écouteur n'attend qu'une connexion à la fois : on en ouvre plusieurs.
@@ -30,33 +33,63 @@ public class Serveur
 
     public void Demarrer()
     {
-        for (int i = 0; i < Places; i++)
-        {
-            ecoutes[i] = new TcpListener(IPAddress.Any, 80);
-            ecoutes[i].Start();
-        }
+        for (int i = 0; i < Places; i++) Ouvrir(i);
+    }
+
+    private void Ouvrir(int place)
+    {
+        ecoutes[place] = new TcpListener(IPAddress.Any, 80);
+        ecoutes[place].Start();
     }
 
     public void Tour()
     {
-        foreach (TcpListener ecoute in ecoutes)
-            if (ecoute.Pending()) visiteurs.Add(new Visiteur(ecoute.AcceptTcpClient()));
+        for (int i = 0; i < Places; i++) Accueillir(i);
 
         for (int i = visiteurs.Count - 1; i >= 0; i--)
         {
             try
             {
-                if (!Ecouter(visiteurs[i])) continue;
+                if (++visiteurs[i].Age < ToursMax && !Ecouter(visiteurs[i])) continue;
             }
             catch (Exception e)
             {
                 Console.WriteLine("Visiteur perdu : " + e.Message);
             }
-            visiteurs[i].Client.Close();
-            visiteurs.RemoveAt(i);
+            Raccrocher(i);
         }
 
         TimerManager.Wait(Pause);
+    }
+
+    private void Accueillir(int place)
+    {
+        try
+        {
+            if (!ecoutes[place].Pending()) return;
+            if (visiteurs.Count >= VisiteursMax) Raccrocher(0);
+            visiteurs.Add(new Visiteur(ecoutes[place].AcceptTcpClient()));
+        }
+        catch (Exception e)
+        {
+            // Un écouteur abîmé est remplacé, pour ne pas perdre sa place pour toujours.
+            Console.WriteLine("Ecouteur relance : " + e.Message);
+            Ouvrir(place);
+        }
+    }
+
+    private void Raccrocher(int i)
+    {
+        Visiteur v = visiteurs[i];
+        visiteurs.RemoveAt(i);
+        try
+        {
+            v.Client.Close();
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine("Fermeture difficile : " + e.Message);
+        }
     }
 
     /// <summary>Vrai quand la conversation est terminée.</summary>

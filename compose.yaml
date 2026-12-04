@@ -1,17 +1,20 @@
-# docker compose up --build
+# Une seule commande :  docker compose up --build -d     puis http://localhost:8000
 services:
   site:                      # la frise, servie par notre noyau dans une machine simulée
+    restart: unless-stopped
     build: { context: ., dockerfile: docker/siteos.Dockerfile }
     ports: ["8000:8080"]
     # Décommenter sur une machine Linux qui a KVM :
     # devices: ["/dev/kvm"]
   casino:
+    restart: unless-stopped
     build: { context: ., dockerfile: docker/casino.Dockerfile }
     ports: ["5122:8080"]
-    volumes: ["./easteregg/casino/models:/models:ro"]
   backrooms:
+    restart: unless-stopped
     build: { context: ., dockerfile: docker/backrooms.Dockerfile }
     ports: ["8043:8080"]
   greenskill:
+    restart: unless-stopped
     build: { context: ., dockerfile: docker/greenskill.Dockerfile }
     ports: ["8044:8080"]

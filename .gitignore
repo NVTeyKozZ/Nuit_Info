@@ -21,3 +21,4 @@ TestResults/
 
 # Fichiers temporaires de Claude Code (le skill, lui, est versionné)
 .claude/*.lock
+.claude/worktrees/

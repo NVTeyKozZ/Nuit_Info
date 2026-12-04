@@ -7,7 +7,9 @@
             "Backrooms",
             "Porte",
             "Invention"
-        ]
+        ],
+        "indice": "Pour sortir, tentez votre chance : trois fois le chiffre sept.",
+        "date": "2043-02-30"
     },
     {
         "titre": "Le Croupier",
@@ -19,7 +21,9 @@
             "jeu",
             "mcp",
             "777"
-        ]
+        ],
+        "indice": "La maison vous souffle : une chose verte qui tombe en automne cache un atelier venu de 2033.",
+        "date": "2026-12-03"
     },
     {
         "titre": "L'atelier GreenSkill",
@@ -28,6 +32,8 @@
         "tags": [
             "feuille",
             "greenskill"
-        ]
+        ],
+        "indice": "La porte suivante porte bien son nom : cherchez ce qui sépare deux pièces.",
+        "date": "2033-04-22"
     }
 ]

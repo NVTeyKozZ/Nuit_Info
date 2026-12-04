@@ -72,7 +72,18 @@ def test_passages_secrets_des_easter_eggs_avec_adresse(tmp_path):
     generer(tmp_path)
 
     passages = json.loads((tmp_path / "public" / "resource" / "passages.json").read_text(encoding="utf-8"))
-    assert passages == [{"titre": "Porte", "description": "", "url": "http://x/", "tags": ["porte"]}]
+    assert passages == [{"titre": "Porte", "description": "", "url": "http://x/", "tags": ["porte"], "indice": "", "date": ""}]
+
+
+def test_index_texte_pour_le_terminal(tmp_path):
+    ecrire(tmp_path, "b", {"titre": "Deux\tmots", "date": "2009-01-01", "tags": ["ia", "web"]}, "# B")
+    ecrire(tmp_path, "a", {"date": "2007-05-05"}, "# A")
+    ecrire(tmp_path, "sans_texte", {"titre": "Caché", "date": "2001-01-01"})
+
+    generer(tmp_path)
+
+    index_texte = (tmp_path / "public" / "resource" / "index.tsv").read_text(encoding="utf-8")
+    assert index_texte == "a\t2007\ta\t\nb\t2009\tDeux mots\tia,web\n"
 
 
 def test_les_images_des_articles_sont_liees(tmp_path):
@@ -131,7 +142,7 @@ def test_ancienne_sortie_remplacee(tmp_path, forme):
 
     generer(tmp_path)
 
-    assert sorted(p.name for p in sortie.iterdir()) == ["a.md", "licences.json", "master.json", "passages.json"]
+    assert sorted(p.name for p in sortie.iterdir()) == ["a.md", "index.tsv", "licences.json", "master.json", "passages.json"]
     if forme == "lien":
         # La cible d'un ancien lien n'est jamais effacée.
         assert (tmp_path / "ailleurs" / "a_garder").exists()
