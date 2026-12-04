@@ -1,0 +1,11 @@
+# Résultats de construction .NET et Godot
+bin/
+obj/
+.godot/
+AppBundle/
+
+# Modèles de langage (trop lourds pour Git)
+*.gguf
+
+# Divers
+.Rhistory

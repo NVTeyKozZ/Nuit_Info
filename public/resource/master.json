@@ -1,13 +1,49 @@
 {
-    "2006-la-wii": {
-        "titre": "la wii",
-        "image": "lien.com/image",
-        "description": "la wii",
+    "20..-Erreur": {
+        "titre": "LIMINA",
+        "image": "SCP_004.webp",
+        "description": "Une porte. Elle n'était pas là avant.",
         "tags": [
-            "wii",
-            "netendo"
+            "Backrooms",
+            "Porte",
+            "Invention"
         ],
-        "date": "2006-12-03",
+        "date": "2043-02-30",
+        "url": "Page_Backroom.html",
+        "credit": "Image de SCP-004: CC by CA <a href='https://www.scp-wiki.net/scp-004'>SCP-004</a> Modifié par IA",
+        "type": "article"
+    },
+    "2006-Twitter": {
+        "titre": "Twitter",
+        "image": "https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Ffr.wikipedia.org%2Fwiki%2FFichier%3ALogo_of_Twitter.svg&ved=0CBcQjRxqFwoTCIj77Kr4t5gDFQAAAAAdAAAAABBV&opi=89978449",
+        "description": "Twitter est un réseau social de microblogging créé en 2006 par Jack Dorsey, Biz Stone et Evan Williams. Il permet aux utilisateurs de publier des messages courts appelés tweets, limités à 280 caractères, et de suivre les tweets d'autres utilisateurs.",
+        "tags": [
+            "Twitter",
+            "social"
+        ],
+        "date": "2006-03-21",
+        "type": "article"
+    },
+    "2007-iPhone": {
+        "titre": "iPhone",
+        "image": "https://static.fnac-static.com/multimedia/Images/FR/NR/eb/f5/9a/10155499/1520-1/tsp20250217134948/APPLE-IPHONE-1.jpg",
+        "description": "En 2007, Apple a lancé l'iPhone, un smartphone révolutionnaire qui a changé la façon dont les gens interagissent avec la technologie mobile grâce à son écran tactile.",
+        "tags": [
+            "iPhone",
+            "Apple"
+        ],
+        "date": "2007-06-29",
+        "type": "article"
+    },
+    "2008-mignaturisation_trou_noir": {
+        "titre": "Mignaturisation d'un trou noir",
+        "image": "https://img.static-rmg.be/a/view/q75/w962/h503/2049330/point-noir-png.png",
+        "description": "La mignaturisation d'un trou noir est un phénomène astrophysique où un trou noir devient très petit et dense.",
+        "tags": [
+            "trou noir",
+            "astrophysique"
+        ],
+        "date": "2008-02-30",
         "type": "article"
     },
     "2009-bitcoin": {
@@ -52,6 +88,21 @@
             "ia"
         ],
         "date": "2022-11-30",
+        "type": "article"
+    },
+    "2031-Réseau-Neuronal": {
+        "titre": "Noosphère",
+        "image": "2031.png",
+        "description": "Internet relié directement au cerveau par une interface non invasive.",
+        "date": "2031-04-16",
+        "tags": [
+            "noosphère",
+            "neuralink",
+            "cerveau"
+        ],
+        "credit": [
+            "Image de Neoosphère générée par IA"
+        ],
         "type": "article"
     }
 }
