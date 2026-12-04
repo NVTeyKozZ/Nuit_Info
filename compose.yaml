@@ -1,4 +1,4 @@
-# docker compose up --build
+# Une seule commande :  docker compose up --build -d     puis http://localhost:8000
 services:
   site:                      # la frise, servie par notre noyau dans une machine simulée
     restart: unless-stopped
@@ -10,7 +10,6 @@ services:
     restart: unless-stopped
     build: { context: ., dockerfile: docker/casino.Dockerfile }
     ports: ["5122:8080"]
-    volumes: ["./easteregg/casino/models:/models:ro"]
   backrooms:
     restart: unless-stopped
     build: { context: ., dockerfile: docker/backrooms.Dockerfile }
