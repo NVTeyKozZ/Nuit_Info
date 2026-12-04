@@ -360,3 +360,22 @@ article .entrer {
 	border-radius: 12px;
 	box-shadow: 3px 3px 0 var(--encre);
 }
+
+/* Les flèches rondes, idée venue de la branche front_end. */
+#avant,
+#apres {
+	border-radius: 50%;
+	min-width: 46px;
+	min-height: 46px;
+}
+
+.page_credits {
+	align-items: center;
+	text-align: center;
+}
+
+.page_credits img {
+	max-width: min(100% - 32px, 420px);
+	border: 2px solid var(--encre);
+	border-radius: 12px;
+}
