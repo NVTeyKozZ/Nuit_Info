@@ -8,6 +8,31 @@ from pathlib import Path
 IMAGES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 
 
+# Les noms de champ acceptés pour déclarer une licence ou un crédit dans un .json.
+CHAMPS_LICENCE = ("licence", "license", "lisence", "credit", "credits")
+
+
+def lire_licences(base: Path) -> list:
+    """Rassemble les licences et crédits déclarés dans les .json des articles et des easter eggs."""
+    licences = []
+    for fichier_json in sorted(base.glob("articles/*.json")) + sorted(base.glob("easteregg/*/*.json")):
+        with fichier_json.open(encoding="utf-8") as fichier:
+            donnees = json.load(fichier)
+        mentions = []
+        for cle, valeur in donnees.items():
+            if cle.lower() in CHAMPS_LICENCE:
+                mentions += valeur if isinstance(valeur, list) else [valeur]
+        if mentions:
+            licences.append({"titre": donnees.get("titre", fichier_json.stem), "mentions": mentions})
+    return licences
+
+
+def ecrire_json(chemin: Path, donnees) -> None:
+    with chemin.open("w", encoding="utf-8") as fichier:
+        json.dump(donnees, fichier, ensure_ascii=False, indent=4)
+        fichier.write("\n")
+
+
 def generer(base: Path) -> None:
     """Régénère public/resource à partir des articles du dossier donné."""
     articles = base / "articles"
@@ -41,9 +66,8 @@ def generer(base: Path) -> None:
         article.setdefault("type", "article")
         master[fichier_json.stem] = article
 
-    with (ressource / "master.json").open("w", encoding="utf-8") as fichier:
-        json.dump(master, fichier, ensure_ascii=False, indent=4)
-        fichier.write("\n")
+    ecrire_json(ressource / "master.json", master)
+    ecrire_json(ressource / "licences.json", lire_licences(base))
 
     # Les images placées à côté des articles sont liées elles aussi.
     images = [f for f in sorted(articles.glob("*")) if f.suffix.lower() in IMAGES]
