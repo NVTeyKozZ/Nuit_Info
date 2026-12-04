@@ -78,3 +78,6 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode(o => o.ContentSecurityFrameAncestorsPolicy = $"'self' {sites}");
 
 app.Run();
+
+// Rendu visible pour les tests d'intégration, qui démarrent le serveur complet.
+public partial class Program;
