@@ -126,29 +126,64 @@ function garderCarnet() {
     }
 }
 
-function montrerCarnet() {
-    const trouvees = passages.filter((passage) => ouvertes.has(passage.titre));
-    element("carnet").hidden = trouvees.length === 0;
+function lienPorte(adresse, texte) {
+    const lien = creer("a", texte);
+    lien.href = adresse;
+    lien.target = "_blank";
+    lien.rel = "noopener";
+    return lien;
+}
+
+// Une porte déjà ouverte : un lien si son serveur répond. Sans réponse connue, on est en train de frapper.
+function ligneCarnet(passage, repond) {
+    let porte = creer("span", `${passage.titre} (on frappe…)`);
+    if (repond === true) porte = lienPorte(passage.url, `🚪 ${passage.titre}`);
+    if (repond === false) porte = creer("span", `${passage.titre} (porte fermée pour le moment)`);
+    const ligne = creer("li", "");
+    ligne.replaceChildren(porte, creer("p", passage.indice || "Aucun indice ici."));
+    return ligne;
+}
+
+// « actives » : les portes dont le serveur répond, absent tant qu'on ne le sait pas.
+function dessinerCarnet(trouvees, actives) {
     element("compte").textContent = `${trouvees.length} / ${passages.length} portes ouvertes`;
-    const lignes = trouvees.map((passage) => creer("li", `${passage.titre} : ${passage.indice || "aucun indice ici."}`));
+    const lignes = trouvees.map((passage) => ligneCarnet(passage, actives?.has(passage)));
     if (trouvees.length === passages.length) {
         lignes.push(creer("li", "🏆 Toutes les portes sont ouvertes. La frise n'a plus de secret… ou presque."));
     }
     element("indices").replaceChildren(...lignes);
+    // Les portes pas encore découvertes restent secrètes : on dit seulement combien répondent.
+    const cachees = [...actives ?? []].filter((passage) => !ouvertes.has(passage.titre)).length;
+    const pluriel = cachees > 1 ? "s" : "";
+    element("restantes").textContent = cachees ? `${cachees} porte${pluriel} active${pluriel} à découvrir.` : "";
 }
 
-function noterPorte(titre) {
+let carnetEnCours = 0;
+
+async function montrerCarnet() {
+    const numero = ++carnetEnCours;
+    const trouvees = passages.filter((passage) => ouvertes.has(passage.titre));
+    element("carnet").hidden = trouvees.length === 0;
+    dessinerCarnet(trouvees);
+    // Carnet vide : on ne frappe à aucune porte.
+    if (trouvees.length === 0) return;
+    const reponses = await Promise.all(passages.map((passage) => serveurActif(passage.url)));
+    // Le carnet a pu changer (nouvelle porte, effacement) pendant qu'on frappait.
+    if (numero !== carnetEnCours) return;
+    dessinerCarnet(trouvees, new Set(passages.filter((_, i) => reponses[i])));
+}
+
+async function noterPorte(titre) {
     ouvertes.add(titre);
     garderCarnet();
-    montrerCarnet();
+    await montrerCarnet();
 }
 
 function cartePassage(passage) {
-    const lien = creer("a", `🚪 Passage secret : ${passage.titre}`);
-    lien.href = passage.url;
-    lien.target = "_blank";
-    lien.rel = "noopener";
-    lien.addEventListener("click", () => noterPorte(passage.titre));
+    const lien = lienPorte(passage.url, `🚪 Passage secret : ${passage.titre}`);
+    lien.addEventListener("click", async () => {
+        await noterPorte(passage.titre);
+    });
     const carte = creer("li", "");
     carte.className = "carte";
     carte.replaceChildren(lien, creer("p", passage.description ?? ""));
@@ -238,11 +273,10 @@ slider.max = Math.max(noms.length - 1, 0);
 element("debut").textContent = noms.length ? annee(articles[noms[0]]) : "";
 element("fin").textContent = noms.length ? annee(articles[noms.at(-1)]) : "";
 
-montrerCarnet();
-element("oublier").addEventListener("click", () => {
+element("oublier").addEventListener("click", async () => {
     ouvertes.clear();
     garderCarnet();
-    montrerCarnet();
+    await montrerCarnet();
 });
 element("recherche").addEventListener("input", () => chercher(element("recherche").value));
 element("formulaire").addEventListener("submit", (e) => e.preventDefault());
@@ -263,4 +297,5 @@ document.addEventListener("keydown", async (e) => {
 
 // Un lien avec #nom-de-l-article ouvre directement le bon.
 const demandeDansLien = noms.indexOf(decodeURIComponent(location.hash.slice(1)));
-await afficher(Math.max(demandeDansLien, 0));
+// En parallèle : une porte lente à répondre ne retarde pas la frise.
+await Promise.all([afficher(Math.max(demandeDansLien, 0)), montrerCarnet()]);
