@@ -152,8 +152,33 @@ def test_json_invalide_arrete_la_generation(tmp_path):
     ecrire(tmp_path, "a", texte="# A")
     (tmp_path / "articles" / "a.json").write_text("{pas du json", encoding="utf-8")
 
-    with pytest.raises(json.JSONDecodeError):
+    with pytest.raises(ValueError, match="a.json : fichier illisible"):
         generer(tmp_path)
+
+
+@pytest.mark.parametrize("contenu, message", [
+    (b"", "fichier illisible"),
+    (b'{"titre": "\xe9"}', "fichier illisible"),  # enregistré en Latin-1
+    (b'["pas", "un", "objet"]', "un objet"),
+    (b"null", "un objet"),
+    (b'{"tags": "ia, web"}', "liste de mots"),
+    (b'{"tags": ["ia", 3]}', "liste de mots"),
+])
+def test_entree_invalide_nomme_le_fichier(tmp_path, contenu, message):
+    ecrire(tmp_path, "a", texte="# A")
+    (tmp_path / "articles" / "a.json").write_bytes(contenu)
+
+    with pytest.raises(ValueError, match=f"a.json : .*{message}"):
+        generer(tmp_path)
+
+
+def test_marque_utf8_en_tete_toleree(tmp_path):
+    ecrire(tmp_path, "a", texte="# A")
+    (tmp_path / "articles" / "a.json").write_text('{"titre": "Été"}', encoding="utf-8-sig")
+
+    generer(tmp_path)
+
+    assert index(tmp_path)["a"]["titre"] == "Été"
 
 
 def test_lancement_direct_sur_un_dossier_donne(tmp_path, monkeypatch):
