@@ -26,3 +26,12 @@ Elles ne peuvent pas être rendut par curl (pour l'instant).
 Pas de server dynamique, un genre de majax directmeent qui tape dans un "json master".
 Ce json master est générée par un script. Puis le Js client utilise le json master pour fetch les pages demander.
 
+## Organisation des fichiers
+
+- images: Contient toutes les images utilisers
+- articles : Contien `json` + `md`
+- easteregg
+    - page easter egg avec un seul `json`
+- doc: contient la documentation
+- public: page html static et js client
+    - resource: contient les fichiers `master.json` et symlink pour md de article

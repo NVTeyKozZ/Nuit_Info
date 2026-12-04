@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Carte3D.cs" id="jeu_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2i1bo"]
+cull_mode = 2
+albedo_color = Color(0.9607843, 0.9411765, 0.88235295, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_7386u"]
+size = Vector3(1.3, 1.9, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xlsfw"]
+size = Vector3(1.22, 1.82, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nt8ne"]
+cull_mode = 2
+albedo_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_8in64"]
+size = Vector3(1.22, 1.82, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plide"]
+cull_mode = 2
+albedo_color = Color(0.94509804, 0.76862746, 0.05882353, 1)
+metallic = 0.48
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_1r5y0"]
+size = Vector3(1.04, 0.05, 0.006)
+
+[sub_resource type="BoxMesh" id="BoxMesh_odgbs"]
+size = Vector3(1.04, 0.05, 0.006)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bsyxa"]
+size = Vector3(0.05, 1.56, 0.006)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xwnts"]
+size = Vector3(0.05, 1.56, 0.006)
+
+[node name="Carte3D" type="Node3D" unique_id=1329861197]
+script = ExtResource("jeu_script")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=2006648562]
+
+[node name="Corps" type="MeshInstance3D" parent="Pivot" unique_id=1414437986]
+material_override = SubResource("StandardMaterial3D_2i1bo")
+mesh = SubResource("BoxMesh_7386u")
+
+[node name="Face" type="Node3D" parent="Pivot" unique_id=924725659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.032)
+
+[node name="Fond" type="MeshInstance3D" parent="Pivot/Face" unique_id=467932264]
+material_override = SubResource("StandardMaterial3D_2i1bo")
+mesh = SubResource("BoxMesh_xlsfw")
+
+[node name="Valeur" type="Label3D" parent="Pivot/Face" unique_id=1739695982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.012)
+pixel_size = 0.0062
+double_sided = false
+modulate = Color(0.09019608, 0.1254902, 0.16470589, 1)
+text = "A"
+font_size = 128
+outline_size = 0
+
+[node name="CoinHaut" type="Label3D" parent="Pivot/Face" unique_id=448906074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.7, 0.012)
+double_sided = false
+modulate = Color(0.09019608, 0.1254902, 0.16470589, 1)
+text = "A"
+font_size = 48
+outline_size = 0
+
+[node name="CoinBas" type="Label3D" parent="Pivot/Face" unique_id=949863466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.7, 0.012)
+double_sided = false
+modulate = Color(0.09019608, 0.1254902, 0.16470589, 1)
+text = "A"
+font_size = 48
+outline_size = 0
+
+[node name="Mention" type="Label3D" parent="Pivot/Face" unique_id=1830989601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0.012)
+double_sided = false
+modulate = Color(0.9607843, 0.9411765, 0.88235295, 1)
+font_size = 56
+outline_size = 0
+
+[node name="Dos" type="Node3D" parent="Pivot" unique_id=1845652475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.032)
+
+[node name="Fond" type="MeshInstance3D" parent="Pivot/Dos" unique_id=849102846]
+material_override = SubResource("StandardMaterial3D_nt8ne")
+mesh = SubResource("BoxMesh_8in64")
+
+[node name="BordHaut" type="MeshInstance3D" parent="Pivot/Dos" unique_id=875938055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, -0.006)
+material_override = SubResource("StandardMaterial3D_plide")
+mesh = SubResource("BoxMesh_1r5y0")
+
+[node name="BordBas" type="MeshInstance3D" parent="Pivot/Dos" unique_id=13251885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.76, -0.006)
+material_override = SubResource("StandardMaterial3D_plide")
+mesh = SubResource("BoxMesh_odgbs")
+
+[node name="BordGauche" type="MeshInstance3D" parent="Pivot/Dos" unique_id=1818689502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.006)
+material_override = SubResource("StandardMaterial3D_plide")
+mesh = SubResource("BoxMesh_bsyxa")
+
+[node name="BordDroite" type="MeshInstance3D" parent="Pivot/Dos" unique_id=1516256714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.006)
+material_override = SubResource("StandardMaterial3D_plide")
+mesh = SubResource("BoxMesh_xwnts")
+
+[node name="Symbole" type="Label3D" parent="Pivot/Dos" unique_id=1674819860]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.016)
+pixel_size = 0.0062
+double_sided = false
+modulate = Color(0.9607843, 0.9411765, 0.88235295, 1)
+text = "?"
+font_size = 128
+outline_size = 0

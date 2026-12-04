@@ -1,0 +1,17 @@
+{
+  "exclus": [ "20..-Erreur", "2008-mignaturisation_trou_noir", "2031-Réseau-Neuronal" ],
+  "faux": [
+    { "id": "dreamly",     "titre": "Dreamly",            "date": "2010-05-12", "description": "Casque vendu au grand public qui enregistre les rêves en vidéo.",                      "explication": "Aucun appareil grand public ne sait filmer les rêves." },
+    { "id": "aboiphone",   "titre": "AboiPhone",          "date": "2012-09-03", "description": "Application qui traduit les aboiements d'un chien en phrases complètes et fidèles.",   "explication": "Aucune application ne traduit fidèlement un chien en phrases." },
+    { "id": "solarnight",  "titre": "SolarNight",         "date": "2015-02-18", "description": "Panneau solaire qui produit au clair de lune autant d'énergie qu'en plein midi.",       "explication": "Le clair de lune est des centaines de milliers de fois plus faible que le soleil." },
+    { "id": "wifood",      "titre": "WiFood",             "date": "2016-06-21", "description": "Four connecté qui reçoit des plats cuisinés directement par le Wi-Fi.",                 "explication": "Le Wi-Fi transporte des données, pas de la nourriture." },
+    { "id": "aquacharge",  "titre": "AquaCharge",         "date": "2013-11-07", "description": "Batterie de téléphone rechargée pour un an avec un seul verre d'eau.",                   "explication": "L'eau n'est pas un carburant : cette batterie violerait la conservation de l'énergie." },
+    { "id": "chronomail",  "titre": "Chronomail",         "date": "2009-04-01", "description": "Messagerie permettant d'envoyer un courriel qui arrive la veille.",                      "explication": "Aucun message ne peut remonter le temps." },
+    { "id": "troismots",   "titre": "Trimot",             "date": "2008-10-14", "description": "Réseau social limité à trois mots par message, devenu l'outil officiel de l'ONU.",       "explication": "Ce réseau et ce statut officiel n'existent pas." },
+    { "id": "eurocroc",    "titre": "EuroCroc",           "date": "2014-01-20", "description": "Cryptomonnaie devenue la monnaie officielle de toute l'Union européenne.",               "explication": "La monnaie officielle de la zone euro reste l'euro." },
+    { "id": "gravibottes", "titre": "Gravi-Bottes",       "date": "2019-08-09", "description": "Chaussures vendues en supermarché pour marcher sur les murs et les plafonds.",           "explication": "Aucune chaussure de ce genre n'est vendue." },
+    { "id": "sommeilx",    "titre": "Sommeil Express",    "date": "2020-03-15", "description": "Pilule qui remplace définitivement huit heures de sommeil par nuit.",                    "explication": "Aucun médicament ne remplace le sommeil." },
+    { "id": "holotouch",   "titre": "HoloTouch",          "date": "2017-12-05", "description": "Smartphone projetant des hologrammes solides que l'on peut tenir dans la main.",         "explication": "La lumière projetée ne forme pas d'objet solide." },
+    { "id": "pensechat",   "titre": "PenséeChat",         "date": "2021-07-27", "description": "Assistant conversationnel qui lit les pensées à travers l'écran, sans aucun capteur.",   "explication": "Sans capteur, aucun logiciel ne peut lire les pensées." }
+  ]
+}
