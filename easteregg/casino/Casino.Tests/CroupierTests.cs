@@ -59,14 +59,15 @@ public class CroupierTests
         Assert.False(croupier.ModeleDisponible);
         Assert.Null(reponse.JeuLance);
     }
+}
 
-    private sealed class Dossier : IWebHostEnvironment
-    {
-        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
-        public string WebRootPath { get; set; } = AppContext.BaseDirectory;
-        public string ApplicationName { get; set; } = "Casino.Tests";
-        public string EnvironmentName { get; set; } = "Test";
-        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
-        public IFileProvider WebRootFileProvider { get; set; } = new NullFileProvider();
-    }
+/// <summary>Un faux environnement web, avec un dossier de travail au choix.</summary>
+internal sealed class Dossier(string? racine = null) : IWebHostEnvironment
+{
+    public string ContentRootPath { get; set; } = racine ?? AppContext.BaseDirectory;
+    public string WebRootPath { get; set; } = racine ?? AppContext.BaseDirectory;
+    public string ApplicationName { get; set; } = "Casino.Tests";
+    public string EnvironmentName { get; set; } = "Test";
+    public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
+    public IFileProvider WebRootFileProvider { get; set; } = new NullFileProvider();
 }

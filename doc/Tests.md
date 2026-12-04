@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov=construire_pages --cov-branch` | 30 (couverture 100 %) | oui |
 | JavaScript (`tests/js/`) | `npm install` puis `npm test` | 78 | oui |
-| C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 64 | non (C# non pris en charge) |
+| C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 118 (lignes 100 %, branches 97 %, avec le modèle) | non (C# non pris en charge) |
 
 ## Faits
 
@@ -27,6 +27,8 @@
 - messages d'une autre origine, fenêtre ou forme ignorés ; iframe absente tolérée
 
 ### Casino (C#)
+- couverture : `dotnet test easteregg/casino/Casino.Tests --collect:"XPlat Code Coverage"` ; sans le fichier du modèle, un test est ignoré et la partie qui appelle le modèle n'est pas couverte
+- pages Blazor jouées sans navigateur (bUnit) ; outils MCP appelés directement
 - ordres de mise reconnus ; questions, refus et ambiguïtés ignorés
 - mises invalides refusées sans coût ; solde cohérent ; historique limité ; codes de table uniques
 - duel : phases, paiements, apprentissage de l'IA, main non abandonnable
