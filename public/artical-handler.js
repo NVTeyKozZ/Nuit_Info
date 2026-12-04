@@ -113,27 +113,6 @@ async function serveurActif(adresse) {
     }
 }
 
-// Les portes déjà ouvertes sont notées dans le navigateur du visiteur.
-function lireCarnet() {
-    try {
-        return new Set(JSON.parse(localStorage.getItem("portes") ?? "[]"));
-    }
-    catch {
-        return new Set(); // navigation privée ou carnet abîmé : on repart de zéro
-    }
-}
-
-const ouvertes = lireCarnet();
-
-function garderCarnet() {
-    try {
-        localStorage.setItem("portes", JSON.stringify([...ouvertes]));
-    }
-    catch {
-        // sans stockage, le carnet dure le temps de la visite
-    }
-}
-
 function lienPorte(adresse, texte) {
     const lien = creer("a", texte);
     lien.href = adresse;
@@ -142,56 +121,8 @@ function lienPorte(adresse, texte) {
     return lien;
 }
 
-// Une porte déjà ouverte : un lien si son serveur répond. Sans réponse connue, on est en train de frapper.
-function ligneCarnet(passage, repond) {
-    let porte = creer("span", `${passage.titre} (on frappe…)`);
-    if (repond === true) porte = lienPorte(passage.url, `🚪 ${passage.titre}`);
-    if (repond === false) porte = creer("span", `${passage.titre} (porte fermée pour le moment)`);
-    const ligne = creer("li", "");
-    ligne.replaceChildren(porte, creer("p", passage.indice || "Aucun indice ici."));
-    return ligne;
-}
-
-// « actives » : les portes dont le serveur répond, absent tant qu'on ne le sait pas.
-function dessinerCarnet(trouvees, actives) {
-    element("compte").textContent = `${trouvees.length} / ${passages.length} portes ouvertes`;
-    const lignes = trouvees.map((passage) => ligneCarnet(passage, actives?.has(passage)));
-    if (trouvees.length === passages.length) {
-        lignes.push(creer("li", "🏆 Toutes les portes sont ouvertes. La frise n'a plus de secret… ou presque."));
-    }
-    element("indices").replaceChildren(...lignes);
-    // Les portes pas encore découvertes restent secrètes : on dit seulement combien répondent.
-    const cachees = [...actives ?? []].filter((passage) => !ouvertes.has(passage.titre)).length;
-    const pluriel = cachees > 1 ? "s" : "";
-    element("restantes").textContent = cachees ? `${cachees} porte${pluriel} active${pluriel} à découvrir.` : "";
-}
-
-let carnetEnCours = 0;
-
-async function montrerCarnet() {
-    const numero = ++carnetEnCours;
-    const trouvees = passages.filter((passage) => ouvertes.has(passage.titre));
-    element("carnet").hidden = trouvees.length === 0;
-    dessinerCarnet(trouvees);
-    // Carnet vide : on ne frappe à aucune porte.
-    if (trouvees.length === 0) return;
-    const reponses = await Promise.all(passages.map((passage) => serveurActif(passage.url)));
-    // Le carnet a pu changer (nouvelle porte, effacement) pendant qu'on frappait.
-    if (numero !== carnetEnCours) return;
-    dessinerCarnet(trouvees, new Set(passages.filter((_, i) => reponses[i])));
-}
-
-async function noterPorte(titre) {
-    ouvertes.add(titre);
-    garderCarnet();
-    await montrerCarnet();
-}
-
 function cartePassage(passage) {
     const lien = lienPorte(passage.url, `🚪 Passage secret : ${passage.titre}`);
-    lien.addEventListener("click", async () => {
-        await noterPorte(passage.titre);
-    });
     const carte = creer("li", "");
     carte.className = "carte";
     carte.replaceChildren(lien, creer("p", passage.description ?? ""));
@@ -273,9 +204,8 @@ function montrerCarte(bloc, passage) {
     const retourner = creer("button", "Retourner la carte");
     retourner.type = "button";
     retourner.className = "dos-carte";
-    retourner.addEventListener("click", async () => {
+    retourner.addEventListener("click", () => {
         bloc.replaceChildren(titre, creer("p", passage.description ?? ""), ...vueSurPassage(passage));
-        await noterPorte(passage.titre);
     });
     bloc.innerHTML = "";
     bloc.replaceChildren(titre, creer("p", "Un passage s'est glissé entre deux inventions…"), retourner);
@@ -339,11 +269,6 @@ async function ajouterCartes(demandee) {
 
 reglerFrise();
 
-element("oublier").addEventListener("click", async () => {
-    ouvertes.clear();
-    garderCarnet();
-    await montrerCarnet();
-});
 element("recherche").addEventListener("input", () => chercher(element("recherche").value));
 element("formulaire").addEventListener("submit", (e) => e.preventDefault());
 slider.addEventListener("input", () => afficher(Number(slider.value)));
@@ -369,4 +294,4 @@ document.addEventListener("keydown", async (e) => {
 // Un lien avec #nom-de-l-article ouvre directement le bon.
 const demandee = decodeURIComponent(location.hash.slice(1));
 // En parallèle : une porte lente à répondre ne retarde pas la frise.
-await Promise.all([afficher(Math.max(noms.indexOf(demandee), 0)), ajouterCartes(demandee), montrerCarnet()]);
+await Promise.all([afficher(Math.max(noms.indexOf(demandee), 0)), ajouterCartes(demandee)]);

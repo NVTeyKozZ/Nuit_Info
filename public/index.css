@@ -297,27 +297,6 @@ dialog::backdrop {
 	font-weight: normal;
 }
 
-.carnet {
-	margin-top: 22px;
-	padding: 12px 20px 18px;
-	background: var(--papier);
-	border: 2px dashed var(--encre);
-	border-radius: 15px;
-}
-
-.carnet[hidden] {
-	display: none;
-}
-
-.carnet a {
-	color: var(--encre);
-	font-weight: bold;
-}
-
-.carnet li p {
-	margin: 2px 0 8px;
-}
-
 .speciale {
 	background: var(--encre);
 	color: var(--papier);
