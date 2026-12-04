@@ -230,3 +230,10 @@ dialog::backdrop {
 		animation: none;
 	}
 }
+
+#liste_licences {
+	max-height: 30vh;
+	overflow-y: auto;
+	padding-left: 18px;
+	overflow-wrap: anywhere;
+}

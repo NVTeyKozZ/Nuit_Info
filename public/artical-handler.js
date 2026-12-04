@@ -47,6 +47,19 @@ function creer(balise, texte) {
     return noeud;
 }
 
+// La fenêtre « Licences » est remplie avec ce que déclarent les .json (voir gen.py).
+async function montrerLicences() {
+    const licences = await lire('./resource/licences.json', 'json') ?? [];
+    const lignes = licences.map(({ titre, mentions }) => {
+        const ligne = creer("li", "");
+        // Un crédit peut contenir un lien : on garde le HTML, une fois nettoyé.
+        ligne.innerHTML = DOMPurify.sanitize(`<strong>${titre}</strong> : ${mentions.join(" ; ")}`);
+        return ligne;
+    });
+    element("liste_licences").replaceChildren(...(lignes.length ? lignes : [creer("li", "Aucun crédit déclaré.")]));
+}
+
+await montrerLicences();
 const articles = await loadMaster() ?? {};
 const noms = trierParDate(articles);
 const slider = element("year_slider");
