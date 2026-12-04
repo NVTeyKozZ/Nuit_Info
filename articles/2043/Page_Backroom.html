@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LIMINA · Invention n°13</title>
+  <link rel="stylesheet" href="Page_Backroom.css">
+</head>
+<body>
+<main>
+
+  <article class="card">
+    <h1>LIMINA (2043)</h1>
+
+    <p>
+      En 2043, à Osaka, la société Hanamori Spatial Labs dévoile LIMINA, un système d'habitat par extension d'espace qui promet de résoudre le manque de logements dans les villes surpeuplées. Son nom vient du mot latin « limen », le seuil : l'idée est de transformer n'importe quel mur en passage vers une pièce supplémentaire. Concrètement, un cadre fin et discret, posé sur une paroi ordinaire par un technicien en moins d'une heure, génère un champ de translation spatiale qui relie l'appartement à un volume stable situé « ailleurs », mesuré, éclairé et ventilé par le dispositif lui-même. Les premiers prototypes offrent quelques dizaines de mètres carrés, puis les versions suivantes ouvrent des suites de salles de plus en plus vastes, ce qui laisse penser que la surface disponible n'a pas de limite. Avant LIMINA, agrandir un logement supposait de construire, de racheter un terrain et de transformer des quartiers entiers ; avec elle, une famille, un atelier ou une école peut gagner des pièces sans rien démolir. L'impact attendu est immense : fin de la pénurie de logements dans les mégalopoles, baisse des loyers, bureaux et salles de classe ajoutés en quelques heures, et possibilité de loger rapidement des populations déplacées après une catastrophe. Mais cette révolution soulève de graves questions éthiques. Personne ne sait vraiment où se trouvent ces espaces, ni qui en est propriétaire : à qui appartient une pièce qui n'existe sur aucune carte ? Le dispositif repose sur une technologie que ses concepteurs eux-mêmes expliquent mal, ce qui rend toute vérification de sécurité difficile. Des usagers rapportent aussi des désorientations, la sensation de ne plus retrouver le chemin du retour et un bourdonnement permanent, ce qui pousse plusieurs pays à réclamer des normes strictes avant toute commercialisation. Enfin, l'accès risque d'être réservé aux plus riches, créant une humanité où certains disposent d'un espace infini et d'autres d'une seule pièce. LIMINA reste donc un outil à double tranchant : elle ouvre la voie à un habitat sans limite, à condition que l'humanité sache en contrôler la sécurité, la propriété et l'égalité d'accès.
+    </p>
+
+    <div class="footer-card">
+      <span>Page 13 / 12</span>
+      <span>Erreur 404 · Niveau 0</span>
+    </div>
+  </article>
+
+  <!-- Le site embarqué apparaît ici après le clic sur la porte -->
+  <section class="embed" id="embed" hidden aria-label="Site embarqué : Encyclopédie des Backrooms">
+    <div class="embed-bar">
+      <span class="dots"><span></span><span></span><span></span></span>
+      <span class="url">backrooms://niveau-0/encyclopedie</span>
+      <button type="button" id="close-embed">Revenir (si possible)</button>
+    </div>
+    <iframe id="site-frame" title="Encyclopédie des Backrooms"></iframe>
+  </section>
+
+</main>
+
+<!-- LA PORTE : seul élément qui n'est pas jaune -->
+<button class="door" id="door" type="button" aria-label="Une porte. Elle n'était pas là avant.">
+  <img src="2043.webp" alt="Une vieille porte en bois à deux battants">
+</button>
+
+<!-- Contenu du site embarqué (inerte tant qu'il n'est pas injecté dans l'iframe) -->
+<template id="site-tpl">
+  <header>
+    <h1>Encyclopédie des Backrooms</h1>
+    <p>Les espaces liminaux dont on ne revient pas toujours.</p>
+  </header>
+  <nav>
+    <a href="#origine">Origine</a>
+    <a href="#niveau0">Niveau 0</a>
+    <a href="#niveaux">Autres niveaux</a>
+    <a href="#entites">Entités</a>
+    <a href="#survivre">Survivre</a>
+    <a href="#retour">Retour</a>
+  </nav>
+  <article>
+    <p class="warn">Les Backrooms sont une légende d'internet : tout ce qui suit est fictif.
+    LIMINA l'est aussi, mais la porte, elle, est bien affichée sur la page.</p>
+
+    <h2 id="origine">Origine</h2>
+    <p>Les Backrooms naissent en 2019 d'une simple photo de couloir de bureau jaune, publiée sur un forum
+    anonyme, accompagnée d'une idée : en sortant par erreur de la réalité (le « noclip », terme venu des
+    jeux vidéo), on tombe dans un espace oublié, fait de pièces vides collées les unes aux autres.
+    La communauté a ensuite construit un univers entier, avec des niveaux, des règles et des créatures,
+    puis des vidéos et des courts-métrages l'ont fait connaître bien au-delà des forums.</p>
+
+    <h2 id="niveau0">Niveau 0</h2>
+    <p>C'est le point d'arrivée habituel. On y trouve une moquette humide, un papier peint jaune pâle,
+    des néons qui bourdonnent sans arrêt et des salles qui se ressemblent toutes. On dit que la surface
+    du niveau se compte en millions de kilomètres carrés et qu'aucune carte n'est fiable, car les couloirs
+    semblent changer quand on ne les regarde pas. L'odeur de vieux placard est la même partout.</p>
+
+    <h2 id="niveaux">Autres niveaux</h2>
+    <table>
+      <tr><th>Niveau</th><th>Ambiance</th></tr>
+      <tr><td>0</td><td>Bureaux jaunes, moquette humide, néons bruyants.</td></tr>
+      <tr><td>1</td><td>Entrepôts et parkings, plus habitables, parfois des vivres.</td></tr>
+      <tr><td>2</td><td>Tunnels techniques et tuyaux, chaleur et bruits lointains.</td></tr>
+      <tr><td>37</td><td>Salles de piscine vides, calmes, très appréciées des voyageurs.</td></tr>
+    </table>
+
+    <h2 id="entites">Entités</h2>
+    <p>Selon les récits, certains niveaux abritent des créatures. On cite les « Smilers », des visages
+    souriants aperçus dans l'obscurité, ou encore des meutes qui chassent à l'odeur. La règle la plus
+    répétée est de ne jamais courir vers un bruit inconnu et de ne pas fixer ce qui vous fixe.</p>
+
+    <h2 id="survivre">Survivre</h2>
+    <p>Les voyageurs fictifs conseillent de garder de l'eau d'amande, un produit imaginaire présent dans
+    toutes les histoires, de marquer ses chemins, de rester groupé et de ne pas suivre les voix
+    familières : elles imitent souvent des proches.</p>
+
+    <h2 id="retour">Retour à la réalité</h2>
+    <p>Il n'existe pas de sortie officielle. Les histoires parlent de « noclip inverse » : retrouver un mur
+    qui bourdonne moins que les autres et le traverser. Si tu lis ces lignes, tu as déjà trouvé
+    la porte. Tu peux maintenant fermer cette fenêtre.</p>
+  </article>
+  <footer>Page 13 / 12 · Erreur 404 · Niveau 0 · Aucun retour enregistré.</footer>
+</template>
+
+<script>
+  (function () {
+    var door = document.getElementById('door');
+    var embed = document.getElementById('embed');
+    var frame = document.getElementById('site-frame');
+    var tpl = document.getElementById('site-tpl');
+    var closeBtn = document.getElementById('close-embed');
+
+    door.addEventListener('click', function () {
+      door.classList.add('open');
+      setTimeout(function () {
+        frame.srcdoc = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Encyclopédie des Backrooms</title>' +
+          '<link rel="stylesheet" href="backrooms.css"></head><body class="bk-site">' +
+          tpl.innerHTML + '</body></html>';
+        embed.hidden = false;
+        embed.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 800);
+    });
+
+    closeBtn.addEventListener('click', function () {
+      embed.hidden = true;
+      frame.srcdoc = '';
+      door.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+</body>
+</html>

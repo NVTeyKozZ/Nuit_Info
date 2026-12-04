@@ -1,0 +1,288 @@
+:root {
+  --wall: #d6c75a;
+  --wall-dark: #a89a35;
+  --carpet: #7c6f26;
+  --ink: #2a2400;
+  --light: #fffbd0;
+  --alert: #a3201a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  line-height: 1.6;
+  background-color: var(--wall);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 38px,
+    rgba(0, 0, 0, 0.05) 38px 40px
+  );
+}
+
+/* Néon qui grésille au plafond */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% -10%, rgba(255, 252, 210, 0.55), transparent 60%);
+  animation: flicker 5s infinite;
+  z-index: 0;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  4% { opacity: 0.4; }
+  6% { opacity: 1; }
+  52% { opacity: 0.85; }
+  54% { opacity: 0.3; }
+  56% { opacity: 1; }
+  80% { opacity: 0.9; }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 1rem 8rem;
+}
+
+/* ---------- Fiche de l'invention ---------- */
+
+.card {
+  background: rgba(255, 251, 208, 0.92);
+  border: 2px solid var(--ink);
+  padding: 1.5rem 1.75rem;
+  box-shadow: 6px 6px 0 var(--wall-dark);
+  /* La fiche "traverse" légèrement le décor */
+  animation: noclip 9s infinite;
+}
+
+@keyframes noclip {
+  0%, 92%, 100% { transform: translate(0, 0); }
+  93% { transform: translate(-6px, 2px); }
+  94% { transform: translate(5px, -3px); }
+  95% { transform: translate(0, 0); }
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--ink);
+  font: 0.8rem/1.6 "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 2.2rem;
+  letter-spacing: 0.04em;
+}
+
+.lead { font-style: italic; margin-top: 0; }
+
+dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.35rem 1rem; margin: 1.25rem 0; }
+dt { font-weight: bold; }
+dd { margin: 0; }
+
+.censure {
+  background: var(--ink);
+  color: var(--ink);
+  padding: 0 0.25rem;
+  user-select: none;
+}
+
+/* Trois années qui se remplacent */
+.cycle { display: inline-grid; }
+.cycle > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: cycle 6s infinite;
+}
+.cycle > span:nth-child(2) { animation-delay: 2s; }
+.cycle > span:nth-child(3) { animation-delay: 4s; }
+
+@keyframes cycle {
+  0%, 30% { opacity: 1; }
+  34%, 100% { opacity: 0; }
+}
+
+.contradiction { color: var(--alert); }
+
+.footer-card {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--ink);
+  font: 0.85rem "Courier New", monospace;
+}
+
+/* ---------- La porte ---------- */
+
+.door {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1rem;
+  z-index: 5;
+  width: 110px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 0 0 transparent);
+  transition: filter 0.4s;
+}
+
+.door:hover,
+.door:focus-visible {
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.9));
+  outline: none;
+}
+
+.door img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid #1a1a1a;
+  transform-origin: left center;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.door:hover img,
+.door:focus-visible img { transform: perspective(500px) rotateY(-12deg); }
+
+.door.open img {
+  transform: perspective(500px) rotateY(-75deg);
+  opacity: 0.4;
+}
+
+/* ---------- Fenêtre du site embarqué ---------- */
+
+.embed {
+  margin-top: 2.5rem;
+  border: 2px solid var(--ink);
+  background: #1d1a05;
+  box-shadow: 6px 6px 0 var(--carpet);
+  animation: appear 0.9s ease-out;
+}
+
+.embed[hidden] { display: none; }
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(0.96); filter: brightness(3); }
+  to { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+.embed-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--wall-dark);
+  border-bottom: 2px solid var(--ink);
+  font: 0.85rem "Courier New", monospace;
+}
+
+.embed-bar .dots span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.embed-bar .url {
+  flex: 1;
+  padding: 0.1rem 0.6rem;
+  background: var(--light);
+  border: 1px solid var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.embed-bar button {
+  font: inherit;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--ink);
+  background: var(--light);
+  cursor: pointer;
+}
+
+.embed iframe {
+  display: block;
+  width: 100%;
+  height: 540px;
+  border: 0;
+  background: var(--light);
+}
+
+/* ---------- Site embarqué (iframe) ---------- */
+
+body.bk-site {
+  background-color: var(--light);
+  background-image: none;
+}
+
+body.bk-site::before { display: none; }
+
+.bk-site header {
+  padding: 1.25rem 1.5rem;
+  background: var(--wall);
+  border-bottom: 3px solid var(--ink);
+}
+
+.bk-site header h1 { margin: 0; font-size: 1.7rem; }
+.bk-site header p { margin: 0.2rem 0 0; font-style: italic; }
+
+.bk-site nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 1.5rem;
+  background: var(--wall-dark);
+  font: 0.9rem "Courier New", monospace;
+}
+
+.bk-site nav a { color: var(--ink); }
+
+.bk-site article { max-width: 720px; padding: 1rem 1.5rem 2rem; }
+.bk-site h2 { margin-top: 1.75rem; border-bottom: 2px solid var(--wall); }
+
+.bk-site table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.bk-site th, .bk-site td { padding: 0.4rem 0.6rem; border: 1px solid var(--ink); text-align: left; }
+.bk-site th { background: var(--wall); }
+
+.bk-site .warn {
+  margin: 1.25rem 0;
+  padding: 0.6rem 1rem;
+  border-left: 5px solid var(--alert);
+  background: #f4e9b0;
+}
+
+.bk-site footer {
+  padding: 1rem 1.5rem;
+  background: var(--carpet);
+  color: var(--light);
+  font-size: 0.85rem;
+}
+
+/* ---------- Accessibilité ---------- */
+
+@media (max-width: 600px) {
+  dl { grid-template-columns: 1fr; }
+  .door { width: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+  .cycle > span:first-child { opacity: 1; }
+}
