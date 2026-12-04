@@ -1,5 +1,16 @@
 # La frise des inventions
 
+## À l'attention du jury
+
+L'équipe assume avoir utilisé l'IA. En effet, nous avons vu le résultat des autres équipes. Quelques prompts
+et les voilà avec un site 3D. Alors que l'équipe se compose de L1. L'apprentissage a été le fer de lance du
+projet. Apprendre le JSON, le HTML, les tests unitaires, l'intégration et autres. Je suis actuellement en train
+de prompter Claude avec le soutien des autres et des idées folles. Je connais de nombreux domaines, dont le bas
+niveau. D'où la raison d'un site bare metal. Cependant, la fatigue m'atteint, le moral descend. Et Toyota nous
+détruit moralement. Nous sommes à bout. Bien que nous nous accrochions. Vous pouvez remonter au commit
+[`3853a40`](https://git.unistra.fr/nuitinfol1l3/thesite/-/commit/3853a40) où nous n'étions pas encore en train
+de brute-forcer avec l'IA un site web. Ce site web ne sera pas parachevé, mais au moins achevé.
+
 ## Lancer (une seule commande)
 
 Il faut [Docker](https://docs.docker.com/engine/install/) avec Compose, Internet, environ **8 Go de mémoire**
