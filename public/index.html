@@ -24,6 +24,13 @@
 			</div>
 		</header>
 
+		<form class="recherche" id="formulaire" role="search">
+			<label for="recherche">🔎 Chercher un mot-clé</label>
+			<input type="search" id="recherche" list="liste_tags" placeholder="ex. : ia, apple…" autocomplete="off">
+			<datalist id="liste_tags"></datalist>
+			<ul class="resultats" id="resultats" aria-live="polite"></ul>
+		</form>
+
 		<main>
 			<p class="annee" id="annee" aria-live="polite">….</p>
 			<article id="article">

@@ -237,3 +237,48 @@ dialog::backdrop {
 	padding-left: 18px;
 	overflow-wrap: anywhere;
 }
+
+.recherche {
+	width: min(780px, 100% - 32px);
+	margin: 0 auto 8px;
+	font-weight: bold;
+}
+
+.recherche input {
+	width: min(320px, 100%);
+	margin-left: 8px;
+	padding: 8px 12px;
+	font: inherit;
+	background: var(--papier);
+	border: 2px solid var(--encre);
+	border-radius: 20px;
+}
+
+.resultats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.resultats a {
+	display: inline-block;
+	padding: 8px 14px;
+	color: var(--papier);
+	background: var(--encre);
+	border-radius: 10px;
+}
+
+.etiquettes li {
+	padding: 0;
+	background: none;
+	border: 0;
+}
+
+.etiquettes button {
+	padding: 3px 12px;
+	background: var(--soleil);
+	border-radius: 20px;
+}
