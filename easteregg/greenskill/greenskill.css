@@ -1,31 +1,36 @@
+/* Peu d'effets : une page sobre consomme moins. */
 body {
 	min-height: 100vh;
 	margin: 0;
 	display: grid;
 	place-items: center;
-	color: #10291a;
+	color: #1b1b1f;
 	font-family: "Trebuchet MS", "Segoe UI", sans-serif;
 	line-height: 1.6;
-	/* peu d'effets : une page sobre consomme moins */
-	background: #cfe8c9;
+	background: #7dcedb;
 }
 
 main {
 	width: min(620px, 100% - 32px);
 	margin: 24px 0;
 	padding: 24px clamp(18px, 5vw, 40px);
-	background: #fffdf4;
-	border: 2px solid #10291a;
+	background: #fffaf0;
+	border: 2px solid #1b1b1f;
 	border-radius: 15px;
-	box-shadow: 6px 6px 0 #10291a;
+	box-shadow: 6px 6px 0 #1b1b1f;
+}
+
+h2 {
+	border-bottom: 4px solid #ffd23f;
 }
 
 .date {
 	display: inline-block;
 	margin: 0;
 	padding: 2px 12px;
-	background: #ffd23f;
-	border: 2px solid #10291a;
+	font-weight: bold;
+	background: #ff7a29;
+	border: 2px solid #1b1b1f;
 	border-radius: 8px;
 	transform: rotate(-3deg);
 }
@@ -40,4 +45,30 @@ code {
 a {
 	color: #14532d;
 	font-weight: bold;
+}
+
+.serment {
+	padding: 10px 14px;
+	background: #e8f3e4;
+	border-left: 6px solid #14532d;
+}
+
+/* Dans une carte de la frise : c'est la carte qui sert de cadre, pas de seconde carte à l'intérieur. */
+.integre body {
+	min-height: 0;
+	display: flow-root;
+	background: transparent;
+}
+
+.integre main {
+	width: auto;
+	margin: 0;
+	padding: 4px 6px 12px;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+.integre h1 {
+	display: none;
 }
