@@ -11,6 +11,27 @@ détruit moralement. Nous sommes à bout. Bien que nous nous accrochions. Vous p
 [`d55d390`](https://github.com/NVTeyKozZ/Nuit_Info/commit/d55d390) où nous n'étions pas encore en train
 de brute-forcer avec l'IA un site web. Ce site web ne sera pas parachevé, mais au moins achevé.
 
+<details>
+<summary><strong>Pour en savoir plus</strong></summary>
+
+L'architecture se composait avant tout de petits fichiers Markdown avec du JSON : un script Python devait
+parser tout cela pour proposer un site web construit à partir de ressources statiques et produire des fichiers
+statiques. Cependant, avec l'objectif d'accomplir les défis, nous avons décidé d'implémenter des easter eggs,
+qui sont des pages web relevant des défis.
+
+Ces pages web sont hébergées en dehors du site statique, pour explorer comment on embed une page web dans une
+autre, et explorer aussi d'autres technologies. Notamment le C#, Blazor, Cosmos (un kit de développement pour
+un kernel, dont un de nos membres est contributeur), Godot et 2dog (qui permet de contrôler Godot). Dans les
+8 premières heures, cela a été respecté et les nombreux L1 ont acquis de grandes connaissances. Cependant, l'un
+des deux L3 a dû partir, laissant la charge du projet sur les épaules de l'autre. Le projet a donc été poussé à
+coup de Claude, en voyant notamment que les organisateurs encourageaient massivement l'usage de cette
+technologie (défis IA contre IA, etc.).
+
+Malgré cela, l'architecture, la conception C#, MCP et le choix des librairies ont été totalement humains. Tout
+humain peut reprendre le code ou les projets Godot et les éditer sans l'aide d'IA.
+
+</details>
+
 ## Lancer (une seule commande)
 
 Il faut [Docker](https://docs.docker.com/engine/install/) avec Compose, Internet, environ **8 Go de mémoire**
