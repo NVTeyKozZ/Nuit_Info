@@ -21,3 +21,9 @@ Mise en place :
 
 À chaque livraison : sur GitHub, ouvrir une pull request `dev` vers `main` et fusionner par *merge commit*.
 Ne rien commiter directement sur `dev` : le job refuserait ensuite d'écraser ces commits.
+
+## Analyse des pull requests
+
+`.github/workflows/analyse-pr.yml` lance les tests et l'analyse SonarCloud, couverture comprise, sur chaque
+pull request vers `main`. Dans SonarCloud, *Administration*, *Analysis Method* : laisser **Automatic
+Analysis désactivée** en permanence. Activée, elle ignore la couverture et fait échouer le scan de `main`.
