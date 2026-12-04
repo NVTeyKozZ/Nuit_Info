@@ -1,0 +1,72 @@
+body{
+	min-height: 100vh;
+	width: 100vw;
+	margin: 0px;
+	padding: 0px;
+	background-color: #7DCEDB;
+	display: grid;
+	grid-template-areas:
+		"menu_cont . . ."
+		"menu_cont article article ."
+		"menu_cont article article ."	
+		"year_selector year_selector year_selector year_selector";
+	grid-template-columns: 120px 1fr 1fr 120px;
+	grid-template-rows: 120px 1fr 1fr 240px;
+}
+
+.menu_cont {
+	grid-area: menu_cont;
+	height: 100%;
+	margin: 10px;
+}
+
+
+.menu_button{
+	display: block;
+	background: none;
+	border-radius: 5px;
+	border: 2px solid black;
+	width: 100px;
+	padding: 8px;
+	font-size: 20px;
+}
+
+.menu {
+	display: none;
+}
+
+.menu>ul {
+	margin: 0px;
+	padding: 0px;
+}
+
+.menu_item {
+	list-style-type: none;
+	margin: auto;
+	padding: 5px;
+	border: 1px solid black;
+	text-align: center;
+}
+
+article {
+	grid-area: article;
+	margin: 20px;
+	padding: 18px;
+	border: 2px black solid;
+	border-radius: 15px;
+}
+
+.article_text {
+	overflow-y: scroll;
+}
+
+.year_selector {
+	width: 100%;
+	padding: 25px;
+	grid-area: year_selector;
+	display: flex;
+
+}
+.year_buttons {
+	margin: auto;
+}
