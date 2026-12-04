@@ -21,17 +21,6 @@
         "date": "2007-06-29",
         "type": "article"
     },
-    "2008-mignaturisation_trou_noir": {
-        "titre": "Mignaturisation d'un trou noir",
-        "image": "https://img.static-rmg.be/a/view/q75/w962/h503/2049330/point-noir-png.png",
-        "description": "La mignaturisation d'un trou noir est un phénomène astrophysique où un trou noir devient très petit et dense.",
-        "tags": [
-            "trou noir",
-            "astrophysique"
-        ],
-        "date": "2008-02-30",
-        "type": "article"
-    },
     "2009-bitcoin": {
         "titre": "Le bitcoin",
         "image": "https://goldunion.fr/products/piece-bitcoin-1-once-or",
@@ -80,7 +69,7 @@
     "2020-Covid_19": {
         "titre": "Covid-19",
         "image": "https://www.un.org/sites/un2.un.org/files/field/image/1583952355.1997.jpg",
-        "description": "La création de l'épidémie du Covid-19 a eu un impact mondial sur la santé et l'économie.",
+        "description": "L'épidémie du Covid-19 a eu un impact mondial sur la santé et l'économie.",
         "tags": [
             "Covid-19",
             "santé",

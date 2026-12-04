@@ -1,1 +1,0 @@
-../../articles/2008-mignaturisation_trou_noir.md
