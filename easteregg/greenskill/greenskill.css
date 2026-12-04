@@ -57,6 +57,7 @@ a {
 .integre body {
 	min-height: 0;
 	display: flow-root;
+	overflow-x: hidden;
 	background: transparent;
 }
 
