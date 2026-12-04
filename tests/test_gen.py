@@ -72,7 +72,7 @@ def test_passages_secrets_des_easter_eggs_avec_adresse(tmp_path):
     generer(tmp_path)
 
     passages = json.loads((tmp_path / "public" / "resource" / "passages.json").read_text(encoding="utf-8"))
-    assert passages == [{"titre": "Porte", "description": "", "url": "http://x/", "tags": ["porte"]}]
+    assert passages == [{"titre": "Porte", "description": "", "url": "http://x/", "tags": ["porte"], "indice": ""}]
 
 
 def test_les_images_des_articles_sont_liees(tmp_path):

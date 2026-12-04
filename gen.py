@@ -34,7 +34,7 @@ def lire_passages(base: Path) -> list:
         with fichier_json.open(encoding="utf-8") as fichier:
             donnees = json.load(fichier)
         if donnees.get("url"):
-            passages.append({cle: donnees.get(cle, "") for cle in ("titre", "description", "url", "tags")})
+            passages.append({cle: donnees.get(cle, "") for cle in ("titre", "description", "url", "tags", "indice")})
     return passages
 
 
