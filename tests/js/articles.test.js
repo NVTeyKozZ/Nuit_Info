@@ -107,7 +107,7 @@ describe('frise des inventions', () => {
     await charger(SITE);
     const [, voisin] = el('voir_aussi').enfants;
 
-    expect(el('etiquettes').enfants.map((e) => e.textContent)).toEqual(['#ia', '#web']);
+    expect(el('etiquettes').enfants.map((e) => e.enfants[0].textContent)).toEqual(['#ia', '#web']);
     expect(voisin.textContent).toBe('B (2009)');
     await voisin.declencher('click');
     expect(el('annee').textContent).toBe('2009');
@@ -123,6 +123,52 @@ describe('frise des inventions', () => {
     await charger(SITE);
 
     expect(el('liste_licences').enfants[0].textContent).toBe('Aucun crédit déclaré.');
+  });
+
+  const chercher = (mot) => {
+    el('recherche').value = mot;
+    el('recherche').declencher('input');
+    return el('resultats').enfants.map((l) => l.enfants[0]?.textContent ?? l.textContent);
+  };
+  const AVEC_PASSAGE = { ...SITE, './resource/passages.json': [{ titre: 'Porte', url: 'http://x/', tags: ['Porte', 'ia'] }] };
+
+  it('cherche par mot-clé, sans tenir compte des majuscules, accents et #', async () => {
+    await charger(SITE);
+
+    expect(chercher('#ÍA')).toEqual(['A (2007)', 'B (2009)']);
+    expect(chercher('we')).toEqual(['A (2007)']);
+    expect(chercher('zzz')).toEqual(['Rien sous ce mot-clé.']);
+    expect(chercher('  ')).toEqual([]);
+  });
+
+  it('ouvre un article trouvé, ou relance la recherche depuis un mot-clé', async () => {
+    await charger(SITE);
+    el('etiquettes').enfants[1].enfants[0].declencher('click');
+    expect(el('recherche').value).toBe('web');
+
+    chercher('ia');
+    await el('resultats').enfants[1].enfants[0].declencher('click');
+    expect(el('annee').textContent).toBe('2009');
+  });
+
+  it("ne révèle un passage secret qu'avec son mot exact, inconnu des articles", async () => {
+    await charger(AVEC_PASSAGE);
+
+    expect(chercher('por')).toEqual(['Rien sous ce mot-clé.']);
+    expect(chercher('porte')).toEqual(['🚪 Passage secret : Porte']);
+    expect(el('resultats').enfants[0].enfants[0].href).toBe('http://x/');
+    expect(chercher('ia')).toEqual(['A (2007)', 'B (2009)']);
+  });
+
+  it("n'envoie pas le formulaire et laisse les flèches à la recherche", async () => {
+    await charger(SITE);
+    const empecher = vi.fn();
+    el('formulaire').declencher('submit', { preventDefault: empecher });
+    clavier({ key: 'ArrowRight', target: el('recherche') });
+    await attendre();
+
+    expect(empecher).toHaveBeenCalled();
+    expect(el('annee').textContent).toBe('2007');
   });
 
   it('signale un article introuvable', async () => {
