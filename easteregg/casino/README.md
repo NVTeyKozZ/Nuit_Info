@@ -17,13 +17,21 @@ Les jeux se choisissent dans le menu déroulant ou en le demandant au croupier.
 
 ## Jeux Godot
 
-Cinq scènes (la roulette en 3D, les autres en 2D) (`CasinoGodot/`, C#), exportées pour le navigateur par [2dog](https://2dog.dev) et
+Cinq scènes 3D (`CasinoGodot/`, C#), exportées pour le navigateur par [2dog](https://2dog.dev) et
 affichées dans la page. Le serveur tire les résultats, Godot les anime. À construire avant de lancer le serveur :
 
     dotnet workload install wasm-tools
     GODOT=/chemin/vers/Godot_v4.7.2-stable_mono_linux.x86_64 CasinoGodot/construire.sh
 
 Sans cette construction, la page fonctionne en mode texte.
+
+    scenes/principal.tscn        charge le jeu demandé par la page
+    scenes/<jeu>.tscn            un jeu : décor, caméra, objets et interface, en nodes
+    scenes/composants/           décor, carte à deux faces, rouleau et ses symboles
+    scripts/                     animation seulement ; les résultats viennent du serveur
+
+Dans l'éditeur, ouvrir une scène de jeu et passer sur l'onglet 3D. Les scripts retrouvent les nodes
+par leur nom : les renommer demande de mettre à jour le script.
 
 ## L'IA
 

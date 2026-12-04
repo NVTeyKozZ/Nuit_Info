@@ -3,35 +3,37 @@ using Godot;
 /// <summary>Le croupier menteur : les textes sont dans la page, la scène retourne les trois cartes.</summary>
 public partial class Menteur : Jeu
 {
-    private static readonly string[] Lettres = ["A", "B", "C"];
+	private static readonly string[] Lettres = ["A", "B", "C"];
 
-    public override void Preparer(int valeur) => Tirage = [];
+	private readonly Carte3D[] cartes = new Carte3D[3];
+	private Node3D marqueur;
 
-    public override void _Draw()
-    {
-        var joue = Tirage.Length == 2;
-        Texte(joue && Termine ? "Le voilà, mon mensonge." : "L'une de nous trois ment…", new Vector2(320, 35), 26, new Color("f1c40f"));
+	protected override void Initialiser()
+	{
+		for (var i = 0; i < 3; i++)
+		{
+			cartes[i] = GetNode<Carte3D>($"Carte{i}");
+			cartes[i].Dos(Lettres[i]);
+		}
+		marqueur = GetNode<Node3D>("Marqueur");
+	}
 
-        for (var i = 0; i < 3; i++)
-        {
-            var centre = new Vector2(150 + i * 170, 180);
-            // Les cartes se retournent l'une après l'autre.
-            var t = joue ? Mathf.Clamp((Temps / Duree - i * 0.2f) / 0.5f, 0, 1) : 0;
-            var face = t > 0.5f;
-            DrawSetTransform(centre, 0, new Vector2(joue ? Mathf.Max(Mathf.Abs(Mathf.Cos(t * Mathf.Pi)), 0.02f) : 1, 1));
-            var cadre = new Rect2(-62, -90, 124, 180);
-            var bluff = joue && i == Tirage[1];
-            DrawRect(cadre, !face ? new Color("c0392b") : bluff ? new Color("922b21") : new Color("1e8449"));
-            DrawRect(cadre.Grow(-8), new Color("f1c40f"), false, 3);
-            Texte(Lettres[i], new Vector2(0, face ? -25 : 0), 66, new Color("f5f0e1"));
-            if (face) Texte(bluff ? "BLUFF" : "VRAI", new Vector2(0, 45), 28, new Color("f5f0e1"));
-            DrawSetTransform(Vector2.Zero, 0, Vector2.One);
-            if (joue && i == Tirage[0])
-            {
-                DrawColoredPolygon([centre + new Vector2(0, 94), centre + new Vector2(8, 104), centre + new Vector2(-8, 104)], Colors.White);
-                Texte("votre choix", centre + new Vector2(0, 118), 18, Colors.White);
-            }
-        }
-        Bilan();
-    }
+	public override void Preparer(int valeur) => Tirage = [];
+
+	protected override void Animer()
+	{
+		Titre.Text = Joue && Termine ? "Le voilà, mon mensonge." : "L'une de nous trois ment…";
+		for (var i = 0; i < 3; i++)
+		{
+			var bluff = Joue && i == Tirage[1];
+			cartes[i].Ecrire(Lettres[i], !Joue ? "" : bluff ? "BLUFF" : "VRAI",
+				bluff ? new Color("922b21") : new Color("1e8449"), new Color("f5f0e1"));
+			// Les cartes se retournent l'une après l'autre.
+			cartes[i].Tourner(Joue ? Etape(i * 0.2f, i * 0.2f + 0.5f) : 0);
+			var tremble = bluff && Termine ? Mathf.Sin(Horloge * 14) * 0.05f : 0;
+			cartes[i].Rotation = new Vector3(0, 0, Joue ? tremble : Mathf.Sin(Horloge * 2 + i * 2) * 0.04f);
+		}
+		marqueur.Visible = Joue;
+		if (Joue) marqueur.Position = new Vector3((Tirage[0] - 1) * 1.75f, -1.12f + Mathf.Sin(Horloge * 4) * 0.03f, 0.2f);
+	}
 }

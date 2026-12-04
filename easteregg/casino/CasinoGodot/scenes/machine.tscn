@@ -1,6 +1,175 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/Machine.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/Machine.cs" id="jeu_script"]
 
-[node name="Machine" type="Node2D"]
-script = ExtResource("1")
+[ext_resource type="PackedScene" path="res://scenes/composants/decor.tscn" id="1_73k52"]
+[ext_resource type="PackedScene" path="res://scenes/composants/rouleau.tscn" id="2_448ux"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i4f25"]
+cull_mode = 2
+albedo_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_hr233"]
+size = Vector3(4.9, 1.15, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eo4jl"]
+size = Vector3(4.9, 1.15, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wqnt1"]
+size = Vector3(0.46, 1.6, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25hvn"]
+size = Vector3(0.18, 1.6, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aee78"]
+size = Vector3(0.18, 1.6, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hpsch"]
+size = Vector3(0.46, 1.6, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ub33"]
+cull_mode = 2
+albedo_color = Color(0.94509804, 0.76862746, 0.05882353, 1)
+metallic = 0.48
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_8rvve"]
+size = Vector3(4.9, 0.07, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p2qya"]
+size = Vector3(4.9, 0.07, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pt243"]
+cull_mode = 2
+albedo_color = Color(0.83137256, 0.83137256, 0.83137256, 1)
+metallic = 0.54
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vbi22"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 1.3
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agykd"]
+cull_mode = 2
+albedo_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_5odi2"]
+radius = 0.22
+height = 0.44
+
+[sub_resource type="BoxMesh" id="BoxMesh_cse1a"]
+size = Vector3(0.35, 0.35, 0.35)
+
+[node name="Machine" type="Node3D" unique_id=1393736307]
+script = ExtResource("jeu_script")
+
+[node name="Decor" parent="." unique_id=735406286 instance=ExtResource("1_73k52")]
+
+[node name="Camera" type="Camera3D" parent="." unique_id=198419335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.2)
+current = true
+fov = 35.0
+
+[node name="Caisse" type="Node3D" parent="." unique_id=1793519666]
+
+[node name="Fronton" type="MeshInstance3D" parent="Caisse" unique_id=1075326199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 1.15)
+material_override = SubResource("StandardMaterial3D_i4f25")
+mesh = SubResource("BoxMesh_hr233")
+
+[node name="Base" type="MeshInstance3D" parent="Caisse" unique_id=461783934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.37, 1.15)
+material_override = SubResource("StandardMaterial3D_i4f25")
+mesh = SubResource("BoxMesh_eo4jl")
+
+[node name="MontantGauche" type="MeshInstance3D" parent="Caisse" unique_id=217490353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.22, 0, 1.15)
+material_override = SubResource("StandardMaterial3D_i4f25")
+mesh = SubResource("BoxMesh_wqnt1")
+
+[node name="Separation1" type="MeshInstance3D" parent="Caisse" unique_id=1464276818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0, 1.15)
+material_override = SubResource("StandardMaterial3D_i4f25")
+mesh = SubResource("BoxMesh_25hvn")
+
+[node name="Separation2" type="MeshInstance3D" parent="Caisse" unique_id=1846562780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0, 1.15)
+material_override = SubResource("StandardMaterial3D_i4f25")
+mesh = SubResource("BoxMesh_aee78")
+
+[node name="MontantDroit" type="MeshInstance3D" parent="Caisse" unique_id=345912759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, 0, 1.15)
+material_override = SubResource("StandardMaterial3D_i4f25")
+mesh = SubResource("BoxMesh_hpsch")
+
+[node name="LiseraiHaut" type="MeshInstance3D" parent="Caisse" unique_id=694964071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1.15)
+material_override = SubResource("StandardMaterial3D_8ub33")
+mesh = SubResource("BoxMesh_8rvve")
+
+[node name="LiseraiBas" type="MeshInstance3D" parent="Caisse" unique_id=640632910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 1.15)
+material_override = SubResource("StandardMaterial3D_8ub33")
+mesh = SubResource("BoxMesh_p2qya")
+
+[node name="Enseigne" type="Label3D" parent="Caisse" unique_id=1423017758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 1.32)
+pixel_size = 0.0062
+modulate = Color(0.94509804, 0.76862746, 0.05882353, 1)
+text = "JACKPOT"
+font_size = 80
+outline_size = 0
+
+[node name="Rouleau0" parent="." unique_id=1635737913 instance=ExtResource("2_448ux")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.44, 0, 0)
+
+[node name="Rouleau1" parent="." unique_id=427881239 instance=ExtResource("2_448ux")]
+
+[node name="Rouleau2" parent="." unique_id=1063308352 instance=ExtResource("2_448ux")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.44, 0, 0)
+
+[node name="Levier" type="Node3D" parent="." unique_id=390614947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, -0.5, 0.8)
+
+[node name="Tige" type="MeshInstance3D" parent="Levier" unique_id=777174070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+material_override = SubResource("StandardMaterial3D_pt243")
+mesh = SubResource("CylinderMesh_vbi22")
+
+[node name="Boule" type="MeshInstance3D" parent="Levier" unique_id=1100580691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+material_override = SubResource("StandardMaterial3D_agykd")
+mesh = SubResource("SphereMesh_5odi2")
+
+[node name="Pivot" type="MeshInstance3D" parent="." unique_id=1749540631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.62, -0.5, 0.8)
+material_override = SubResource("StandardMaterial3D_8ub33")
+mesh = SubResource("BoxMesh_cse1a")
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=1564352162]
+
+[node name="Titre" type="Label" parent="Interface" unique_id=597691444]
+offset_top = 8.0
+offset_right = 640.0
+offset_bottom = 47.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.9607843, 0.9411765, 0.88235295, 1)
+theme_override_colors/font_outline_color = Color(0.03137255, 0.16078432, 0.12156863, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="Bilan" type="Label" parent="Interface" unique_id=1320307040]
+offset_top = 318.0
+offset_right = 640.0
+offset_bottom = 357.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
+theme_override_colors/font_outline_color = Color(0.03137255, 0.16078432, 0.12156863, 1)
+theme_override_constants/outline_size = 6
+text = "+5 jetons"
+horizontal_alignment = 1

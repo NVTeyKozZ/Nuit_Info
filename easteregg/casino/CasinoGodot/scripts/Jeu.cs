@@ -1,75 +1,76 @@
 using Godot;
 
 /// <summary>
-/// Base d'une scène de jeu. Le serveur a déjà tiré le résultat : la scène ne fait que l'animer.
+/// Base d'une scène de jeu. Le décor et les objets sont des nodes de la scène ; le script les anime.
+/// Le serveur a déjà tiré le résultat : la scène ne fait que le montrer.
 /// </summary>
-public abstract partial class Jeu : Node2D
+public abstract partial class Jeu : Node3D
 {
 	protected const float Duree = 2.5f;
 
 	/// <summary>Temps écoulé depuis le début de l'animation.</summary>
 	protected float Temps = Duree;
 
+	/// <summary>Temps total, pour les petits mouvements au repos.</summary>
+	protected float Horloge;
+
 	protected int[] Tirage = [];
 	protected int Net;
 
+	protected Label Titre;
+	private Label bilan;
+
 	protected bool Termine => Temps >= Duree;
+	protected bool Joue => Tirage.Length > 0;
 
 	/// <summary>Avancement de 0 à 1, avec un ralentissement à la fin.</summary>
 	protected float Avancement => 1 - Mathf.Pow(1 - Mathf.Clamp(Temps / Duree, 0, 1), 3);
+
+	/// <summary>Part de l'animation entre deux instants donnés en fraction de la durée, adoucie.</summary>
+	protected float Etape(float debut, float fin) => Mathf.SmoothStep(debut, fin, Temps / Duree);
+
+	public override void _Ready()
+	{
+		Titre = GetNode<Label>("Interface/Titre");
+		bilan = GetNode<Label>("Interface/Bilan");
+		GetNode<Camera3D>("Camera").MakeCurrent();
+		Initialiser();
+		Rafraichir();
+	}
 
 	public void Jouer(int[] tirage, int net)
 	{
 		Tirage = tirage;
 		Net = net;
 		Temps = 0;
+		Rafraichir();
 	}
 
-	/// <summary>Carte visible avant de miser, pour le jeu de cartes.</summary>
+	/// <summary>Nouvelle manche, avec la carte visible pour les jeux de cartes.</summary>
 	public virtual void Preparer(int carte) { }
+
+	/// <summary>Récupère les nodes de la scène.</summary>
+	protected abstract void Initialiser();
+
+	/// <summary>Place les nodes selon l'instant présent.</summary>
+	protected abstract void Animer();
 
 	public override void _Process(double delta)
 	{
+		Horloge += (float)delta;
 		if (Temps < Duree) Temps += (float)delta;
-		QueueRedraw();
+		Rafraichir();
 	}
 
-	protected void Texte(string texte, Vector2 centre, int taille, Color couleur)
+	private void Rafraichir()
 	{
-		var police = ThemeDB.FallbackFont;
-		var largeur = police.GetStringSize(texte, HorizontalAlignment.Left, -1, taille).X;
-		DrawString(police, centre + new Vector2(-largeur / 2, taille * 0.35f), texte, HorizontalAlignment.Left, -1, taille, couleur);
-	}
-
-	/// <summary>Gain ou perte, en bas de la scène par défaut.</summary>
-	protected void Bilan(Vector2? position = null)
-	{
-		if (!Termine || Tirage.Length == 0) return;
+		Animer();
+		bilan.Visible = Termine && Joue;
+		if (!bilan.Visible) return;
 		var (texte, couleur) = Net > 0 ? ($"+{Net} jetons", Colors.Gold)
 			: Net == 0 ? ("Mise remboursée", Colors.White)
 			: ($"{Net} jetons", new Color("ff7b6b"));
-		Texte(texte, position ?? new Vector2(320, 338), 26, couleur);
-	}
-
-	/// <summary>Valeur 0 : dos de la carte.</summary>
-	protected void DessinerCarte(Vector2 centre, int valeur, float largeur)
-	{
-		DrawSetTransform(centre, 0, new Vector2(Mathf.Max(largeur, 0.02f), 1));
-		var cadre = new Rect2(-65, -95, 130, 190);
-		if (valeur == 0)
-		{
-			DrawRect(cadre, new Color("c0392b"));
-			DrawRect(cadre.Grow(-10), new Color("f1c40f"), false, 3);
-			Texte("?", Vector2.Zero, 70, new Color("f5f0e1"));
-		}
-		else
-		{
-			var nom = valeur switch { 11 => "V", 12 => "D", 13 => "R", 14 => "A", _ => valeur.ToString() };
-			DrawRect(cadre, new Color("f5f0e1"));
-			Texte(nom, Vector2.Zero, 72, new Color("17202a"));
-			Texte(nom, new Vector2(-42, -70), 22, new Color("17202a"));
-			Texte(nom, new Vector2(42, 70), 22, new Color("17202a"));
-		}
-		DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+		bilan.Text = texte;
+		bilan.AddThemeColorOverride("font_color", couleur);
 	}
 }

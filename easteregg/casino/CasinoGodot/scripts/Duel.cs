@@ -3,25 +3,33 @@ using Godot;
 /// <summary>Duel de bluff : la carte de l'IA reste cachée jusqu'à la fin de la main.</summary>
 public partial class Duel : Jeu
 {
-    private int carte;
+	private Carte3D joueur, ia;
+	private int carte = 7;
 
-    public override void Preparer(int valeur)
-    {
-        carte = valeur;
-        Tirage = [];
-    }
+	protected override void Initialiser()
+	{
+		joueur = GetNode<Carte3D>("CarteJoueur");
+		ia = GetNode<Carte3D>("CarteIA");
+		ia.Dos("?");
+	}
 
-    public override void _Draw()
-    {
-        var fini = Tirage.Length == 2;
-        var retournement = fini ? Mathf.Clamp(Temps / (Duree * 0.5f), 0, 1) : 0;
-        var face = retournement > 0.5f;
-        var largeur = fini ? Mathf.Abs(Mathf.Cos(retournement * Mathf.Pi)) : 1;
+	public override void Preparer(int valeur)
+	{
+		carte = valeur;
+		Tirage = [];
+	}
 
-        Texte("Vous", new Vector2(220, 45), 26, new Color("f5f0e1"));
-        Texte("L'IA", new Vector2(420, 45), 26, new Color("f1c40f"));
-        DessinerCarte(new Vector2(220, 175), fini ? Tirage[0] : carte, 1);
-        DessinerCarte(new Vector2(420, 175), face ? Tirage[1] : 0, largeur);
-        Bilan();
-    }
+	protected override void Animer()
+	{
+		joueur.Montrer(Joue ? Tirage[0] : carte);
+		joueur.Tourner(1);
+		if (Joue) ia.Montrer(Tirage[1]);
+		ia.Tourner(Joue ? Etape(0, 0.5f) : 0);
+		ia.Rotation = new Vector3(0, 0, Joue ? 0 : Mathf.Sin(Horloge * 2) * 0.04f);
+
+		// La carte gagnante grandit, la perdante rapetisse.
+		var effet = Joue && Net != 0 ? Etape(0.55f, 0.9f) * 0.12f * Mathf.Sign(Net) : 0;
+		joueur.Scale = Vector3.One * (1 + effet);
+		ia.Scale = Vector3.One * (1 - effet);
+	}
 }

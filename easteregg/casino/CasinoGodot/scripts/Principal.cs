@@ -11,15 +11,7 @@ public partial class Principal : Node2D
 
     public override void _Ready()
     {
-        accueil = new Label
-        {
-            Text = "♠  Choisissez un jeu  ♠",
-            HorizontalAlignment = HorizontalAlignment.Center,
-            Position = new Vector2(0, 160),
-            Size = new Vector2(640, 40),
-        };
-        accueil.AddThemeFontSizeOverride("font_size", 30);
-        AddChild(accueil);
+        accueil = GetNode<Label>("Accueil");
         if (web) JavaScriptBridge.Eval("window.parent.postMessage({type:'casino-pret'}, location.origin)", true);
     }
 

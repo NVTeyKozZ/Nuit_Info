@@ -2,26 +2,29 @@ using Godot;
 
 public partial class Cartes : Jeu
 {
-    private int carte = 7;
+	private Carte3D gauche, droite;
+	private int carte = 7;
 
-    public override void Preparer(int valeur)
-    {
-        carte = valeur;
-        Tirage = [];
-    }
+	protected override void Initialiser()
+	{
+		gauche = GetNode<Carte3D>("CarteGauche");
+		droite = GetNode<Carte3D>("CarteDroite");
+		droite.Dos("?");
+	}
 
-    public override void _Draw()
-    {
-        var joue = Tirage.Length == 2;
-        DessinerCarte(new Vector2(220, 170), joue ? Tirage[0] : carte, 1);
+	public override void Preparer(int valeur)
+	{
+		carte = valeur;
+		Tirage = [];
+	}
 
-        // La seconde carte se retourne : sa largeur passe par zéro, puis la face apparaît.
-        var retournement = joue ? Mathf.Clamp(Temps / Duree, 0, 1) : 0;
-        var face = retournement > 0.7f;
-        var largeur = joue ? Mathf.Abs(Mathf.Cos(Mathf.Clamp((retournement - 0.4f) / 0.6f, 0, 1) * Mathf.Pi)) : 1;
-        DessinerCarte(new Vector2(420, 170), face ? Tirage[1] : 0, largeur);
-
-        Texte("Plus haut ou plus bas ?", new Vector2(320, 35), 26, new Color("f5f0e1"));
-        Bilan();
-    }
+	protected override void Animer()
+	{
+		gauche.Montrer(Joue ? Tirage[0] : carte);
+		gauche.Tourner(1);
+		if (Joue) droite.Montrer(Tirage[1]);
+		droite.Tourner(Joue ? Etape(0.25f, 0.85f) : 0);
+		// Au repos, la carte cachée oscille doucement.
+		droite.Rotation = new Vector3(0, 0, Joue ? 0 : Mathf.Sin(Horloge * 2) * 0.04f);
+	}
 }

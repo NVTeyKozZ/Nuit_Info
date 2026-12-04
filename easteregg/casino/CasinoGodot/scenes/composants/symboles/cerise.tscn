@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wi667"]
+cull_mode = 2
+albedo_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+roughness = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_0vjgb"]
+radius = 0.13
+height = 0.26
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5m3s"]
+cull_mode = 2
+albedo_color = Color(0.6627451, 0.19607843, 0.14901961, 1)
+roughness = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_ghxjs"]
+radius = 0.13
+height = 0.26
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ujdhe"]
+cull_mode = 2
+albedo_color = Color(0.11764706, 0.5176471, 0.28627452, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_830bb"]
+size = Vector3(0.035, 0.34, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sgesn"]
+size = Vector3(0.035, 0.37, 0.035)
+
+[node name="Cerise" type="Node3D" unique_id=749293474]
+
+[node name="FruitGauche" type="MeshInstance3D" parent="." unique_id=935639617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, -0.1, 0.04)
+material_override = SubResource("StandardMaterial3D_wi667")
+mesh = SubResource("SphereMesh_0vjgb")
+
+[node name="FruitDroit" type="MeshInstance3D" parent="." unique_id=1072570985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.13, 0.04)
+material_override = SubResource("StandardMaterial3D_d5m3s")
+mesh = SubResource("SphereMesh_ghxjs")
+
+[node name="TigeGauche" type="MeshInstance3D" parent="." unique_id=1317503500]
+transform = Transform3D(0.8678192, 0.4968801, 0, -0.4968801, 0.8678192, 0, 0, 0, 1, -0.045, 0.08, 0.04)
+material_override = SubResource("StandardMaterial3D_ujdhe")
+mesh = SubResource("BoxMesh_830bb")
+
+[node name="TigeDroite" type="MeshInstance3D" parent="." unique_id=1916019096]
+transform = Transform3D(0.96377087, -0.26673144, 0, 0.26673144, 0.96377087, 0, 0, 0, 1, 0.095, 0.07, 0.04)
+material_override = SubResource("StandardMaterial3D_ujdhe")
+mesh = SubResource("BoxMesh_sgesn")

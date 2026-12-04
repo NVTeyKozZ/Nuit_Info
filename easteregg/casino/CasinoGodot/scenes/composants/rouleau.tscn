@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/composants/symboles/cerise.tscn" id="1_fcsk5"]
+[ext_resource type="PackedScene" path="res://scenes/composants/symboles/citron.tscn" id="2_tiplr"]
+[ext_resource type="PackedScene" path="res://scenes/composants/symboles/cloche.tscn" id="3_0nawv"]
+[ext_resource type="PackedScene" path="res://scenes/composants/symboles/etoile.tscn" id="4_3rq5d"]
+[ext_resource type="PackedScene" path="res://scenes/composants/symboles/sept.tscn" id="5_yunjo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3pkq"]
+cull_mode = 2
+albedo_color = Color(0.9607843, 0.9411765, 0.88235295, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bnu8c"]
+top_radius = 0.95
+bottom_radius = 0.95
+height = 1.2
+radial_segments = 80
+
+[node name="Rouleau" type="Node3D" unique_id=1635737913]
+
+[node name="Tambour" type="Node3D" parent="." unique_id=1085193403]
+
+[node name="Cylindre" type="MeshInstance3D" parent="Tambour" unique_id=158172380]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_s3pkq")
+mesh = SubResource("CylinderMesh_bnu8c")
+
+[node name="Place0" type="Node3D" parent="Tambour" unique_id=459358431]
+
+[node name="Symbole" parent="Tambour/Place0" unique_id=749293474 instance=ExtResource("1_fcsk5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.98)
+
+[node name="Place1" type="Node3D" parent="Tambour" unique_id=1137474972]
+transform = Transform3D(1, 0, 0, 0, 0.809017, -0.58778524, 0, 0.58778524, 0.809017, 0, 0, 0)
+
+[node name="Symbole" parent="Tambour/Place1" unique_id=1944676642 instance=ExtResource("2_tiplr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.98)
+
+[node name="Place2" type="Node3D" parent="Tambour" unique_id=784913064]
+transform = Transform3D(1, 0, 0, 0, 0.30901697, -0.95105654, 0, 0.95105654, 0.30901697, 0, 0, 0)
+
+[node name="Symbole" parent="Tambour/Place2" unique_id=828649532 instance=ExtResource("3_0nawv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.98)
+
+[node name="Place3" type="Node3D" parent="Tambour" unique_id=1402032469]
+transform = Transform3D(1, 0, 0, 0, -0.30901703, -0.9510565, 0, 0.9510565, -0.30901703, 0, 0, 0)
+
+[node name="Symbole" parent="Tambour/Place3" unique_id=1153063535 instance=ExtResource("4_3rq5d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.98)
+
+[node name="Place4" type="Node3D" parent="Tambour" unique_id=1411403673]
+transform = Transform3D(1, 0, 0, 0, -0.80901706, -0.5877852, 0, 0.5877852, -0.80901706, 0, 0, 0)
+
+[node name="Symbole" parent="Tambour/Place4" unique_id=1085272463 instance=ExtResource("5_yunjo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.98)
+
+[node name="Place5" type="Node3D" parent="Tambour" unique_id=1276878688]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+
+[node name="Symbole" parent="Tambour/Place5" unique_id=356213937 instance=ExtResource("1_fcsk5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.98)
+
+[node name="Place6" type="Node3D" parent="Tambour" unique_id=484811621]
+transform = Transform3D(1, 0, 0, 0, -0.80901694, 0.58778536, 0, -0.58778536, -0.80901694, 0, 0, 0)
+
+[node name="Symbole" parent="Tambour/Place6" unique_id=2034823915 instance=ExtResource("2_tiplr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.98)
+
+[node name="Place7" type="Node3D" parent="Tambour" unique_id=1540546703]
+transform = Transform3D(1, 0, 0, 0, -0.3090171, 0.9510565, 0, -0.9510565, -0.3090171, 0, 0, 0)
+
+[node name="Symbole" parent="Tambour/Place7" unique_id=1392610530 instance=ExtResource("3_0nawv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.98)
+
+[node name="Place8" type="Node3D" parent="Tambour" unique_id=2004107488]
+transform = Transform3D(1, 0, 0, 0, 0.30901712, 0.9510565, 0, -0.9510565, 0.30901712, 0, 0, 0)
+
+[node name="Symbole" parent="Tambour/Place8" unique_id=1157889928 instance=ExtResource("4_3rq5d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.98)
+
+[node name="Place9" type="Node3D" parent="Tambour" unique_id=1411251093]
+transform = Transform3D(1, 0, 0, 0, 0.80901694, 0.5877853, 0, -0.5877853, 0.80901694, 0, 0, 0)
+
+[node name="Symbole" parent="Tambour/Place9" unique_id=1173986432 instance=ExtResource("5_yunjo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.98)
