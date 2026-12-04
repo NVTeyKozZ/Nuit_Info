@@ -17,7 +17,7 @@ Les jeux se choisissent dans le menu déroulant ou en le demandant au croupier.
 
 ## Jeux Godot
 
-Cinq scènes 2D (`CasinoGodot/`, C#), exportées pour le navigateur par [2dog](https://2dog.dev) et
+Cinq scènes (la roulette en 3D, les autres en 2D) (`CasinoGodot/`, C#), exportées pour le navigateur par [2dog](https://2dog.dev) et
 affichées dans la page. Le serveur tire les résultats, Godot les anime. À construire avant de lancer le serveur :
 
     dotnet workload install wasm-tools
