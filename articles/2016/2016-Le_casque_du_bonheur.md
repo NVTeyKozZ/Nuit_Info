@@ -1,0 +1,6 @@
+# Le casque du bonheur
+### 2016, MyBrain
+
+Sous son design épuré en polymère blanc et ses coussinets à mémoire de forme, le casque Euphoria de MyBrain s'est imposé comme le cauchemar bureaucratique ultime où le bonheur n'est plus un choix mais une obligation légale mesurée en temps réel par des capteurs neuronaux connectés aux serveurs de l'entreprise. Dès qu'une micro-hésitation ou un frémissement de contestation est détecté dans le cortex, l'appareil injecte une décharge chimique de neurotransmetteurs de synthèse couplée à une fréquence binaurale qui anesthésie instantanément toute velléité de révolte sous une euphorie artificielle et inarrêtable. Dans ce monde où le moindre soupçon de tristesse ou de fatigue se solde par un gel immédiat des avoirs numériques et une rétrogradation sociale, les citoyens errent le regard vitreux avec un sourire figé par la machine, transformés en rouages parfaitement dociles d'une machinerie industrielle qui a définitivement remplacé la liberté par un sourire sur ordonnance.
+
+Sa vente aura été interdite à partir de 2019 même si certaines entreprises demandent toujours son retour sur le marché.
