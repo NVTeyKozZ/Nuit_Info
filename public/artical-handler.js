@@ -469,8 +469,8 @@ element("formulaire").addEventListener("submit", (e) => e.preventDefault());
 slider.addEventListener("input", () => afficher(Number(slider.value)));
 element("avant").addEventListener("click", () => afficher(courant - 1));
 element("apres").addEventListener("click", () => afficher(courant + 1));
-// Raccourci vers la carte spéciale suivante.
-element("speciale").addEventListener("click", async () => {
+// Raccourci vers la carte spéciale suivante. La version publiée sur GitHub Pages n'a pas ce bouton.
+element("speciale")?.addEventListener("click", async () => {
     const suivante = noms.findIndex((nom, i) => i > courant && articles[nom].porte);
     await afficher(suivante >= 0 ? suivante : noms.findIndex((nom) => articles[nom].porte));
 });
