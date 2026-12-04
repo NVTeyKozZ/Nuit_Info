@@ -1,9 +1,8 @@
-[gd_scene format=3]
-
-[ext_resource type="Script" path="res://scripts/Cartes.cs" id="jeu_script"]
+[gd_scene format=3 uid="uid://dxckd6jb7hy1x"]
 
 [ext_resource type="PackedScene" path="res://scenes/composants/decor.tscn" id="1_xdg5p"]
 [ext_resource type="PackedScene" path="res://scenes/composants/carte3d.tscn" id="2_j6xxn"]
+[ext_resource type="Script" uid="uid://bwmhajpv4nclm" path="res://scripts/Cartes.cs" id="jeu_script"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u17kd"]
 cull_mode = 2
@@ -40,10 +39,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0, 0)
 offset_top = 8.0
 offset_right = 640.0
 offset_bottom = 47.0
-theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(0.9607843, 0.9411765, 0.88235295, 1)
 theme_override_colors/font_outline_color = Color(0.03137255, 0.16078432, 0.12156863, 1)
 theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
 text = "Plus haut ou plus bas ?"
 horizontal_alignment = 1
 
@@ -51,9 +50,9 @@ horizontal_alignment = 1
 offset_top = 318.0
 offset_right = 640.0
 offset_bottom = 357.0
-theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
 theme_override_colors/font_outline_color = Color(0.03137255, 0.16078432, 0.12156863, 1)
 theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
 text = "+5 jetons"
 horizontal_alignment = 1
