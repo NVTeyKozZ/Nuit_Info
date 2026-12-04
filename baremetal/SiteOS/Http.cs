@@ -61,7 +61,9 @@ public static class Http
     {
         byte[] entete = Encoding.ASCII.GetBytes(
             $"HTTP/1.1 {statut}\r\nContent-Type: {type}\r\nContent-Length: {contenu.Length}\r\n" +
-            "Server: SiteOS (Cosmos)\r\nX-Content-Type-Options: nosniff\r\nVary: User-Agent\r\nConnection: close\r\n\r\n");
+            "Server: SiteOS (Cosmos)\r\nX-Content-Type-Options: nosniff\r\nVary: User-Agent\r\n" +
+            // Le navigateur redemande toujours : après une reconstruction, pas d'ancienne page.
+            "Cache-Control: no-cache\r\nConnection: close\r\n\r\n");
         var reponse = new byte[entete.Length + (avecCorps ? contenu.Length : 0)];
         Array.Copy(entete, reponse, entete.Length);
         if (avecCorps) Array.Copy(contenu, 0, reponse, entete.Length, contenu.Length);
