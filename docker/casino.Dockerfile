@@ -19,4 +19,6 @@ ENV ASPNETCORE_URLS=http://+:8080 \
     Casino__Godot=/jeux \
     Casino__Modele=/models/qwen2.5-1.5b-instruct-q4_k_m.gguf
 EXPOSE 8080
+# Le serveur ne tourne pas en administrateur.
+USER app
 CMD ["dotnet", "Casino.Server.dll"]
