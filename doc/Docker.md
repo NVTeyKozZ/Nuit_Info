@@ -12,6 +12,14 @@ Le démarrage en une commande est décrit dans le [README](../README.md).
 L'image `casino` construit les jeux Godot et télécharge le modèle d'IA toute seule. Si la construction des
 jeux échoue (mémoire insuffisante), le casino démarre en mode texte et le journal de construction le dit.
 
+### Frise consultée depuis une autre machine
+
+Le casino ne s'affiche dans une carte que pour les adresses autorisées. Avant `docker compose up` :
+
+    export CASINO_INTEGRATION="http://mon-serveur.example:8000"
+
+Sinon, le lien « Ouvrir en grand » de la carte reste disponible.
+
 ### KVM (accélère le service `site`)
 
 Sans KVM, la machine est émulée : cela fonctionne, en plus lent. Sur un hôte Linux qui a `/dev/kvm`,

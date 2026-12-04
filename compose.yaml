@@ -10,6 +10,9 @@ services:
     restart: unless-stopped
     build: { context: ., dockerfile: docker/casino.Dockerfile }
     ports: ["5122:8080"]
+    # Les adresses de la frise autorisées à afficher le casino dans une carte.
+    environment:
+      CASINO_INTEGRATION: "${CASINO_INTEGRATION:-http://localhost:8000 http://127.0.0.1:8000}"
   backrooms:
     restart: unless-stopped
     build: { context: ., dockerfile: docker/backrooms.Dockerfile }

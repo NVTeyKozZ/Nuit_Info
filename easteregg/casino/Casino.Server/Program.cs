@@ -26,6 +26,10 @@ builder.Services.AddSingleton(services =>
         return Paquet.Charger(Path.Combine(racine, "Paquets", "agi.json"));
     }
 });
+// La frise affiche le casino dans une carte : on n'autorise que son adresse à le faire, et le casino lui-même.
+var sites = builder.Configuration["CASINO_INTEGRATION"] ?? "http://localhost:8000 http://127.0.0.1:8000";
+// L'en-tête X-Frame-Options ne sait pas nommer un autre site : « frame-ancestors » le remplace.
+builder.Services.AddAntiforgery(o => o.SuppressXFrameOptionsHeader = true);
 builder.Services.AddSingleton<Tables>();
 builder.Services.AddSingleton<Croupier>();
 builder.Services.AddSingleton<Articles>();
@@ -71,6 +75,6 @@ app.UseJeuxGodot();
 app.MapStaticAssets();
 app.MapMcp("/mcp").RequireRateLimiting("mcp");
 app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode();
+    .AddInteractiveServerRenderMode(o => o.ContentSecurityFrameAncestorsPolicy = $"'self' {sites}");
 
 app.Run();
