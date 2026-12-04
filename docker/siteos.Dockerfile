@@ -3,7 +3,12 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS construction
 # make et gcc : Cosmos compile le chargeur de démarrage Limine pendant la construction.
 RUN apt-get update && apt-get install -y --no-install-recommends curl unzip xz-utils make gcc libc6-dev
 ENV PATH="$PATH:/root/.dotnet/tools"
-RUN dotnet tool install -g Cosmos.Tools --version 3.0.99 && cosmos install --auto
+RUN dotnet tool install -g Cosmos.Tools --version 3.0.99
+# Cosmos télécharge ses outils par l'API de GitHub, limitée en nombre d'appels : un second essai, et un
+# jeton facultatif (secret de construction, jamais gardé dans l'image) pour les machines partagées.
+RUN --mount=type=secret,id=github_token \
+    GITHUB_TOKEN="$(cat /run/secrets/github_token 2>/dev/null)"; export GITHUB_TOKEN; \
+    cosmos install --auto || { sleep 60; cosmos install --auto; }
 WORKDIR /src
 COPY public public
 # public/resource contient des liens symboliques vers articles/.

@@ -79,6 +79,7 @@ Le contenu est copié dans les images. Après un `git pull` ou une modification 
 
 | Problème | À essayer |
 |---|---|
+| `rate limit exceeded` pendant l'image `site` | GitHub limite les téléchargements : attendre une heure, puis relancer |
 | La construction échoue | relire le message ; vérifier Internet et l'espace disque ; `docker compose build --progress=plain site` |
 | `permission denied` ou erreur 403 dans un conteneur | les fichiers copiés gardent leurs droits : `chmod -R a+rX .` puis `docker compose up --build -d` |
 | `port is already allocated` | changer le port de gauche dans `compose.yaml` |
