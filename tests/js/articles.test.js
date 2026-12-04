@@ -1,52 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fauxElement } from './faux-dom.js';
+import { attendre, charger, el, INDEX, installer, monde, SITE } from './faux-site.js';
 
-// Volontairement dans le désordre ; la page secrète (avec une url) n'est pas dans la frise.
-const INDEX = {
-  b: { titre: 'B', date: '2009-01-01', tags: ['Ia'] },
-  a: { titre: 'A', date: '2007-01-01', tags: ['ia', 'web'] },
-  c: { titre: 'C', date: '2031-01-01' },
-  secret: { titre: 'S', date: '2043-01-01', url: 'page.html' },
-};
-const SITE = {
-  './resource/master.json': INDEX,
-  './resource/a.md': 'premier ![image](a.png)',
-  './resource/b.md': 'second <script>',
-  './resource/c.md': 'troisième',
-};
-const reponse = (corps, ok = true) => ({ ok, status: ok ? 200 : 404, json: async () => corps, text: async () => corps });
+beforeEach(installer);
 
-let page;
-let annonce;
-let clavier;
-let adresse;
-
-const el = (id) => (page[id] ??= fauxElement());
-const attendre = () => new Promise((fini) => setTimeout(fini));
-
-async function charger(fichiers, hash = '', hostname = '') {
-  vi.stubGlobal('fetch', async (url) => {
-    if (url.startsWith('http://eteint')) throw new TypeError('personne ne répond');
-    return url in fichiers ? reponse(fichiers[url]) : reponse('', false);
-  });
-  vi.stubGlobal('location', { hash, hostname });
-  vi.resetModules();
-  await import('../../public/artical-handler.js');
-}
-
-beforeEach(() => {
-  page = {};
-  vi.stubGlobal('document', {
-    getElementById: el,
-    createElement: () => fauxElement(),
-    addEventListener: (_, ecouteur) => { clavier = ecouteur; },
-  });
-  vi.stubGlobal('window', { addEventListener: (_, ecouteur) => { annonce = ecouteur; } });
-  vi.stubGlobal('history', { replaceState: (_, __, url) => { adresse = url; } });
-  vi.stubGlobal('marked', { parse: (texte) => `<p>${texte}</p>` });
-  vi.stubGlobal('DOMPurify', { sanitize: (html) => html.replaceAll('<script>', '') });
-  vi.spyOn(console, 'error').mockImplementation(() => {});
-});
+const clavier = (evenement) => monde.document.keydown(evenement);
+// Ce qu'un easter egg affiché dans une carte dit à la frise.
+const annonce = (evenement) => monde.fenetre.message[0](evenement);
 
 describe('frise des inventions', () => {
   it('commence par la plus ancienne et ignore la page secrète', async () => {
@@ -57,7 +16,7 @@ describe('frise des inventions', () => {
     expect(el('position').textContent).toBe('1 / 3');
     expect([el('debut').textContent, el('fin').textContent]).toEqual(['2007', '2031']);
     expect(el('year_slider').max).toBe(2);
-    expect(adresse).toBe('#a');
+    expect(monde.adresse).toBe('#a');
   });
 
   it("ouvre l'article demandé dans l'adresse", async () => {
@@ -326,8 +285,8 @@ describe('frise des inventions', () => {
     expect(el('article').innerHTML).toContain('Article introuvable');
   });
 
-  it('ne plante pas sans index', async () => {
-    await charger({});
+  it('dit que la frise est vide quand l’index ne contient rien', async () => {
+    await charger({ './resource/master.json': {} });
 
     expect(el('article').textContent).toContain('vide');
     await el('hasard').declencher('click');
