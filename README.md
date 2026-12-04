@@ -1,93 +1,134 @@
-# TheSite
+# TheSite : héberger la frise des inventions avec Docker
 
+> **Note :** ces images n'ont encore jamais été construites ni testées avec Docker. Les fichiers ont
+> seulement été relus. En cas d'erreur, voir le [dépannage](#dépannage).
 
+## Prérequis
 
-## Getting started
+- une machine Linux x86-64 de préférence (les autres n'ont pas été envisagées en détail) ;
+- [Docker Engine](https://docs.docker.com/engine/install/) avec Docker Compose (`docker compose version`) ;
+- Git, `curl` et un accès Internet (la construction télécharge les outils et les images de base) ;
+- Python 3, seulement pour changer les adresses ou les articles.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Démarrage
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+    git clone https://git.unistra.fr/nuitinfol1l3/thesite.git
+    cd thesite
 
-## Add your files
+    # Modèle d'IA du casino (environ 1 Go)
+    mkdir -p easteregg/casino/models
+    curl -L -o easteregg/casino/models/qwen2.5-1.5b-instruct-q4_k_m.gguf \
+      https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+    docker compose up --build -d
 
-```
-cd existing_repo
-git remote add origin https://git.unistra.fr/nuitinfol1l3/thesite.git
-git branch -M main
-git push -uf origin main
-```
+La première construction est longue. Ouvrir ensuite http://localhost:8000.
 
-## Integrate with your tools
+    docker compose ps              # état des services
+    docker compose logs -f casino  # journal d'un service
+    docker compose down            # tout arrêter
 
-* [Set up project integrations](https://git.unistra.fr/nuitinfol1l3/thesite/-/settings/integrations)
+## Services
 
-## Collaborate with your team
+| Service | Adresse | Contenu |
+|---|---|---|
+| `site` | http://localhost:8000 | la frise, servie par [notre noyau](baremetal/README.md) dans QEMU |
+| `casino` | http://localhost:5122 | [le Croupier](easteregg/casino/README.md) (Blazor) |
+| `backrooms` | http://localhost:8043 | page statique |
+| `greenskill` | http://localhost:8044 | page statique |
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Pour la frise seule : `docker compose up --build -d site`.
 
-## Test and Deploy
+La page charge deux bibliothèques depuis un CDN : le navigateur du visiteur doit avoir Internet.
 
-Use the built-in continuous integration in GitLab.
+## Essayer avec curl
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+    curl localhost:8000                  # la liste des inventions
+    curl localhost:8000/2009-bitcoin     # un article en Markdown
+    curl localhost:8000/tag/ia           # recherche par mot-clé
 
-***
+## Configuration
 
-# Editing this README
+### Modèle du casino
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Le dossier `easteregg/casino/models/` est monté dans le conteneur. Sans le modèle, le casino fonctionne,
+mais le croupier répond par simples mots-clés. Créer le dossier avant le premier démarrage, même vide.
 
-## Suggestions for a good README
+### Jeux 3D du casino (facultatif)
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Sans eux, le casino reste en mode texte. Ils se construisent **sur la machine hôte, avant l'image** :
+il faut le SDK .NET 10, l'éditeur Godot 4.7 .NET et plusieurs gigaoctets de mémoire libre.
 
-## Name
-Choose a self-explaining name for your project.
+    dotnet workload install wasm-tools
+    GODOT=/chemin/vers/Godot_v4.7.2-stable_mono_linux.x86_64 easteregg/casino/CasinoGodot/construire.sh
+    docker compose up --build -d casino
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### KVM (accélère le service `site`)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Sans KVM, la machine est émulée : cela fonctionne, en plus lent. Sur un hôte Linux qui a `/dev/kvm`,
+relever le numéro de son groupe :
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+    stat -c %g /dev/kvm
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+puis, dans `compose.yaml`, sous `site` (remplacer `104` par ce numéro) :
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+    devices: ["/dev/kvm"]
+    group_add: ["104"]
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Le conteneur ne tourne pas en administrateur : sans `group_add`, il peut rester en émulation sans le dire.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Ports
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Dans `compose.yaml`, changer seulement le nombre de **gauche** : `"80:8080"` publie le site sur le port 80.
+Si le port d'un autre service que `site` change, mettre à jour son adresse (section suivante).
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Hébergement public
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+Les liens vers le casino et les deux pages annexes pointent vers `localhost`, c'est-à-dire la machine
+du visiteur. Il faut les remplacer par les adresses publiques.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+1. Modifier le champ `url` de ces fichiers :
+   - `easteregg/casino/casino.json` (port 5122)
+   - `easteregg/backroom/20..-Erreur.json` (port 8043)
+   - `easteregg/greenskill/greenskill.json` (port 8044)
 
-## License
-For open source projects, say how it is licensed.
+   Par exemple : `"url": "http://mon-serveur.example:5122"`.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+2. Régénérer les ressources et reconstruire le site :
+
+       python3 gen.py
+       docker compose up --build -d site
+
+Les services parlent seulement HTTP. Pour HTTPS, placer devant eux un proxy inverse (Caddy, nginx, Traefik) :
+
+- utiliser alors des adresses `https://` pour **tous** les services, sinon le navigateur peut bloquer les liens
+  proposés par la recherche ;
+- autoriser les WebSockets vers le casino (nécessaires à Blazor) ;
+- limiter les ports au proxy s'il tourne sur la même machine : `"127.0.0.1:8000:8080"`.
+
+Le casino expose aussi un accès MCP (`/mcp`). Sur Internet, le protéger par une clé : ajouter sous `casino`
+la ligne `environment: ["CASINO_MCP_CLE"]`, puis lancer `CASINO_MCP_CLE=une-longue-cle docker compose up -d`.
+
+### Mettre à jour le contenu
+
+Le contenu est copié dans les images. Après un `git pull` ou une modification :
+
+    python3 gen.py                  # si des articles ont changé
+    docker compose up --build -d
+
+## Dépannage
+
+| Problème | À essayer |
+|---|---|
+| La construction échoue | relire le message ; vérifier Internet et l'espace disque ; `docker compose build --progress=plain site` |
+| `permission denied` ou erreur 403 dans un conteneur | les fichiers copiés gardent leurs droits : `chmod -R a+rX .` puis `docker compose up --build -d` |
+| `port is already allocated` | changer le port de gauche dans `compose.yaml` |
+| `localhost:8000` ne répond pas | attendre un peu (la machine démarre), puis `docker compose logs site` |
+| Le croupier ne comprend que des mots-clés | vérifier le nom et la taille du fichier dans `easteregg/casino/models/`, puis `docker compose restart casino` |
+| Pas de jeux 3D | les construire, puis reconstruire l'image `casino` |
+| Articles remplacés par un chemin de fichier (Windows) | les liens symboliques n'ont pas été créés au clonage : cloner sous WSL2 |
+
+## Pour aller plus loin
+
+[Architecture](doc/Architecture.md) · [Tests](doc/Tests.md) · [Ressources](doc/Ressources.md) ·
+[Qualité](doc/Qualite.md) · [GreenSkill](doc/GreenSkill.md)
