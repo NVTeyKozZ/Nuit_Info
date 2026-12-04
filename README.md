@@ -8,7 +8,7 @@ projet. Apprendre le JSON, le HTML, les tests unitaires, l'intégration et autre
 de prompter Claude avec le soutien des autres et des idées folles. Je connais de nombreux domaines, dont le bas
 niveau. D'où la raison d'un site bare metal. Cependant, la fatigue m'atteint, le moral descend. Et Toyota nous
 détruit moralement. Nous sommes à bout. Bien que nous nous accrochions. Vous pouvez remonter au commit
-[`3853a40`](https://github.com/NVTeyKozZ/Nuit_Info/commit/3853a40) où nous n'étions pas encore en train
+[`d55d390`](https://github.com/NVTeyKozZ/Nuit_Info/commit/d55d390) où nous n'étions pas encore en train
 de brute-forcer avec l'IA un site web. Ce site web ne sera pas parachevé, mais au moins achevé.
 
 ## Lancer (une seule commande)
