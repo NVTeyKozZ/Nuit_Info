@@ -3,7 +3,7 @@
 | Suite | Commande | Tests | Comptée par la pipeline |
 |---|---|---|---|
 | Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 15 (couverture 100 %) | oui |
-| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 44 | oui |
+| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 49 | oui |
 | C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
 
 ## Faits

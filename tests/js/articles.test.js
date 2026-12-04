@@ -325,6 +325,67 @@ describe('frise des inventions', () => {
     expect(el('compte').textContent).toBe('1 / 2 portes ouvertes');
   });
 
+  const AVEC_CARTES = {
+    ...SITE,
+    './resource/passages.json': [
+      { titre: 'Cave', url: 'http://x/', date: '2008-01-01', description: 'Il fait noir.', indice: 'montez', tags: ['cave'] },
+      { titre: 'Grenier', url: 'http://x/', date: '2040-01-01', tags: ['grenier'] },
+      { titre: 'Puits', url: 'http://eteint/', date: '2010-01-01', tags: ['puits'] },
+    ],
+  };
+  const carte = () => el('article').enfants;
+
+  it('glisse dans la frise une carte par easter egg dont le serveur répond', async () => {
+    await charger(AVEC_CARTES);
+
+    expect(el('year_slider').max).toBe(4);
+    expect(el('position').textContent).toBe('1 / 5');
+    expect([el('debut').textContent, el('fin').textContent]).toEqual(['2007', '2040']);
+    expect(el('speciale').hidden).toBe(false);
+  });
+
+  it('rencontre la carte en avançant, la retourne, puis ouvre la porte', async () => {
+    await charger(AVEC_CARTES);
+
+    await el('apres').declencher('click');
+    expect(el('annee').textContent).toBe('2008');
+    expect(el('position').textContent).toBe('★ 2 / 5');
+    expect(carte()[0].textContent).toBe('🃏 Carte spéciale : Cave');
+
+    carte()[2].declencher('click');
+    expect(carte()[1].textContent).toBe('Il fait noir.');
+    expect(carte()[2].href).toBe('http://x/');
+
+    await carte()[2].declencher('click');
+    expect(stockage.get('portes')).toBe('["Cave"]');
+  });
+
+  it('saute de carte spéciale en carte spéciale, en boucle', async () => {
+    await charger(AVEC_CARTES);
+    const sauter = async () => {
+      await el('speciale').declencher('click');
+      return el('annee').textContent;
+    };
+
+    expect([await sauter(), await sauter(), await sauter()]).toEqual(['2008', '2040', '2008']);
+    carte()[2].declencher('click');
+    expect(carte()[2].textContent).toBe('🚪 Entrer : Cave');
+  });
+
+  it("ouvre une carte demandée dans l'adresse, même sans description", async () => {
+    await charger(AVEC_CARTES, `#${encodeURIComponent('porte:Grenier')}`);
+
+    expect(el('annee').textContent).toBe('2040');
+    carte()[2].declencher('click');
+    expect(carte()[1].textContent).toBe('');
+  });
+
+  it("n'ajoute aucune carte quand tous les serveurs sont éteints", async () => {
+    await charger({ ...SITE, './resource/passages.json': [{ titre: 'Puits', url: 'http://eteint/' }] });
+
+    expect(el('position').textContent).toBe('1 / 3');
+  });
+
   it("n'envoie pas le formulaire et laisse les flèches à la recherche", async () => {
     await charger(SITE);
     const empecher = vi.fn();
