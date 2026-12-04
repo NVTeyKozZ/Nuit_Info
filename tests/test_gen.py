@@ -63,6 +63,18 @@ def test_licences_rassemblees_depuis_tous_les_json(tmp_path):
     assert licences == [{"titre": "A", "mentions": ["photo 1", "photo 2"]}, {"titre": "porte", "mentions": ["CC BY-SA"]}]
 
 
+def test_passages_secrets_des_easter_eggs_avec_adresse(tmp_path):
+    ecrire(tmp_path, "a", {"titre": "A", "url": "pas-un-passage"}, "# A")
+    for nom, donnees in [("porte", {"titre": "Porte", "url": "http://x/", "tags": ["porte"]}), ("brouillon", {"titre": "B"})]:
+        (tmp_path / "easteregg" / nom).mkdir(parents=True)
+        (tmp_path / "easteregg" / nom / f"{nom}.json").write_text(json.dumps(donnees), encoding="utf-8")
+
+    generer(tmp_path)
+
+    passages = json.loads((tmp_path / "public" / "resource" / "passages.json").read_text(encoding="utf-8"))
+    assert passages == [{"titre": "Porte", "description": "", "url": "http://x/", "tags": ["porte"]}]
+
+
 def test_les_images_des_articles_sont_liees(tmp_path):
     ecrire(tmp_path, "a", {"titre": "A"}, "![image](photo.PNG)")
     (tmp_path / "articles" / "photo.PNG").write_bytes(b"png")
@@ -119,7 +131,7 @@ def test_ancienne_sortie_remplacee(tmp_path, forme):
 
     generer(tmp_path)
 
-    assert sorted(p.name for p in sortie.iterdir()) == ["a.md", "licences.json", "master.json"]
+    assert sorted(p.name for p in sortie.iterdir()) == ["a.md", "licences.json", "master.json", "passages.json"]
     if forme == "lien":
         # La cible d'un ancien lien n'est jamais effacée.
         assert (tmp_path / "ailleurs" / "a_garder").exists()
