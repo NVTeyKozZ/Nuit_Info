@@ -1,6 +1,7 @@
 # Construit le noyau, puis le fait tourner dans une machine simulée par QEMU.
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS construction
-RUN apt-get update && apt-get install -y --no-install-recommends curl unzip xz-utils
+# make et gcc : Cosmos compile le chargeur de démarrage Limine pendant la construction.
+RUN apt-get update && apt-get install -y --no-install-recommends curl unzip xz-utils make gcc libc6-dev
 ENV PATH="$PATH:/root/.dotnet/tools"
 RUN dotnet tool install -g Cosmos.Tools --version 3.0.99 && cosmos install --auto
 WORKDIR /src
