@@ -50,6 +50,19 @@ def test_lien_symbolique_relatif_vers_le_markdown(tmp_path):
     assert lien.read_text(encoding="utf-8") == "# Contenu"
 
 
+def test_licences_rassemblees_depuis_tous_les_json(tmp_path):
+    ecrire(tmp_path, "a", {"titre": "A", "credit": ["photo 1", "photo 2"]}, "# A")
+    ecrire(tmp_path, "b", {"titre": "B"}, "# B")
+    oeuf = tmp_path / "easteregg" / "porte"
+    oeuf.mkdir(parents=True)
+    (oeuf / "porte.json").write_text(json.dumps({"Licence": "CC BY-SA"}), encoding="utf-8")
+
+    generer(tmp_path)
+
+    licences = json.loads((tmp_path / "public" / "resource" / "licences.json").read_text(encoding="utf-8"))
+    assert licences == [{"titre": "A", "mentions": ["photo 1", "photo 2"]}, {"titre": "porte", "mentions": ["CC BY-SA"]}]
+
+
 def test_les_images_des_articles_sont_liees(tmp_path):
     ecrire(tmp_path, "a", {"titre": "A"}, "![image](photo.PNG)")
     (tmp_path / "articles" / "photo.PNG").write_bytes(b"png")
@@ -106,7 +119,7 @@ def test_ancienne_sortie_remplacee(tmp_path, forme):
 
     generer(tmp_path)
 
-    assert sorted(p.name for p in sortie.iterdir()) == ["a.md", "master.json"]
+    assert sorted(p.name for p in sortie.iterdir()) == ["a.md", "licences.json", "master.json"]
     if forme == "lien":
         # La cible d'un ancien lien n'est jamais effacée.
         assert (tmp_path / "ailleurs" / "a_garder").exists()
