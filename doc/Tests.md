@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov=construire_pages --cov-branch` | 23 (couverture 100 %) | oui |
 | JavaScript (`tests/js/`) | `npm install` puis `npm test` | 68 | oui |
-| C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
+| C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 56 | non (C# non pris en charge) |
 
 ## Faits
 
@@ -32,6 +32,7 @@
 - duel : phases, paiements, apprentissage de l'IA, main non abandonnable
 - croupier menteur : un seul bluff, thèmes distincts, conseil piégé, paiement
 - sécurité : pas de chemin libre, pas de mise par l'IA sans accord
+- croupier sans modèle : jeux reconnus par mots-clés, message trop long coupé
 
 ### Front (`public/`)
 - frise triée par date, page secrète ignorée, lien direct par `#nom`
@@ -47,6 +48,5 @@
 - fenêtre de reconnexion Blazor : états, reprise, rechargement, serveur injoignable
 
 ## À faire
-- [ ] `Croupier.cs` : repli par mots-clés sans modèle
 - [ ] clé `CASINO_MCP_CLE` et limite de débit sur `/mcp` (test d'intégration)
 - [ ] scripts Godot : non testés
