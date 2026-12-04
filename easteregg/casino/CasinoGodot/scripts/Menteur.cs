@@ -26,7 +26,11 @@ public partial class Menteur : Jeu
             Texte(Lettres[i], new Vector2(0, face ? -25 : 0), 66, new Color("f5f0e1"));
             if (face) Texte(bluff ? "BLUFF" : "VRAI", new Vector2(0, 45), 28, new Color("f5f0e1"));
             DrawSetTransform(Vector2.Zero, 0, Vector2.One);
-            if (joue && i == Tirage[0]) Texte("▲ votre choix", centre + new Vector2(0, 112), 18, Colors.White);
+            if (joue && i == Tirage[0])
+            {
+                DrawColoredPolygon([centre + new Vector2(0, 94), centre + new Vector2(8, 104), centre + new Vector2(-8, 104)], Colors.White);
+                Texte("votre choix", centre + new Vector2(0, 118), 18, Colors.White);
+            }
         }
         Bilan();
     }

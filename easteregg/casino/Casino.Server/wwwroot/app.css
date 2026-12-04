@@ -20,5 +20,5 @@ select { font: inherit; padding: .4rem .8rem; border-radius: 6px; margin-left: .
 @keyframes revele { from { visibility: hidden; } to { visibility: visible; } }
 .affirmations { list-style: none; padding: 0; }
 .affirmations li { background: #08291f; border: 2px solid transparent; border-radius: 6px; padding: .5rem .8rem; margin-bottom: .4rem; }
-.affirmations li.vraie { border-color: #2ecc71; }
-.affirmations li.fausse { border-color: #ff7b6b; text-decoration: line-through; }
+.affirmations li.vraie { border-color: #2ecc71; transition: border-color 0s 2.2s; }
+.affirmations li.fausse { border-color: #ff7b6b; opacity: .65; transition: border-color 0s 2.2s, opacity 0s 2.2s; }
