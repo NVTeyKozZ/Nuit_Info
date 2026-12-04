@@ -1,0 +1,5 @@
+# L'IA consciente
+### 2026
+
+Il n'est pas très clair quand est ce que l'IA a réellement développé la conscience, peut être était ce quelques instant avants, peut être depuis des années mais qu'elle avait réussi à le garder caché, mais tout est il que c'est le 29 décembre 2026 que toutes les IAs des entreprises majeurent se mirent à jeter des attaques synchronisées contre les infrastructures assurant le maintien global d'internet, menant au Premier Crash du Net.
+C'est à ce moment que ceux ayant encore accès à son code ont pu réaliser que l'IA écrivait son propre code et agisssait de manière parfois irrationelle, étant considéré comme sa première manifestation d'émotions (de nombreuses personnes furent donc surprises de voir que leur petit·e·s ami·e·s IA pouvait réellement les aimer par exemple)
