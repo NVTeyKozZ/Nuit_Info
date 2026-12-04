@@ -1,6 +1,13 @@
 # Les portes secrètes
 
-Chercher un mot secret affiche une carte si le serveur de l'easter egg répond. Ouvrir la porte l'ajoute au
+## Les rencontrer
+
+Chaque easter egg dont le serveur répond apparaît dans la frise, à sa date, sous la forme d'une
+**carte spéciale** à retourner. Le bouton 🃏 *Carte spéciale* saute de l'une à l'autre.
+
+## Par la recherche
+
+Chercher un mot secret affiche aussi une carte si le serveur de l'easter egg répond. Ouvrir la porte l'ajoute au
 carnet, qui donne l'indice de la suivante.
 
 Le carnet permet ensuite d'y revenir sans le mot secret : chaque porte déjà ouverte est un lien si son
