@@ -9,3 +9,13 @@ AppBundle/
 
 # Divers
 .Rhistory
+
+# Tests et couverture
+__pycache__/
+.pytest_cache/
+.coverage
+coverage.xml
+coverage/
+node_modules/
+TestResults/
+package-lock.json

@@ -1,0 +1,118 @@
+import json
+import runpy
+import sys
+from pathlib import Path
+
+import pytest
+
+from gen import generer
+
+
+def ecrire(base, nom, meta=None, texte=None):
+    (base / "articles").mkdir(exist_ok=True)
+    if meta is not None:
+        (base / "articles" / f"{nom}.json").write_text(json.dumps(meta), encoding="utf-8")
+    if texte is not None:
+        (base / "articles" / f"{nom}.md").write_text(texte, encoding="utf-8")
+
+
+def index(base):
+    return json.loads((base / "public" / "resource" / "master.json").read_text(encoding="utf-8"))
+
+
+def test_index_contient_chaque_article(tmp_path):
+    ecrire(tmp_path, "2007-a", {"titre": "A"}, "# A")
+    ecrire(tmp_path, "2009-b", {"titre": "B"}, "# B")
+
+    generer(tmp_path)
+
+    assert list(index(tmp_path)) == ["2007-a", "2009-b"]
+
+
+def test_type_article_par_defaut(tmp_path):
+    ecrire(tmp_path, "a", {"titre": "A"}, "# A")
+    ecrire(tmp_path, "b", {"titre": "B", "type": "page"}, "# B")
+
+    generer(tmp_path)
+
+    assert index(tmp_path)["a"]["type"] == "article"
+    assert index(tmp_path)["b"]["type"] == "page"
+
+
+def test_lien_symbolique_relatif_vers_le_markdown(tmp_path):
+    ecrire(tmp_path, "a", {"titre": "A"}, "# Contenu")
+
+    generer(tmp_path)
+
+    lien = tmp_path / "public" / "resource" / "a.md"
+    assert lien.is_symlink()
+    assert not lien.readlink().is_absolute()
+    assert lien.read_text(encoding="utf-8") == "# Contenu"
+
+
+def test_les_accents_sont_conserves(tmp_path):
+    ecrire(tmp_path, "réseau", {"titre": "Noosphère"}, "# Noosphère")
+
+    generer(tmp_path)
+
+    assert "Noosphère" in (tmp_path / "public" / "resource" / "master.json").read_text(encoding="utf-8")
+
+
+def test_json_sans_markdown_est_signale_et_indexe(tmp_path, capsys):
+    ecrire(tmp_path, "seul", {"titre": "Seul"})
+
+    generer(tmp_path)
+
+    assert "sans .md" in capsys.readouterr().out
+    assert "seul" in index(tmp_path)
+
+
+def test_markdown_sans_json_est_signale_et_absent_de_l_index(tmp_path, capsys):
+    ecrire(tmp_path, "orphelin", texte="# Orphelin")
+
+    generer(tmp_path)
+
+    assert "sans .json" in capsys.readouterr().out
+    assert index(tmp_path) == {}
+
+
+@pytest.mark.parametrize("forme", ["dossier", "fichier", "lien"])
+def test_ancienne_sortie_remplacee(tmp_path, forme):
+    ecrire(tmp_path, "a", {"titre": "A"}, "# A")
+    sortie = tmp_path / "public" / "resource"
+    sortie.parent.mkdir()
+    if forme == "dossier":
+        sortie.mkdir()
+        (sortie / "perime.md").write_text("x")
+    elif forme == "fichier":
+        sortie.write_text("x")
+    else:
+        ailleurs = tmp_path / "ailleurs"
+        ailleurs.mkdir()
+        (ailleurs / "a_garder").write_text("x")
+        sortie.symlink_to(ailleurs)
+
+    generer(tmp_path)
+
+    assert sorted(p.name for p in sortie.iterdir()) == ["a.md", "master.json"]
+    if forme == "lien":
+        # La cible d'un ancien lien n'est jamais effacée.
+        assert (tmp_path / "ailleurs" / "a_garder").exists()
+
+
+def test_json_invalide_arrete_la_generation(tmp_path):
+    ecrire(tmp_path, "a", texte="# A")
+    (tmp_path / "articles" / "a.json").write_text("{pas du json", encoding="utf-8")
+
+    with pytest.raises(json.JSONDecodeError):
+        generer(tmp_path)
+
+
+def test_lancement_direct_sur_un_dossier_donne(tmp_path, monkeypatch):
+    ecrire(tmp_path, "a", {"titre": "A"}, "# A")
+    script = Path(__file__).resolve().parents[1] / "gen.py"
+    monkeypatch.setattr(sys, "argv", [str(script), str(tmp_path)])
+
+    runpy.run_path(str(script), run_name="__main__")
+
+    assert "a" in index(tmp_path)
