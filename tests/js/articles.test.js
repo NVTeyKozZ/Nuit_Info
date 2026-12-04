@@ -24,12 +24,12 @@ let adresse;
 const el = (id) => (page[id] ??= fauxElement());
 const attendre = () => new Promise((fini) => setTimeout(fini));
 
-async function charger(fichiers, hash = '') {
+async function charger(fichiers, hash = '', hostname = '') {
   vi.stubGlobal('fetch', async (url) => {
     if (url.startsWith('http://eteint')) throw new TypeError('personne ne répond');
     return url in fichiers ? reponse(fichiers[url]) : reponse('', false);
   });
-  vi.stubGlobal('location', { hash });
+  vi.stubGlobal('location', { hash, hostname });
   vi.resetModules();
   await import('../../public/artical-handler.js');
 }
@@ -296,6 +296,23 @@ describe('frise des inventions', () => {
 
     expect(el('carnet').hidden).toBe(true);
     expect(carnet()).toEqual([]);
+  });
+
+  it('cherche les portes « localhost » sur la machine qui sert la frise', async () => {
+    stockage.set('portes', '["Cave","Ailleurs"]');
+    await charger({
+      ...SITE,
+      './resource/passages.json': [
+        { titre: 'Cave', url: 'http://localhost:8043/', tags: ['cave'] },
+        { titre: 'Ailleurs', url: 'http://localhost.exemple/', tags: ['ailleurs'] },
+        { titre: 'Muet' },
+      ],
+      'http://frise.exemple:8043/': '',
+      'http://localhost.exemple/': '',
+    }, '', 'frise.exemple');
+
+    expect(lienDuCarnet(0).href).toBe('http://frise.exemple:8043/');
+    expect(lienDuCarnet(1).href).toBe('http://localhost.exemple/');
   });
 
   it('se passe de stockage quand le navigateur le refuse', async () => {

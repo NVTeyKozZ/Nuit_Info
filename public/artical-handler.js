@@ -69,7 +69,14 @@ const slider = element("year_slider");
 let courant = 0;
 let demande = 0;
 
-const passages = await lire('./resource/passages.json', 'json') ?? [];
+// Les .json disent « localhost ». Pour un visiteur venu d'une autre machine, c'est celle qui sert la frise.
+function adresseDePorte(adresse) {
+    if (!location.hostname) return adresse; // page ouverte sans serveur
+    return adresse?.replace(/^(https?:\/\/)localhost(?=[:/]|$)/, `$1${location.hostname}`);
+}
+
+const declares = await lire('./resource/passages.json', 'json') ?? [];
+const passages = declares.map((passage) => ({ ...passage, url: adresseDePorte(passage.url) }));
 const motsDesArticles = new Map();
 for (const nom of noms) {
     for (const tag of articles[nom].tags ?? []) motsDesArticles.set(simplifier(tag), tag);
