@@ -256,19 +256,26 @@ function ecrirePosition() {
     element("position").textContent = `${etoile}${courant + 1} / ${noms.length}`;
 }
 
+// L'easter egg affiché dans la carte, avec une sortie de secours vers un onglet à lui.
+function vueSurPassage(passage) {
+    const vue = creer("iframe", "");
+    vue.src = passage.url;
+    vue.title = passage.titre;
+    vue.className = "porte-ouverte";
+    const secours = creer("p", "");
+    secours.replaceChildren(lienPorte(passage.url, "Ouvrir en grand dans un nouvel onglet ↗"));
+    return [vue, secours];
+}
+
 // Une carte spéciale : un easter egg rencontré dans la frise. On la retourne pour ouvrir la porte.
 function montrerCarte(bloc, passage) {
     const titre = creer("h1", `🃏 Carte spéciale : ${passage.titre}`);
     const retourner = creer("button", "Retourner la carte");
     retourner.type = "button";
     retourner.className = "dos-carte";
-    retourner.addEventListener("click", () => {
-        const entrer = lienPorte(passage.url, `🚪 Entrer : ${passage.titre}`);
-        entrer.className = "entrer";
-        entrer.addEventListener("click", async () => {
-            await noterPorte(passage.titre);
-        });
-        bloc.replaceChildren(titre, creer("p", passage.description ?? ""), entrer);
+    retourner.addEventListener("click", async () => {
+        bloc.replaceChildren(titre, creer("p", passage.description ?? ""), ...vueSurPassage(passage));
+        await noterPorte(passage.titre);
     });
     bloc.innerHTML = "";
     bloc.replaceChildren(titre, creer("p", "Un passage s'est glissé entre deux inventions…"), retourner);

@@ -350,15 +350,13 @@ article .dos-carte:hover {
 	transform: rotate(2deg) scale(1.03);
 }
 
-article .entrer {
-	display: inline-block;
-	padding: 12px 20px;
-	color: var(--encre);
-	font-weight: bold;
-	background: var(--flamme);
-	border: 2px solid var(--encre);
+article .porte-ouverte {
+	display: block;
+	width: 100%;
+	height: min(70vh, 640px);
+	background: var(--papier);
+	border: 3px solid var(--encre);
 	border-radius: 12px;
-	box-shadow: 3px 3px 0 var(--encre);
 }
 
 /* Les flèches rondes, idée venue de la branche front_end. */
