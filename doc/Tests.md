@@ -2,7 +2,7 @@
 
 | Suite | Commande | Tests | Comptée par la pipeline |
 |---|---|---|---|
-| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen` | 10 | oui |
+| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 11 (couverture 100 %) | oui |
 | JavaScript (`tests/js/`) | `npm install` puis `npm test` | 9 | oui |
 | C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
 
@@ -14,6 +14,7 @@
 - `.json` sans `.md` et `.md` sans `.json` signalés
 - ancienne sortie remplacée (dossier, fichier ou lien) sans effacer la cible d'un lien
 - JSON invalide : la génération s'arrête
+- lancement direct, avec le dossier du site en argument facultatif
 
 ### Pont page / jeu Godot (`casino.js`)
 - état transmis à l'iframe, renvoyé quand le jeu est prêt
