@@ -60,23 +60,80 @@ async function montrerLicences() {
 }
 
 await montrerLicences();
+// Sans majuscules, sans accents et sans le # : « Réseau » et « #reseau » se valent.
+const simplifier = (mot) => String(mot).trim().replace(/^#/, "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
 const articles = await loadMaster() ?? {};
 const noms = trierParDate(articles);
 const slider = element("year_slider");
 let courant = 0;
 let demande = 0;
 
+const passages = await lire('./resource/passages.json', 'json') ?? [];
+const motsDesArticles = new Map();
+for (const nom of noms) {
+    for (const tag of articles[nom].tags ?? []) motsDesArticles.set(simplifier(tag), tag);
+}
+element("liste_tags").replaceChildren(...[...motsDesArticles.values()].sort((a, b) => a.localeCompare(b)).map((tag) => {
+    const option = creer("option", "");
+    option.value = tag;
+    return option;
+}));
+
+function boutonArticle(nom) {
+    const bouton = creer("button", `${articles[nom].titre} (${annee(articles[nom])})`);
+    bouton.type = "button";
+    bouton.addEventListener("click", () => afficher(noms.indexOf(nom)));
+    return bouton;
+}
+
+// Un easter egg ne se révèle qu'avec un de ses mots exacts, qu'aucun article n'utilise.
+function trouverPassages(mot) {
+    if (motsDesArticles.has(mot)) return [];
+    return passages.filter((passage) => (passage.tags ?? []).some((tag) => simplifier(tag) === mot));
+}
+
+function chercher(saisie) {
+    const mot = simplifier(saisie);
+    if (!mot) {
+        element("resultats").replaceChildren();
+        return;
+    }
+    const trouves = noms.filter((nom) => (articles[nom].tags ?? []).some((tag) => simplifier(tag).includes(mot)));
+    const lignes = trouves.map((nom) => {
+        const ligne = creer("li", "");
+        ligne.replaceChildren(boutonArticle(nom));
+        return ligne;
+    });
+    for (const passage of trouverPassages(mot)) {
+        const lien = creer("a", `🚪 Passage secret : ${passage.titre}`);
+        lien.href = passage.url;
+        lien.target = "_blank";
+        lien.rel = "noopener";
+        const ligne = creer("li", "");
+        ligne.replaceChildren(lien);
+        lignes.push(ligne);
+    }
+    element("resultats").replaceChildren(...(lignes.length ? lignes : [creer("li", "Rien sous ce mot-clé.")]));
+}
+
 function montrerEtiquettes(nom) {
     const tags = articles[nom]?.tags ?? [];
-    element("etiquettes").replaceChildren(...tags.map((tag) => creer("li", `#${tag}`)));
+    element("etiquettes").replaceChildren(...tags.map((tag) => {
+        // Cliquer sur un mot-clé lance la recherche.
+        const bouton = creer("button", `#${tag}`);
+        bouton.type = "button";
+        bouton.addEventListener("click", () => {
+            element("recherche").value = tag;
+            chercher(tag);
+        });
+        const ligne = creer("li", "");
+        ligne.replaceChildren(bouton);
+        return ligne;
+    }));
 
     const proches = findArticles(articles, tags).filter((autre) => autre !== nom && noms.includes(autre));
-    const boutons = proches.map((autre) => {
-        const bouton = creer("button", `${articles[autre].titre} (${annee(articles[autre])})`);
-        bouton.type = "button";
-        bouton.addEventListener("click", () => afficher(noms.indexOf(autre)));
-        return bouton;
-    });
+    const boutons = proches.map(boutonArticle);
     element("voir_aussi").replaceChildren(...(boutons.length ? [creer("strong", "Voir aussi :"), ...boutons] : []));
 }
 
@@ -111,6 +168,8 @@ slider.max = Math.max(noms.length - 1, 0);
 element("debut").textContent = noms.length ? annee(articles[noms[0]]) : "";
 element("fin").textContent = noms.length ? annee(articles[noms.at(-1)]) : "";
 
+element("recherche").addEventListener("input", () => chercher(element("recherche").value));
+element("formulaire").addEventListener("submit", (e) => e.preventDefault());
 slider.addEventListener("input", () => afficher(Number(slider.value)));
 element("avant").addEventListener("click", () => afficher(courant - 1));
 element("apres").addEventListener("click", () => afficher(courant + 1));
@@ -120,7 +179,8 @@ element("hasard").addEventListener("click", () => {
     return afficher(courant + saut);
 });
 document.addEventListener("keydown", (e) => {
-    if (e.target === slider) return;
+    // Dans le curseur ou la recherche, les flèches gardent leur rôle habituel.
+    if (e.target === slider || e.target === element("recherche")) return;
     if (e.key === "ArrowLeft") afficher(courant - 1);
     if (e.key === "ArrowRight") afficher(courant + 1);
 });
