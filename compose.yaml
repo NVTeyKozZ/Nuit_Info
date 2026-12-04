@@ -1,0 +1,14 @@
+# docker compose up --build
+services:
+  site:                      # la frise, servie par notre noyau dans une machine simulée
+    build: { context: ., dockerfile: docker/siteos.Dockerfile }
+    ports: ["8000:80"]
+    # Décommenter sur une machine Linux qui a KVM :
+    # devices: ["/dev/kvm"]
+  casino:
+    build: { context: ., dockerfile: docker/casino.Dockerfile }
+    ports: ["5122:8080"]
+    volumes: ["./easteregg/casino/models:/models:ro"]
+  backrooms:
+    build: { context: ., dockerfile: docker/backrooms.Dockerfile }
+    ports: ["8043:80"]
