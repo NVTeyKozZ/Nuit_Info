@@ -70,6 +70,18 @@ MOTIF="atelier" ; verifier "$(contient "$URL/tag/feuille")" 0 "curl : les passag
 verifier "$(code "$URL/tag/zzz")" 404 "curl : mot-clé inconnu"
 MOTIF="evil" ; verifier "$(contient -H 'Host: <evil>' "$URL/")" 0 "curl : adresse douteuse non recopiée"
 
+# Résilience : on maltraite le serveur, puis il doit toujours répondre.
+verifier "$(curl -s -m 5 "$URL/sante")" ok "point de santé"
+M=0; while [ $M -lt 80 ]; do (sleep 6) | timeout 6 curl -s -N "telnet://127.0.0.1:$PORT" > /dev/null 2>&1 & M=$((M + 1)); MUETS="${MUETS-} $!"; done
+verifier "$(code "$URL/sante")" 200 "80 connexions muettes en cours"
+wait $MUETS
+head -c 20000 /dev/urandom | timeout 4 curl -s "telnet://127.0.0.1:$PORT" > /dev/null 2>&1
+verifier "$(code "$URL/sante")" 200 "après 20 Ko de bruit"
+code -H "X-Gros: $(head -c 9000 /dev/zero | tr '\0' a)" "$URL/" > /dev/null
+verifier "$(code "$URL/sante")" 200 "après un en-tête démesuré"
+A=""; i=0; while [ $i -lt 20 ]; do curl -s -m 0.03 -o /dev/null "$URL/flame.png" & A="$A $!"; i=$((i + 1)); done; wait $A
+verifier "$(code "$URL/sante")" 200 "après 20 téléchargements abandonnés"
+
 rm -f "$TMP"/p*
 for i in 1 2 3 4 5 6; do curl -s -m 30 -o "$TMP/p$i" "$URL/flame.png" & P="${P-} $!"; done
 wait $P

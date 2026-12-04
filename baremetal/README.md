@@ -33,6 +33,13 @@ simultanés et soixante requêtes à la suite.
 - Essayé dans QEMU uniquement, pas sur une vraie machine. UEFI x86 non testé.
 - Après un changement dans `public/`, reconstruire l'ISO.
 
+## Résilience
+
+- Sans réponse DHCP au démarrage, le noyau redemande toutes les deux secondes au lieu de s'arrêter.
+- Une erreur pendant un tour est notée à l'écran sans arrêter le site ; un écouteur en panne est relancé.
+- 64 visiteurs au plus en mémoire (le plus ancien laisse sa place), 20 secondes au plus par visite.
+- `GET /sante` répond `ok`, pour les surveillances automatiques.
+
 ## Particularités de Cosmos contournées
 
 - Un `TcpListener` n'attend qu'une connexion à la fois : le serveur en ouvre douze.
