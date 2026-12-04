@@ -296,3 +296,179 @@ dialog::backdrop {
 	margin: 8px 0 0;
 	font-weight: normal;
 }
+
+.speciale {
+	background: var(--encre);
+	color: var(--papier);
+}
+
+.speciale:hover {
+	color: var(--encre);
+}
+
+.speciale[hidden] {
+	display: none;
+}
+
+/* L'article sans mise en forme garde ses retours à la ligne. */
+article .texte-brut {
+	white-space: pre-wrap;
+}
+
+/* Le dos de la carte spéciale, à retourner. */
+article .dos-carte {
+	display: block;
+	width: min(220px, 100%);
+	aspect-ratio: 3 / 4;
+	margin: 18px auto;
+	font-size: 1.2rem;
+	font-weight: bold;
+	color: var(--papier);
+	background: repeating-linear-gradient(45deg, var(--encre) 0 14px, #3a3a44 14px 28px);
+	border: 6px solid var(--soleil);
+	border-radius: 16px;
+	box-shadow: var(--ombre);
+}
+
+article .dos-carte:hover {
+	transform: rotate(2deg) scale(1.03);
+}
+
+article .porte-ouverte {
+	display: block;
+	width: 100%;
+	/* hauteur de départ, remplacée par celle que la page annonce */
+	height: min(70vh, 640px);
+	border: 0;
+	border-radius: 12px;
+}
+
+/* Les flèches rondes, idée venue de la branche front_end. */
+#avant,
+#apres {
+	border-radius: 50%;
+	min-width: 46px;
+	min-height: 46px;
+}
+
+.page_credits {
+	align-items: center;
+	text-align: center;
+}
+
+.page_credits img {
+	max-width: min(100% - 32px, 420px);
+	border: 2px solid var(--encre);
+	border-radius: 12px;
+}
+
+/* Sur téléphone, la barre de déplacement passe à droite, à la verticale : elle se manie au pouce. */
+@media (max-width: 640px) {
+	body {
+		padding-right: 68px;
+	}
+
+	header {
+		gap: 10px;
+		padding: 12px;
+	}
+
+	.logo {
+		width: 40px;
+		height: 40px;
+	}
+
+	.recherche,
+	main {
+		width: calc(100% - 20px);
+	}
+
+	.recherche input {
+		width: 100%;
+		margin: 6px 0 0;
+	}
+
+	article {
+		padding: 34px 12px 18px;
+	}
+
+	article h1 {
+		font-size: 1.4rem;
+		overflow-wrap: anywhere;
+	}
+
+	.annee {
+		left: -4px;
+		font-size: 1.2rem;
+	}
+
+	.year_selector {
+		position: fixed;
+		inset: 0 0 0 auto;
+		flex-direction: column;
+		flex-wrap: nowrap;
+		gap: 10px;
+		width: 68px;
+		padding: 10px 6px;
+		border-top: 0;
+		border-left: 2px solid var(--encre);
+		z-index: 3;
+	}
+
+	.year_buttons {
+		flex: none;
+		min-width: 46px;
+		min-height: 46px;
+		padding: 6px;
+	}
+
+	/* Les flèches pointent vers le haut et le bas. */
+	#avant,
+	#apres {
+		rotate: 90deg;
+	}
+
+	.year_buttons .texte {
+		display: none;
+	}
+
+	.frise {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		min-width: 0;
+		min-height: 0;
+	}
+
+	#year_slider {
+		flex: 1;
+		width: 32px;
+		min-height: 160px;
+		margin: 4px 0;
+		/* le plus ancien en haut, le plus récent en bas */
+		writing-mode: vertical-lr;
+		touch-action: none;
+	}
+
+	.bornes {
+		display: contents;
+		font-size: 0.75rem;
+	}
+
+	.bornes span {
+		font-size: 0.75rem;
+		text-align: center;
+	}
+
+	#debut {
+		order: -1;
+	}
+
+	#position {
+		order: 2;
+	}
+
+	#fin {
+		order: 1;
+	}
+}

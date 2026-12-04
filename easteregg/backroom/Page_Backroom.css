@@ -286,3 +286,6 @@ body.bk-site::before { display: none; }
   *, *::before { animation: none !important; transition: none !important; }
   .cycle > span:first-child { opacity: 1; }
 }
+/* Affiché dans une carte de la frise : la page prend sa hauteur, la porte reste sous le texte. */
+.integre body { min-height: 0; display: flow-root; }
+.integre .door { position: static; display: block; margin: 1rem auto; }

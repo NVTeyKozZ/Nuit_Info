@@ -4,6 +4,12 @@ stages:
   - ressources
   - miroir
 
+# Une panne du runner ou de GitLab n'est pas une erreur du code : on relance, deux fois au plus.
+default:
+  retry:
+    max: 2
+    when: [runner_system_failure, stuck_or_timeout_failure, api_failure]
+
 generer-ressources:
   stage: ressources
   image: python:3.12

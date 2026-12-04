@@ -1,17 +1,32 @@
-# docker compose up --build
+# Une seule commande :  docker compose up --build -d     puis http://localhost:8000
+# Sans limite, les journaux d'un service allumé longtemps finissent par remplir le disque.
+x-journaux: &journaux
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
 services:
   site:                      # la frise, servie par notre noyau dans une machine simulée
+    restart: unless-stopped
+    logging: *journaux
     build: { context: ., dockerfile: docker/siteos.Dockerfile }
     ports: ["8000:8080"]
     # Décommenter sur une machine Linux qui a KVM :
     # devices: ["/dev/kvm"]
   casino:
+    restart: unless-stopped
+    logging: *journaux
     build: { context: ., dockerfile: docker/casino.Dockerfile }
     ports: ["5122:8080"]
-    volumes: ["./easteregg/casino/models:/models:ro"]
+    # Les adresses de la frise autorisées à afficher le casino dans une carte.
+    environment:
+      CASINO_INTEGRATION: "${CASINO_INTEGRATION:-http://localhost:8000 http://127.0.0.1:8000}"
   backrooms:
+    restart: unless-stopped
+    logging: *journaux
     build: { context: ., dockerfile: docker/backrooms.Dockerfile }
     ports: ["8043:8080"]
   greenskill:
+    restart: unless-stopped
+    logging: *journaux
     build: { context: ., dockerfile: docker/greenskill.Dockerfile }
     ports: ["8044:8080"]

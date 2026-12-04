@@ -59,6 +59,29 @@ verifier "$(code -X POST "$URL/")" 405 "POST refusé"
 verifier "$(code -I "$URL/index.css")" 200 "HEAD"
 verifier "$(curl -sI -m 10 "$URL/artical-handler.js" | grep -ic 'content-type: text/javascript')" 1 "type du JavaScript"
 
+# Vu d'un terminal : liste, article, recherche ; un navigateur garde la page.
+contient() { curl -s -m 10 "$@" | grep -c -- "$MOTIF"; }
+MOTIF="curl 127.0.0.1:$PORT/2009-bitcoin" ; verifier "$(contient "$URL/")" 1 "curl : liste des inventions"
+MOTIF='<html' ; verifier "$(contient -A 'Mozilla/5.0' "$URL/")" 1 "navigateur : la page"
+curl -s -m 10 -o "$TMP/art" "$URL/2009-bitcoin"; verifier "$(head -1 "$TMP/art")" "$(head -1 "$SITE/resource/2009-bitcoin.md")" "curl : un article en Markdown"
+verifier "$(curl -s -m 10 "$URL/2031-reseau-neuronal" | head -1)" "$(head -1 "$SITE/resource/2031-Réseau-Neuronal.md")" "curl : sans accents ni majuscules"
+MOTIF="/2007-iPhone" ; verifier "$(contient "$URL/tag/APPLE")" 1 "curl : recherche par mot-clé"
+MOTIF="atelier" ; verifier "$(contient "$URL/tag/feuille")" 0 "curl : les passages secrets restent cachés"
+verifier "$(code "$URL/tag/zzz")" 404 "curl : mot-clé inconnu"
+MOTIF="evil" ; verifier "$(contient -H 'Host: <evil>' "$URL/")" 0 "curl : adresse douteuse non recopiée"
+
+# Résilience : on maltraite le serveur, puis il doit toujours répondre.
+verifier "$(curl -s -m 5 "$URL/sante")" ok "point de santé"
+M=0; while [ $M -lt 80 ]; do (sleep 6) | timeout 6 curl -s -N "telnet://127.0.0.1:$PORT" > /dev/null 2>&1 & M=$((M + 1)); MUETS="${MUETS-} $!"; done
+verifier "$(code "$URL/sante")" 200 "80 connexions muettes en cours"
+wait $MUETS
+head -c 20000 /dev/urandom | timeout 4 curl -s "telnet://127.0.0.1:$PORT" > /dev/null 2>&1
+verifier "$(code "$URL/sante")" 200 "après 20 Ko de bruit"
+code -H "X-Gros: $(head -c 9000 /dev/zero | tr '\0' a)" "$URL/" > /dev/null
+verifier "$(code "$URL/sante")" 200 "après un en-tête démesuré"
+A=""; i=0; while [ $i -lt 20 ]; do curl -s -m 0.03 -o /dev/null "$URL/flame.png" & A="$A $!"; i=$((i + 1)); done; wait $A
+verifier "$(code "$URL/sante")" 200 "après 20 téléchargements abandonnés"
+
 rm -f "$TMP"/p*
 for i in 1 2 3 4 5 6; do curl -s -m 30 -o "$TMP/p$i" "$URL/flame.png" & P="${P-} $!"; done
 wait $P
