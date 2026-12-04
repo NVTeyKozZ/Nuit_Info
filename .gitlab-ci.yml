@@ -2,6 +2,7 @@
 # Si la variable RESSOURCES_TOKEN existe, le résultat est recommité dans le dépôt (voir doc/Ressources.md).
 stages:
   - ressources
+  - miroir
 
 generer-ressources:
   stage: ressources
@@ -31,3 +32,21 @@ generer-ressources:
     paths:
       - public/
     expire_in: 1 week
+
+# Copie la branche principale vers la branche dev de GitHub. La branche main de GitHub
+# n'est mise à jour que par pull request (voir doc/Qualite.md).
+miroir-github:
+  stage: miroir
+  image: python:3.12
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $MIROIR_GITHUB_TOKEN
+  resource_group: miroir
+  variables:
+    # Historique complet : GitHub refuse un envoi depuis un clone tronqué.
+    GIT_DEPTH: "0"
+  script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    # Reprend la pointe de la branche, qui peut contenir le commit du robot des ressources.
+    - git fetch origin "$CI_COMMIT_BRANCH"
+    # Jamais de push forcé : si dev a divergé, le job échoue et on règle à la main.
+    - git push "https://x-access-token:${MIROIR_GITHUB_TOKEN}@github.com/NVTeyKozZ/Nuit_Info.git" "FETCH_HEAD:refs/heads/dev"
