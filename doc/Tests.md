@@ -34,7 +34,7 @@
 - article ou index absent toléré ; menu et fenêtres
 - recherche par mot-clé, passages secrets proposés seulement si leur serveur répond, licences
 
-- carnet des portes : indices, victoire, effacement, stockage refusé
+- cartes spéciales : rencontre, retournement, easter egg affiché dedans
 
 ### Casino, côté navigateur
 - fenêtre de reconnexion Blazor : états, reprise, rechargement, serveur injoignable

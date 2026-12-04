@@ -30,7 +30,7 @@ La première construction est longue (téléchargements, dont un modèle d'IA de
 
 1. Cliquer sur **🃏 Carte spéciale** en bas de la page (ces cartes se rencontrent aussi en naviguant).
 2. Cliquer sur **Retourner la carte** : l'easter egg s'affiche dans la carte (ouvrir la page via `localhost`).
-3. Recommencer : il y a trois portes. Le carnet sous l'article compte celles que vous avez ouvertes.
+3. Recommencer : il y a trois portes.
 
 ## Ce qui tourne
 
