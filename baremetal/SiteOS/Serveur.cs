@@ -14,7 +14,7 @@ public class Serveur
     private const int Patience = 3000 / Pause; // tours avant de raccrocher à un visiteur muet
     private const int Morceau = 1024;
     private const int RequeteMax = 4096;
-    private const int Places = 12;            // connexions pouvant arriver en même temps
+    private const int Places = 48;            // connexions pouvant arriver en même temps ; à 12, une rafale en perdait
     private const int VisiteursMax = 64;      // au-delà, le plus ancien laisse sa place
     private const int ToursMax = 20000 / Pause; // durée maximale d'une visite, même bavarde
 
