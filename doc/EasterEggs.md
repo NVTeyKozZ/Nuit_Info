@@ -1,0 +1,15 @@
+# Les portes secrètes
+
+Chercher un mot secret affiche une carte si le serveur de l'easter egg répond. Ouvrir la porte l'ajoute au
+carnet, qui donne l'indice de la suivante.
+
+| Porte | Mots secrets | Indice qu'elle donne |
+|---|---|---|
+| Atelier GreenSkill (port 8044) | feuille, greenskill | vers les backrooms |
+| LIMINA, les backrooms (port 8043) | porte, backrooms, invention | vers le casino |
+| Le Croupier (port 5122) | casino, jeu, mcp, 777 | vers l'atelier |
+
+Point de départ : l'article GreenSkill (2033). Chaque easter egg décrit sa porte dans son `.json`
+(`url`, `tags`, `description`, `indice`) ; après un changement, lancer `python3 gen.py`.
+
+**Solutions** : ce fichier les donne. Le retirer d'un dépôt public si les joueurs peuvent le lire.
