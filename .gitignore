@@ -1,0 +1,20 @@
+# Résultats de construction .NET et Godot
+bin/
+obj/
+.godot/
+AppBundle/
+
+# Modèles de langage (trop lourds pour Git)
+*.gguf
+
+# Divers
+.Rhistory
+
+# Tests et couverture
+__pycache__/
+.pytest_cache/
+.coverage
+coverage.xml
+coverage/
+node_modules/
+TestResults/

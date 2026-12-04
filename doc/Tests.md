@@ -1,0 +1,35 @@
+# Tests unitaires
+
+| Suite | Commande | Tests | Comptée par la pipeline |
+|---|---|---|---|
+| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 12 (couverture 100 %) | oui |
+| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 8 | oui |
+| C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
+
+## Faits
+
+### Génération de l'index (`gen.py`)
+- chaque article est dans `master.json` ; type `article` par défaut
+- lien symbolique relatif vers chaque Markdown et chaque image d'article ; accents conservés
+- `.json` sans `.md` et `.md` sans `.json` signalés
+- ancienne sortie remplacée (dossier, fichier ou lien) sans effacer la cible d'un lien
+- JSON invalide : la génération s'arrête
+- lancement direct, avec le dossier du site en argument facultatif
+
+### Pont page / jeu Godot (`casino.js`)
+- état transmis à l'iframe, renvoyé quand le jeu est prêt
+- messages d'une autre origine, fenêtre ou forme ignorés ; iframe absente tolérée
+
+### Casino (C#)
+- ordres de mise reconnus ; questions, refus et ambiguïtés ignorés
+- mises invalides refusées sans coût ; solde cohérent ; historique limité ; codes de table uniques
+- duel : phases, paiements, apprentissage de l'IA, main non abandonnable
+- croupier menteur : un seul bluff, thèmes distincts, conseil piégé, paiement
+- sécurité : pas de chemin libre, pas de mise par l'IA sans accord
+
+## À faire
+- [ ] `public/artical-handler.js` et `public/index.js` (branche `front_end`, après fusion)
+- [ ] `ReconnectModal.razor.js` (fichier du modèle Blazor)
+- [ ] `Croupier.cs` : repli par mots-clés sans modèle
+- [ ] clé `CASINO_MCP_CLE` et limite de débit sur `/mcp` (test d'intégration)
+- [ ] scripts Godot : non testés

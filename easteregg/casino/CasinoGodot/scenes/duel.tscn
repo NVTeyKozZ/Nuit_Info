@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Duel.cs" id="jeu_script"]
+
+[ext_resource type="PackedScene" path="res://scenes/composants/decor.tscn" id="1_ouspa"]
+[ext_resource type="PackedScene" path="res://scenes/composants/carte3d.tscn" id="2_b72to"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mgajk"]
+cull_mode = 2
+albedo_color = Color(0.05882353, 0.3019608, 0.22352941, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_7teeq"]
+size = Vector3(12, 8, 0.1)
+
+[node name="Duel" type="Node3D" unique_id=1125895190]
+script = ExtResource("jeu_script")
+
+[node name="Decor" parent="." unique_id=735406286 instance=ExtResource("1_ouspa")]
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1609879544]
+transform = Transform3D(1, 0, 0, 0, 0.9971993, -0.07478995, 0, 0.07478995, 0.9971993, 0, -0.5, 6)
+current = true
+fov = 40.0
+
+[node name="Tapis" type="MeshInstance3D" parent="." unique_id=1195808634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9)
+material_override = SubResource("StandardMaterial3D_mgajk")
+mesh = SubResource("BoxMesh_7teeq")
+
+[node name="CarteJoueur" parent="." unique_id=1329861197 instance=ExtResource("2_b72to")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, -0.15, 0)
+
+[node name="CarteIA" parent="." unique_id=1627949230 instance=ExtResource("2_b72to")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, -0.15, 0)
+
+[node name="NomJoueur" type="Label3D" parent="." unique_id=649229490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.12, 0)
+modulate = Color(0.9607843, 0.9411765, 0.88235295, 1)
+text = "Vous"
+font_size = 64
+outline_size = 0
+
+[node name="NomIA" type="Label3D" parent="." unique_id=951755336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.12, 0)
+modulate = Color(0.94509804, 0.76862746, 0.05882353, 1)
+text = "L'IA"
+font_size = 64
+outline_size = 0
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=725853728]
+
+[node name="Titre" type="Label" parent="Interface" unique_id=1191447218]
+offset_top = 8.0
+offset_right = 640.0
+offset_bottom = 47.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.9607843, 0.9411765, 0.88235295, 1)
+theme_override_colors/font_outline_color = Color(0.03137255, 0.16078432, 0.12156863, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="Bilan" type="Label" parent="Interface" unique_id=993183091]
+offset_top = 318.0
+offset_right = 640.0
+offset_bottom = 357.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
+theme_override_colors/font_outline_color = Color(0.03137255, 0.16078432, 0.12156863, 1)
+theme_override_constants/outline_size = 6
+text = "+5 jetons"
+horizontal_alignment = 1

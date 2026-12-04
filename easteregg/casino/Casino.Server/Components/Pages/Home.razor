@@ -1,0 +1,197 @@
+@page "/"
+@rendermode InteractiveServer
+@implements IDisposable
+@inject Tables Tables
+@inject Croupier Croupier
+@inject JeuxGodot Godot
+@inject IJSRuntime JS
+
+<PageTitle>Le Croupier</PageTitle>
+
+<main class="casino">
+    <header>
+        <h1>♠ Le Croupier</h1>
+        <div>Jetons : <strong>@table?.Jetons</strong> · Table <code>@table?.Code</code></div>
+    </header>
+
+    <label class="ia">
+        <input type="checkbox" checked="@(table?.MiseIaAutorisee ?? false)" @onchange="e => table?.AutoriserMiseIa(e.Value is true)" />
+        Autoriser l’IA (croupier ou MCP) à miser mes jetons
+    </label>
+    @if (table?.AnnonceIa is { } annonce)
+    {
+        <p class="annonce" aria-live="polite">🤖 @annonce</p>
+    }
+
+    <section class="discussion">
+        @foreach (var (auteur, texte) in messages)
+        {
+            <p class="@(auteur == "Vous" ? "moi" : "lui")"><strong>@auteur :</strong> @texte</p>
+        }
+        @if (reflechit)
+        {
+            <p class="lui"><em>Le croupier réfléchit…</em></p>
+        }
+    </section>
+
+    <form @onsubmit="Envoyer" @onsubmit:preventDefault>
+        <input @bind="saisie" @bind:event="oninput" maxlength="300" placeholder="Je veux jouer…" />
+        <button type="submit" disabled="@(reflechit || !interactif)">Envoyer</button>
+    </form>
+
+    <label class="choix">
+        Jeu
+        <select value="@(table?.JeuActif?.Id ?? "")" @onchange="e => Choisir(e.Value?.ToString())" disabled="@(!interactif)">
+            <option value="">— Choisissez un jeu —</option>
+            @foreach (var jeu in Catalogue.Jeux)
+            {
+                <option value="@jeu.Id">@jeu.Nom</option>
+            }
+        </select>
+    </label>
+
+    @if (Godot.Disponible && interactif)
+    {
+        <iframe id="godot" src="godot/index.html" title="Table de jeu"></iframe>
+    }
+
+    @if (table?.JeuActif is { } actif)
+    {
+        <section class="jeu">
+            <h2>@actif.Nom</h2>
+            <p>@actif.Description</p>
+            @if (actif.Id == "cartes")
+            {
+                <p>Carte actuelle : <strong>@Table.NomCarte(table.Carte)</strong></p>
+            }
+            @if (actif.Id == "duel")
+            {
+                <p>Jetons de l’IA : <strong>@table.JetonsIa</strong> · Votre carte : <strong>@Table.NomCarte(table.Duel.CarteJoueur)</strong></p>
+                @if (table.Duel.Phase != PhaseDuel.Fini)
+                {
+                    <p class="annonce" aria-live="polite">🤖 @table.Duel.Parole</p>
+                }
+            }
+            else if (actif.Id == "menteur")
+            {
+                <ol class="affirmations">
+                    @for (var i = 0; i < table.Menteur.Main.Length; i++)
+                    {
+                        var carte = table.Menteur.Main[i];
+                        var revelee = table.Menteur.Terminee && table.Dernier is not null;
+                        <li @key="carte" class="@(revelee ? (carte.Vrai ? "vraie" : "fausse") : "")">
+                            <strong>@CroupierMenteur.Lettres[i]</strong> @carte.Texte
+                        </li>
+                    }
+                </ol>
+                @if (!table.Menteur.Terminee)
+                {
+                    <p class="annonce" aria-live="polite">🤖 @table.Menteur.Parole</p>
+                    <label>Mise <input type="number" min="1" max="@Table.MiseMax" @bind="mise" /></label>
+                    <span>Quelle carte ment ?</span>
+                }
+            }
+            else
+            {
+                <label>Mise <input type="number" min="1" max="@Table.MiseMax" @bind="mise" /></label>
+            }
+            @foreach (var choix in table.ChoixPossibles)
+            {
+                <button @onclick="() => Miser(choix)">@choix</button>
+            }
+            @if (table.Jetons < table.Minimum && !(actif.Id == "duel" && table.Duel.Phase == PhaseDuel.Reponse))
+            {
+                <button @onclick="table.Recharger">Recharger mes jetons fictifs</button>
+            }
+            <p @key="table.Dernier?.Numero" class="@(Godot.Disponible && erreur is null ? "revele" : "")" aria-live="polite">@(erreur ?? table.Dernier?.Texte)</p>
+        </section>
+    }
+</main>
+
+@code {
+    private readonly List<(string Auteur, string Texte)> messages = [("Croupier", "Bienvenue ! Dites-moi à quoi vous voulez jouer.")];
+    private readonly CancellationTokenSource arret = new();
+    private Table? table;
+    private string saisie = "";
+    private string envoye = "";
+    private string? erreur;
+    private int mise = 5;
+    private bool reflechit, interactif;
+
+    protected override void OnInitialized()
+    {
+        // La table n'est créée qu'une fois la page connectée, pas pendant le pré-rendu.
+        if (!RendererInfo.IsInteractive) return;
+        interactif = true;
+        table = Tables.Creer();
+        table.Change += Rafraichir;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (table is null || !Godot.Disponible) return;
+        var etat = new { type = "casino", jeu = table.JeuActif?.Id ?? "", carte = table.JeuActif?.Id == "duel" ? table.Duel.CarteJoueur : table.Carte, resultat = table.Dernier };
+        var empreinte = $"{etat.jeu}/{etat.carte}/{etat.resultat?.Numero}";
+        if (empreinte == envoye) return;
+        envoye = empreinte;
+        try { await JS.InvokeVoidAsync("casino.envoyer", etat); }
+        catch (JSDisconnectedException) { }
+    }
+
+    private void Choisir(string? jeu)
+    {
+        erreur = null;
+        if (string.IsNullOrEmpty(jeu)) table?.Quitter();
+        else table?.Lancer(jeu);
+    }
+
+    private void Rafraichir() => _ = InvokeAsync(StateHasChanged);
+
+    private async Task Envoyer()
+    {
+        if (reflechit || table is null || string.IsNullOrWhiteSpace(saisie)) return;
+        var message = saisie;
+        saisie = "";
+        messages.Add(("Vous", message));
+        reflechit = true;
+        StateHasChanged();
+        try
+        {
+            if (DemandeDeMise.Lire(message) is { } demande)
+            {
+                var texte = MiserPourLeJoueur(table, demande);
+                // On laisse l'animation se terminer avant d'annoncer le résultat.
+                if (Godot.Disponible) await Task.Delay(2700, arret.Token);
+                messages.Add(("Croupier", texte));
+                return;
+            }
+            var reponse = await Croupier.RepondreAsync(message, table.JeuActif, arret.Token);
+            messages.Add(("Croupier", reponse.Texte));
+            if (reponse.JeuLance is { } id) table.Lancer(id);
+        }
+        catch (OperationCanceledException) { }
+        finally
+        {
+            reflechit = false;
+        }
+    }
+
+    private string MiserPourLeJoueur(Table cible, Mise demande)
+    {
+        if (!cible.MiseIaAutorisee) return "Je ne mise pas sans votre accord : cochez la case en haut de la page, puis redemandez-moi.";
+        if (demande is not { Montant: { } montant, Jeu: { } jeu, Choix: { } choix })
+            return "Précisez un seul montant et un seul choix, par exemple « mise 5 sur rouge », « parie 3 sur haut » ou « mise 2 sur la machine ».";
+        erreur = null;
+        if (cible.JeuActif?.Id != jeu) cible.Lancer(jeu);
+        var (resultat, refus) = cible.Miser(montant, choix);
+        return resultat is null ? refus! : $"J'ai misé {montant} pour vous sur « {choix} ». {resultat.Texte}";
+    }
+
+    private void Miser(string choix) => erreur = table?.Miser(mise, choix).Erreur;
+
+    public void Dispose()
+    {
+        if (table is not null) table.Change -= Rafraichir;
+        arret.Cancel();
+    }
+}

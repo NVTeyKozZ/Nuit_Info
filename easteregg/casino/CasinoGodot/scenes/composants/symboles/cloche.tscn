@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d0vfg"]
+cull_mode = 2
+albedo_color = Color(0.83137256, 0.627451, 0.09019608, 1)
+metallic = 0.48
+roughness = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_c5k2u"]
+radius = 0.14
+height = 0.28
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8vefo"]
+top_radius = 0.14
+bottom_radius = 0.25
+height = 0.22
+radial_segments = 32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6r4up"]
+cull_mode = 2
+albedo_color = Color(0.49019608, 0.4, 0.03137255, 1)
+roughness = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_ocbqb"]
+radius = 0.06
+height = 0.12
+
+[node name="Cloche" type="Node3D" unique_id=828649532]
+
+[node name="Dome" type="MeshInstance3D" parent="." unique_id=558461667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0.03)
+material_override = SubResource("StandardMaterial3D_d0vfg")
+mesh = SubResource("SphereMesh_c5k2u")
+
+[node name="Robe" type="MeshInstance3D" parent="." unique_id=2028944978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0.03)
+material_override = SubResource("StandardMaterial3D_d0vfg")
+mesh = SubResource("CylinderMesh_8vefo")
+
+[node name="Battant" type="MeshInstance3D" parent="." unique_id=1609528793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.06)
+material_override = SubResource("StandardMaterial3D_6r4up")
+mesh = SubResource("SphereMesh_ocbqb")

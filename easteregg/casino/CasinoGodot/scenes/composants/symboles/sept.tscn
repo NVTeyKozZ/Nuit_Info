@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6n511"]
+cull_mode = 2
+albedo_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+metallic = 0.24
+roughness = 0.45
+
+[sub_resource type="TextMesh" id="TextMesh_erbar"]
+text = "7"
+font_size = 100
+pixel_size = 0.0055
+depth = 0.1
+
+[node name="Sept" type="Node3D" unique_id=1085272463]
+
+[node name="Chiffre" type="MeshInstance3D" parent="." unique_id=327961219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+material_override = SubResource("StandardMaterial3D_6n511")
+mesh = SubResource("TextMesh_erbar")

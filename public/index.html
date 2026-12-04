@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8"/>
+		<link rel="stylesheet" href="index.css" type="text/css"/>
+		<link rel="icon" type="image/png" href="flame.png">
+		<title> exemple </title>
+	</head>
+	<body>
+		<div class="menu_cont">
+			<button class = "menu_button">☰</button>
+			<div class = "menu">
+				<ul>
+					<li class="menu_item"><a href="">À propos</a></li>
+					<li class="menu_item"><a href="">Licences</a></li>
+					<li class="menu_item"><a href="">Crédits</a></li>
+				</ul>
+			</div>
+		</div>
+		<article>
+			<h1 class="article_title">Lorem Ipsum</h1>
+			<p class="article_text">
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer imperdiet purus eget justo scelerisque blandit. Mauris lobortis risus quis efficitur semper. Cras neque sapien, commodo in felis et, cursus tempus nunc. In sapien elit, luctus eu ante nec, fermentum sagittis mi. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Sed ac lorem quis dui sodales convallis vel sed nisi. Duis sit amet hendrerit odio, et rutrum ipsum. Mauris sed rhoncus purus. Quisque mattis mauris metus, placerat finibus orci scelerisque nec. Cras tincidunt magna ut scelerisque blandit. Ut quis dictum nibh.
+				<br>
+				Aenean aliquet eget quam sit amet imperdiet. Quisque quis facilisis lorem, id posuere lorem. Praesent mattis erat consectetur fringilla tristique. Phasellus a ex ut nibh dictum interdum at quis diam. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum rhoncus nibh varius interdum malesuada. Vestibulum sagittis feugiat massa, nec finibus ex. Nullam urna est, bibendum vitae blandit rhoncus, imperdiet vel arcu. Vivamus sapien nisi, euismod sit amet sapien non, tincidunt pellentesque elit.
+				<br>
+				Duis dolor risus, euismod vel est ut, malesuada consectetur ante. Integer sed mi at purus finibus auctor ac eu erat. Ut sed ornare massa, auctor aliquam nisi. Vivamus felis justo, vestibulum et euismod maximus, mollis eget ligula. Nullam sollicitudin dolor eget nibh efficitur finibus. Proin sed massa sit amet urna condimentum accumsan. Nulla facilisi. Ut pellentesque in felis eu cursus. Aenean ullamcorper justo id pulvinar tristique. Nullam efficitur mauris eu nulla malesuada tristique.
+				<br>
+				Etiam nibh metus, lacinia at nunc eu, rhoncus sagittis augue. Morbi dignissim tellus eget consectetur elementum. Nulla rhoncus pretium molestie. Cras vitae elementum ante. Integer arcu dui, dapibus a lorem ut, aliquam egestas dolor. Nunc eget bibendum nunc, fermentum convallis purus. Nullam sit amet ante magna. Vestibulum aliquet ipsum nibh. Donec ut congue dui. Nam laoreet mi ut nulla congue suscipit. Maecenas iaculis ex non nisl feugiat, fermentum fringilla urna rutrum. Maecenas ornare scelerisque nunc. 
+			</p>
+		</article>
+		
+		<div class="year_selector">
+			<button class="year_buttons year_left">
+				<svg width="50px" height="50px" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<path d="M8 10L8 14L6 14L-2.62268e-07 8L6 2L8 2L8 6L16 6L16 10L8 10Z" fill="#000000"/>
+				</svg>
+			</button>
+			<!-- Sélecteur d'année (slider etc)-->
+			<input type="range" name="slider" id="year_slider" min=0 max=12>
+
+			 <button class="year_buttons year_right">
+				<svg width="50px" height="50px" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<path d="M8 6L8 2L10 2L16 8L10 14L8 14L8 10L-1.74845e-07 10L-3.01991e-07 6L8 6Z" fill="#000000"/>
+				</svg>
+			</button>
+		</div>
+
+	</body>
+	<script src="index.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+	<script type="module" src="artical-handler.js"></script>
+</html>

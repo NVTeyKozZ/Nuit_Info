@@ -1,0 +1,1260 @@
+[gd_scene format=4 uid="uid://dbvqq1vxgiv8g"]
+
+[ext_resource type="PackedScene" path="res://scenes/composants/decor.tscn" id="1_x8m2p"]
+[ext_resource type="Script" uid="uid://dtnevqdfawfc7" path="res://scripts/Roulette.cs" id="jeu_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f75s3"]
+cull_mode = 2
+albedo_color = Color(0.43137255, 0.24705882, 0.10980392, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_uqyis"]
+top_radius = 3.55
+bottom_radius = 3.25
+height = 0.5
+radial_segments = 72
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_u4f06"]
+_surfaces = [{
+"aabb": AABB(-3.5, -0.06, -3.5, 7, 1e-05, 7),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 888,
+"vertex_data": PackedByteArray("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/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jyskt"]
+cull_mode = 2
+albedo_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+metallic = 0.48
+roughness = 0.45
+
+[sub_resource type="TorusMesh" id="TorusMesh_iqt6o"]
+inner_radius = 3.42
+outer_radius = 3.62
+rings = 72
+ring_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dnls6"]
+cull_mode = 2
+albedo_color = Color(0.11764706, 0.5176471, 0.28627452, 1)
+roughness = 0.45
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_k6evh"]
+_surfaces = [{
+"aabb": AABB(-0.2645945, 0.06, -3.12, 0.529189, 1e-05, 0.5791862),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("+3Fdvo/CdT2xnCLA7niHvo/CdT3t9UbANZgHvo/CdT0FgEfA+3Fdvo/CdT2xnCLANZgHvo/CdT0FgEfAG6XdvY/CdT2ODSPAG6XdvY/CdT2ODSPANZgHvo/CdT0FgEfAAAAAAI/CdT0UrkfAG6XdvY/CdT2ODSPAAAAAAI/CdT0UrkfAAAAAAI/CdT0zMyPAAAAAAI/CdT0zMyPAAAAAAI/CdT0UrkfANZgHPo/CdT0FgEfAAAAAAI/CdT0zMyPANZgHPo/CdT0FgEfAG6XdPY/CdT2ODSPAG6XdPY/CdT2ODSPANZgHPo/CdT0FgEfA7niHPo/CdT3t9UbAG6XdPY/CdT2ODSPA7niHPo/CdT3t9UbA+3FdPo/CdT2xnCLA/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gils2"]
+cull_mode = 2
+albedo_color = Color(0.09019608, 0.3882353, 0.21960784, 1)
+roughness = 0.45
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8jefs"]
+_surfaces = [{
+"aabb": AABB(-0.21625511, -0.06, -2.55, 0.43251023, 1e-05, 0.6070249),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("KVcpvo/Cdb1os/i/+3Fdvo/Cdb2xnCLAG6XdvY/Cdb2ODSPAKVcpvo/Cdb1os/i/G6XdvY/Cdb2ODSPAQn6pvY/Cdb0HYPm/Qn6pvY/Cdb0HYPm/G6XdvY/Cdb2ODSPAAAAAAI/Cdb0zMyPAQn6pvY/Cdb0HYPm/AAAAAI/Cdb0zMyPAAAAAAI/Cdb2amfm/AAAAAI/Cdb2amfm/AAAAAI/Cdb0zMyPAG6XdPY/Cdb2ODSPAAAAAAI/Cdb2amfm/G6XdPY/Cdb2ODSPAQn6pPY/Cdb0HYPm/Qn6pPY/Cdb0HYPm/G6XdPY/Cdb2ODSPA+3FdPo/Cdb2xnCLAQn6pPY/Cdb0HYPm/+3FdPo/Cdb2xnCLAKVcpPo/Cdb1os/i//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
+}]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ekxsn"]
+size = Vector3(0.03, 0.14, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shxjy"]
+cull_mode = 2
+albedo_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_262yx"]
+cull_mode = 2
+albedo_color = Color(0.5647059, 0.16862746, 0.12941177, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bppav"]
+cull_mode = 2
+albedo_color = Color(0.09019608, 0.1254902, 0.16470589, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_egcvt"]
+cull_mode = 2
+albedo_color = Color(0.06666667, 0.09411765, 0.12156863, 1)
+roughness = 0.45
+
+[sub_resource type="TorusMesh" id="TorusMesh_oatxg"]
+inner_radius = 1.9
+outer_radius = 2.0
+rings = 72
+ring_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vfccg"]
+cull_mode = 2
+albedo_color = Color(0.5411765, 0.3529412, 0.16862746, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x73ea"]
+top_radius = 1.1
+bottom_radius = 1.95
+height = 0.35
+radial_segments = 72
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6afvn"]
+top_radius = 0.3
+bottom_radius = 0.55
+height = 0.35
+radial_segments = 72
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6wnlc"]
+top_radius = 0.1
+bottom_radius = 0.14
+height = 0.45
+radial_segments = 72
+
+[sub_resource type="BoxMesh" id="BoxMesh_lp4gq"]
+size = Vector3(0.09, 0.09, 0.75)
+
+[sub_resource type="SphereMesh" id="SphereMesh_waas3"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bjn61"]
+cull_mode = 2
+albedo_color = Color(0.972549, 0.9764706, 0.9764706, 1)
+metallic = 0.12
+roughness = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_co0ci"]
+radius = 0.14
+height = 0.28
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8wylf"]
+bg_color = Color(0.09019608, 0.1254902, 0.16470589, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+corner_radius_top_left = 42
+corner_radius_top_right = 42
+corner_radius_bottom_right = 42
+corner_radius_bottom_left = 42
+
+[node name="Roulette" type="Node3D" unique_id=42160221]
+script = ExtResource("jeu_script")
+
+[node name="Decor" parent="." unique_id=735406286 instance=ExtResource("1_x8m2p")]
+
+[node name="Camera" type="Camera3D" parent="." unique_id=80434751]
+transform = Transform3D(1, 0, 0, 0, 0.687592, 0.72609717, 0, -0.72609717, 0.687592, 0, 6.4, 6.6)
+current = true
+fov = 40.0
+
+[node name="Cuvette" type="Node3D" parent="." unique_id=523716946]
+
+[node name="Socle" type="MeshInstance3D" parent="Cuvette" unique_id=1134933296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+material_override = SubResource("StandardMaterial3D_f75s3")
+mesh = SubResource("CylinderMesh_uqyis")
+
+[node name="Piste" type="MeshInstance3D" parent="Cuvette" unique_id=1124144834]
+material_override = SubResource("StandardMaterial3D_f75s3")
+mesh = SubResource("ArrayMesh_u4f06")
+
+[node name="Rebord" type="MeshInstance3D" parent="Cuvette" unique_id=1104541611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("TorusMesh_iqt6o")
+
+[node name="Plateau" type="Node3D" parent="." unique_id=1080638023]
+
+[node name="Cases" type="Node3D" parent="Plateau" unique_id=1340841769]
+
+[node name="Case00" type="Node3D" parent="Plateau/Cases" unique_id=1820527489]
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case00" unique_id=1244828646]
+material_override = SubResource("StandardMaterial3D_dnls6")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case00" unique_id=1682026074]
+material_override = SubResource("StandardMaterial3D_gils2")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case00" unique_id=605953261]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "0"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case00" unique_id=1013522641]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case00/Separation" unique_id=1281266386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case32" type="Node3D" parent="Plateau/Cases" unique_id=636913383]
+transform = Transform3D(0.9856159, 0, -0.16900082, 0, 1, 0, 0.16900082, 0, 0.9856159, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case32" unique_id=1016884143]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case32" unique_id=137166086]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case32" unique_id=1765653191]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "32"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case32" unique_id=856991911]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case32/Separation" unique_id=940260233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case15" type="Node3D" parent="Plateau/Cases" unique_id=437901078]
+transform = Transform3D(0.9428775, 0, -0.3331398, 0, 1, 0, 0.3331398, 0, 0.9428775, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case15" unique_id=1187697927]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case15" unique_id=1771024280]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case15" unique_id=1072101447]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "15"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case15" unique_id=1465947274]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case15/Separation" unique_id=861996321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case19" type="Node3D" parent="Plateau/Cases" unique_id=13726997]
+transform = Transform3D(0.8730141, 0, -0.48769495, 0, 1, 0, 0.48769495, 0, 0.8730141, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case19" unique_id=1705474662]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case19" unique_id=1630449434]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case19" unique_id=429635510]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "19"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case19" unique_id=822292459]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case19/Separation" unique_id=527902406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case04" type="Node3D" parent="Plateau/Cases" unique_id=2057887886]
+transform = Transform3D(0.77803576, 0, -0.62822, 0, 1, 0, 0.62822, 0, 0.77803576, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case04" unique_id=1927170667]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case04" unique_id=778523358]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case04" unique_id=1918221365]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "4"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case04" unique_id=660643648]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case04/Separation" unique_id=1012676821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case21" type="Node3D" parent="Plateau/Cases" unique_id=598713995]
+transform = Transform3D(0.66067475, 0, -0.7506723, 0, 1, 0, 0.7506723, 0, 0.66067475, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case21" unique_id=194672855]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case21" unique_id=1887509523]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case21" unique_id=86801455]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "21"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case21" unique_id=85987277]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case21/Separation" unique_id=1340357913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case02" type="Node3D" parent="Plateau/Cases" unique_id=1386363154]
+transform = Transform3D(0.5243073, 0, -0.8515291, 0, 1, 0, 0.8515291, 0, 0.5243073, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case02" unique_id=1906794183]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case02" unique_id=911252071]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case02" unique_id=235562479]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "2"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case02" unique_id=22690476]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case02/Separation" unique_id=1963384646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case25" type="Node3D" parent="Plateau/Cases" unique_id=1361441523]
+transform = Transform3D(0.37285653, 0, -0.927889, 0, 1, 0, 0.927889, 0, 0.37285653, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case25" unique_id=2079336579]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case25" unique_id=99078876]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case25" unique_id=756732962]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "25"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case25" unique_id=1822765745]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case25/Separation" unique_id=504918329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case17" type="Node3D" parent="Plateau/Cases" unique_id=1581211638]
+transform = Transform3D(0.21067923, 0, -0.9775553, 0, 1, 0, 0.9775553, 0, 0.21067923, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case17" unique_id=275538943]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case17" unique_id=835399748]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case17" unique_id=1518384643]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "17"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case17" unique_id=841202805]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case17/Separation" unique_id=693820537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case34" type="Node3D" parent="Plateau/Cases" unique_id=1289790764]
+transform = Transform3D(0.042441208, 0, -0.99909896, 0, 1, 0, 0.99909896, 0, 0.042441208, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case34" unique_id=1032991111]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case34" unique_id=1992912014]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case34" unique_id=1789247296]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "34"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case34" unique_id=651206209]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case34/Separation" unique_id=1825658334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case06" type="Node3D" parent="Plateau/Cases" unique_id=916307257]
+transform = Transform3D(-0.12701778, 0, -0.99190044, 0, 1, 0, 0.99190044, 0, -0.12701778, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case06" unique_id=987278597]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case06" unique_id=1576713360]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case06" unique_id=953084336]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "6"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case06" unique_id=1330154929]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case06/Separation" unique_id=385173333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case27" type="Node3D" parent="Plateau/Cases" unique_id=1499677708]
+transform = Transform3D(-0.2928228, 0, -0.95616674, 0, 1, 0, 0.95616674, 0, -0.2928228, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case27" unique_id=1625577957]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case27" unique_id=802929177]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case27" unique_id=152776240]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "27"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case27" unique_id=493438669]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case27/Separation" unique_id=1322333895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case13" type="Node3D" parent="Plateau/Cases" unique_id=2040541781]
+transform = Transform3D(-0.45020375, 0, -0.89292586, 0, 1, 0, 0.89292586, 0, -0.45020375, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case13" unique_id=610652343]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case13" unique_id=1106603213]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case13" unique_id=899389251]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "13"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case13" unique_id=217614818]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case13/Separation" unique_id=1735763428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case36" type="Node3D" parent="Plateau/Cases" unique_id=174953465]
+transform = Transform3D(-0.59463316, 0, -0.80399716, 0, 1, 0, 0.80399716, 0, -0.59463316, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case36" unique_id=1047178803]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case36" unique_id=144402622]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case36" unique_id=1439013643]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "36"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case36" unique_id=1444289980]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case36/Separation" unique_id=534798703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case11" type="Node3D" parent="Plateau/Cases" unique_id=1337544029]
+transform = Transform3D(-0.721956, 0, -0.69193894, 0, 1, 0, 0.69193894, 0, -0.721956, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case11" unique_id=721745049]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case11" unique_id=413297240]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case11" unique_id=920728761]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "11"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case11" unique_id=261645299]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case11/Separation" unique_id=1580522901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case30" type="Node3D" parent="Plateau/Cases" unique_id=710247806]
+transform = Transform3D(-0.8285097, 0, -0.5599747, 0, 1, 0, 0.5599747, 0, -0.8285097, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case30" unique_id=2047471634]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case30" unique_id=925936899]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case30" unique_id=278058772]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "30"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case30" unique_id=117678904]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case30/Separation" unique_id=1372344364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case08" type="Node3D" parent="Plateau/Cases" unique_id=751058796]
+transform = Transform3D(-0.91122854, 0, -0.41190118, 0, 1, 0, 0.41190118, 0, -0.91122854, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case08" unique_id=1709722751]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case08" unique_id=1626536482]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case08" unique_id=241984861]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "8"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case08" unique_id=596146161]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case08/Separation" unique_id=2054421797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case23" type="Node3D" parent="Plateau/Cases" unique_id=1042252318]
+transform = Transform3D(-0.96773297, 0, -0.25197804, 0, 1, 0, 0.25197804, 0, -0.96773297, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case23" unique_id=1846426983]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case23" unique_id=385118893]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case23" unique_id=1647035757]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "23"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case23" unique_id=1608536905]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case23/Separation" unique_id=1113795129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case10" type="Node3D" parent="Plateau/Cases" unique_id=1060041899]
+transform = Transform3D(-0.9963975, 0, -0.084805936, 0, 1, 0, 0.084805936, 0, -0.9963975, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case10" unique_id=2048642214]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case10" unique_id=522958821]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case10" unique_id=1374026705]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "10"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case10" unique_id=1503202609]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case10/Separation" unique_id=1554447812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case05" type="Node3D" parent="Plateau/Cases" unique_id=1315482320]
+transform = Transform3D(-0.9963975, 0, 0.084805876, 0, 1, 0, -0.084805876, 0, -0.9963975, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case05" unique_id=16300]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case05" unique_id=1334059098]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case05" unique_id=528611671]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "5"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case05" unique_id=1073494531]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case05/Separation" unique_id=137800132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case24" type="Node3D" parent="Plateau/Cases" unique_id=1903899186]
+transform = Transform3D(-0.96773297, 0, 0.25197798, 0, 1, 0, -0.25197798, 0, -0.96773297, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case24" unique_id=1804897043]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case24" unique_id=223752183]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case24" unique_id=1230886347]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "24"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case24" unique_id=461695875]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case24/Separation" unique_id=334667812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case16" type="Node3D" parent="Plateau/Cases" unique_id=71545646]
+transform = Transform3D(-0.9112284, 0, 0.41190135, 0, 1, 0, -0.41190135, 0, -0.9112284, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case16" unique_id=23502207]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case16" unique_id=398897481]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case16" unique_id=456556402]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "16"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case16" unique_id=2022315326]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case16/Separation" unique_id=852259983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case33" type="Node3D" parent="Plateau/Cases" unique_id=1809033716]
+transform = Transform3D(-0.8285096, 0, 0.55997485, 0, 1, 0, -0.55997485, 0, -0.8285096, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case33" unique_id=766198633]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case33" unique_id=78720880]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case33" unique_id=1761094470]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "33"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case33" unique_id=2043088097]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case33/Separation" unique_id=441677903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case01" type="Node3D" parent="Plateau/Cases" unique_id=1386598723]
+transform = Transform3D(-0.7219561, 0, 0.6919389, 0, 1, 0, -0.6919389, 0, -0.7219561, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case01" unique_id=140453289]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case01" unique_id=810824038]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case01" unique_id=2010021086]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "1"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case01" unique_id=817061303]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case01/Separation" unique_id=581184261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case20" type="Node3D" parent="Plateau/Cases" unique_id=1381163167]
+transform = Transform3D(-0.59463316, 0, 0.8039971, 0, 1, 0, -0.8039971, 0, -0.59463316, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case20" unique_id=1927585274]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case20" unique_id=67733667]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case20" unique_id=967792601]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "20"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case20" unique_id=591159182]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case20/Separation" unique_id=80330634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case14" type="Node3D" parent="Plateau/Cases" unique_id=1734512272]
+transform = Transform3D(-0.45020357, 0, 0.8929259, 0, 1, 0, -0.8929259, 0, -0.45020357, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case14" unique_id=129079966]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case14" unique_id=871284200]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case14" unique_id=871022260]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "14"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case14" unique_id=104336566]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case14/Separation" unique_id=1192852253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case31" type="Node3D" parent="Plateau/Cases" unique_id=1753082008]
+transform = Transform3D(-0.29282287, 0, 0.9561667, 0, 1, 0, -0.9561667, 0, -0.29282287, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case31" unique_id=465672862]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case31" unique_id=523407425]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case31" unique_id=343628757]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "31"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case31" unique_id=2104252550]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case31/Separation" unique_id=1991858552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case09" type="Node3D" parent="Plateau/Cases" unique_id=996992624]
+transform = Transform3D(-0.12701772, 0, 0.99190044, 0, 1, 0, -0.99190044, 0, -0.12701772, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case09" unique_id=2146487018]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case09" unique_id=253123726]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case09" unique_id=1269513307]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "9"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case09" unique_id=1179843317]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case09/Separation" unique_id=936336418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case22" type="Node3D" parent="Plateau/Cases" unique_id=795634722]
+transform = Transform3D(0.042441025, 0, 0.99909896, 0, 1, 0, -0.99909896, 0, 0.042441025, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case22" unique_id=132380011]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case22" unique_id=1063730988]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case22" unique_id=627263823]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "22"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case22" unique_id=325025383]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case22/Separation" unique_id=436430759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case18" type="Node3D" parent="Plateau/Cases" unique_id=1134294033]
+transform = Transform3D(0.2106793, 0, 0.9775552, 0, 1, 0, -0.9775552, 0, 0.2106793, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case18" unique_id=1861971120]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case18" unique_id=1619914409]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case18" unique_id=485568985]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "18"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case18" unique_id=1630834008]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case18/Separation" unique_id=1764319162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case29" type="Node3D" parent="Plateau/Cases" unique_id=844776661]
+transform = Transform3D(0.37285668, 0, 0.92788893, 0, 1, 0, -0.92788893, 0, 0.37285668, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case29" unique_id=340239256]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case29" unique_id=719402330]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case29" unique_id=1340421803]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "29"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case29" unique_id=651361068]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case29/Separation" unique_id=1279941832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case07" type="Node3D" parent="Plateau/Cases" unique_id=1602843688]
+transform = Transform3D(0.52430725, 0, 0.8515292, 0, 1, 0, -0.8515292, 0, 0.52430725, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case07" unique_id=2031048614]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case07" unique_id=388553781]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case07" unique_id=1043851362]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "7"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case07" unique_id=186880492]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case07/Separation" unique_id=229180384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case28" type="Node3D" parent="Plateau/Cases" unique_id=913840339]
+transform = Transform3D(0.6606748, 0, 0.7506722, 0, 1, 0, -0.7506722, 0, 0.6606748, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case28" unique_id=1316637358]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case28" unique_id=1924534083]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case28" unique_id=1917986821]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "28"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case28" unique_id=1243520904]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case28/Separation" unique_id=820011056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case12" type="Node3D" parent="Plateau/Cases" unique_id=97462298]
+transform = Transform3D(0.77803564, 0, 0.6282201, 0, 1, 0, -0.6282201, 0, 0.77803564, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case12" unique_id=853379818]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case12" unique_id=461897831]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case12" unique_id=1075745003]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "12"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case12" unique_id=1637074901]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case12/Separation" unique_id=132449236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case35" type="Node3D" parent="Plateau/Cases" unique_id=58925132]
+transform = Transform3D(0.87301415, 0, 0.4876949, 0, 1, 0, -0.4876949, 0, 0.87301415, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case35" unique_id=155915584]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case35" unique_id=12893954]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case35" unique_id=1372149317]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "35"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case35" unique_id=1192678701]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case35/Separation" unique_id=219772222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case03" type="Node3D" parent="Plateau/Cases" unique_id=266296735]
+transform = Transform3D(0.94287735, 0, 0.33314002, 0, 1, 0, -0.33314002, 0, 0.94287735, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case03" unique_id=1381802449]
+material_override = SubResource("StandardMaterial3D_shxjy")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case03" unique_id=950884385]
+material_override = SubResource("StandardMaterial3D_262yx")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case03" unique_id=376184987]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "3"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case03" unique_id=1332822952]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case03/Separation" unique_id=1442844985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Case26" type="Node3D" parent="Plateau/Cases" unique_id=2077899578]
+transform = Transform3D(0.9856159, 0, 0.16900085, 0, 1, 0, -0.16900085, 0, 0.9856159, 0, 0, 0)
+
+[node name="Dessus" type="MeshInstance3D" parent="Plateau/Cases/Case26" unique_id=1694414786]
+material_override = SubResource("StandardMaterial3D_bppav")
+mesh = SubResource("ArrayMesh_k6evh")
+
+[node name="Poche" type="MeshInstance3D" parent="Plateau/Cases/Case26" unique_id=1344817558]
+material_override = SubResource("StandardMaterial3D_egcvt")
+mesh = SubResource("ArrayMesh_8jefs")
+
+[node name="Numero" type="Label3D" parent="Plateau/Cases/Case26" unique_id=1004226854]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.075, -2.84)
+pixel_size = 0.0048
+text = "26"
+font_size = 48
+outline_size = 0
+
+[node name="Separation" type="Node3D" parent="Plateau/Cases/Case26" unique_id=1737495888]
+transform = Transform3D(0.9963975, 0, -0.08480593, 0, 1, 0, 0.08480593, 0, 0.9963975, 0, 0, 0)
+
+[node name="Cloison" type="MeshInstance3D" parent="Plateau/Cases/Case26/Separation" unique_id=1472407939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_ekxsn")
+
+[node name="Cerclage" type="MeshInstance3D" parent="Plateau" unique_id=1525171497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("TorusMesh_oatxg")
+
+[node name="Disque" type="MeshInstance3D" parent="Plateau" unique_id=1486891881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+material_override = SubResource("StandardMaterial3D_vfccg")
+mesh = SubResource("CylinderMesh_x73ea")
+
+[node name="Tourniquet" type="Node3D" parent="Plateau" unique_id=1209962505]
+
+[node name="Cone" type="MeshInstance3D" parent="Plateau/Tourniquet" unique_id=1609087704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("CylinderMesh_6afvn")
+
+[node name="Axe" type="MeshInstance3D" parent="Plateau/Tourniquet" unique_id=1193449848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("CylinderMesh_6wnlc")
+
+[node name="Bras0" type="Node3D" parent="Plateau/Tourniquet" unique_id=1463765901]
+
+[node name="Barre" type="MeshInstance3D" parent="Plateau/Tourniquet/Bras0" unique_id=1671314699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7934947, -0.4298371)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_lp4gq")
+
+[node name="Pommeau" type="MeshInstance3D" parent="Plateau/Tourniquet/Bras0" unique_id=536956984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.85)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("SphereMesh_waas3")
+
+[node name="Bras1" type="Node3D" parent="Plateau/Tourniquet" unique_id=2116613902]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Barre" type="MeshInstance3D" parent="Plateau/Tourniquet/Bras1" unique_id=2124628433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9379463e-08, 0.7934947, -0.4066496)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_lp4gq")
+
+[node name="Pommeau" type="MeshInstance3D" parent="Plateau/Tourniquet/Bras1" unique_id=1796312190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.85)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("SphereMesh_waas3")
+
+[node name="Bras2" type="Node3D" parent="Plateau/Tourniquet" unique_id=1025945001]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Barre" type="MeshInstance3D" parent="Plateau/Tourniquet/Bras2" unique_id=1343437314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.652815e-08, 0.7934947, -0.4321667)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_lp4gq")
+
+[node name="Pommeau" type="MeshInstance3D" parent="Plateau/Tourniquet/Bras2" unique_id=370480696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.85)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("SphereMesh_waas3")
+
+[node name="Bras3" type="Node3D" parent="Plateau/Tourniquet" unique_id=1042807383]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 0, 0, 0)
+
+[node name="Barre" type="MeshInstance3D" parent="Plateau/Tourniquet/Bras3" unique_id=1479205923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1015285e-09, 0.7934947, -0.4221946)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("BoxMesh_lp4gq")
+
+[node name="Pommeau" type="MeshInstance3D" parent="Plateau/Tourniquet/Bras3" unique_id=1119912465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.85)
+material_override = SubResource("StandardMaterial3D_jyskt")
+mesh = SubResource("SphereMesh_waas3")
+
+[node name="Bille" type="MeshInstance3D" parent="." unique_id=625966037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 2.25)
+material_override = SubResource("StandardMaterial3D_bjn61")
+mesh = SubResource("SphereMesh_co0ci")
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=1646877080]
+
+[node name="Titre" type="Label" parent="Interface" unique_id=1626246887]
+offset_top = 8.0
+offset_right = 640.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0.9607843, 0.9411765, 0.88235295, 1)
+theme_override_colors/font_outline_color = Color(0.03137255, 0.16078432, 0.12156863, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="Bilan" type="Label" parent="Interface" unique_id=1562134918]
+offset_left = 466.0
+offset_top = 16.0
+offset_right = 636.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
+theme_override_colors/font_outline_color = Color(0.03137255, 0.16078432, 0.12156863, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "+5 jetons"
+horizontal_alignment = 1
+
+[node name="Pastille" type="Panel" parent="Interface" unique_id=1774067087]
+offset_left = 22.0
+offset_top = 18.0
+offset_right = 106.0
+offset_bottom = 102.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8wylf")
+
+[node name="Numero" type="Label" parent="Interface/Pastille" unique_id=1669965592]
+layout_mode = 0
+offset_right = 84.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03137255, 0.16078432, 0.12156863, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
