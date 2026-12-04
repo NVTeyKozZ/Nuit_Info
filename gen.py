@@ -5,6 +5,9 @@ import sys
 from pathlib import Path
 
 
+IMAGES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+
+
 def generer(base: Path) -> None:
     """Régénère public/resource à partir des articles du dossier donné."""
     articles = base / "articles"
@@ -42,9 +45,11 @@ def generer(base: Path) -> None:
         json.dump(master, fichier, ensure_ascii=False, indent=4)
         fichier.write("\n")
 
-    for md in fichiers_md:
-        lien = ressource / md.name
-        lien.symlink_to(os.path.relpath(md, ressource))
+    # Les images placées à côté des articles sont liées elles aussi.
+    images = [f for f in sorted(articles.glob("*")) if f.suffix.lower() in IMAGES]
+    for source in fichiers_md + images:
+        lien = ressource / source.name
+        lien.symlink_to(os.path.relpath(source, ressource))
 
 
 if __name__ == "__main__":
