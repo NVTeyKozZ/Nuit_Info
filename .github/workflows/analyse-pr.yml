@@ -28,7 +28,7 @@ jobs:
           npm test -- --coverage --coverage.reporter=lcov --coverage.reportsDirectory=coverage-artifacts/node
       - name: Tests Python
         run: |
-          pip install --only-binary :all: -r requirements.txt
+          pip install --require-hashes --only-binary :all: -r .github/pip-verrou.txt
           pytest --cov=. --cov-report=xml:coverage-artifacts/python/coverage.xml
       - name: Analyse et Quality Gate
         uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6

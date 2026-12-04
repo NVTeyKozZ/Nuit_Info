@@ -27,3 +27,6 @@ Ne rien commiter directement sur `dev` : le job refuserait ensuite d'écraser ce
 `.github/workflows/analyse-pr.yml` lance les tests et l'analyse SonarCloud, couverture comprise, sur chaque
 pull request vers `main`. Dans SonarCloud, *Administration*, *Analysis Method* : laisser **Automatic
 Analysis désactivée** en permanence. Activée, elle ignore la couverture et fait échouer le scan de `main`.
+
+Ce workflow installe les paquets Python depuis `.github/pip-verrou.txt` (versions et empreintes). Après un
+changement de `requirements.txt` : `pip-compile --generate-hashes --strip-extras -o .github/pip-verrou.txt requirements.txt`.
