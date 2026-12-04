@@ -52,4 +52,5 @@ La frise se lit aussi dans un terminal : `curl localhost:8000`
 [Réglages Docker et dépannage](doc/Docker.md) · [Résilience](doc/Resilience.md) ·
 [Noyau bare metal](baremetal/README.md) ·
 [Casino](easteregg/casino/README.md) · [GreenSkill](doc/GreenSkill.md) · [Tests](doc/Tests.md) ·
-[Qualité](doc/Qualite.md)
+[Qualité](doc/Qualite.md) ·
+[Version en ligne](doc/Pages.md)
