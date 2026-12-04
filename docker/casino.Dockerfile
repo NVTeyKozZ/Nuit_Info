@@ -41,4 +41,7 @@ ENV ASPNETCORE_URLS=http://+:8080 \
 EXPOSE 8080
 # Le serveur ne tourne pas en administrateur.
 USER app
+# Ni curl ni wget dans cette image : bash ouvre lui-même la connexion et attend une réponse « 200 ».
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s \
+    CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET / HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && head -n 1 <&3 | grep -q ' 200 '"]
 CMD ["dotnet", "Casino.Server.dll"]

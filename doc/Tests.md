@@ -3,7 +3,7 @@
 | Suite | Commande | Tests | Comptée par la pipeline |
 |---|---|---|---|
 | Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 15 (couverture 100 %) | oui |
-| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 46 | oui |
+| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 64 | oui |
 | C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
 
 ## Faits
@@ -32,6 +32,7 @@
 - curseur, boutons, flèches du clavier et tirage au hasard
 - mots-clés et inventions voisines ; HTML nettoyé
 - article ou index absent toléré ; menu et fenêtres
+- pannes : nouveaux essais, bouton « Réessayer », texte brut sans les bibliothèques, portes rallumées ou éteintes
 - recherche par mot-clé, passages secrets proposés seulement si leur serveur répond, licences
 
 - cartes spéciales : rencontre, retournement, easter egg affiché dedans

@@ -20,8 +20,10 @@ FROM debian:trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends qemu-system-x86
 COPY --from=construction /src/baremetal/SiteOS/output-x64/SiteOS.iso /SiteOS.iso
 COPY docker/demarrer-siteos.sh /demarrer.sh
+COPY docker/sante-siteos.sh /sante-siteos.sh
 # QEMU n'a pas besoin d'être administrateur. Pour KVM : ajouter le groupe kvm de la machine hôte.
 RUN useradd --system --no-create-home siteos
 USER siteos
 EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=10s --start-period=180s CMD ["bash", "/sante-siteos.sh"]
 CMD ["sh", "/demarrer.sh"]

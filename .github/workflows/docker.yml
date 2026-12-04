@@ -29,8 +29,9 @@ jobs:
           fi
       - name: Démarrer et interroger chaque service
         run: |
-          docker compose up -d
           echec=0
+          # « --wait » attend que chaque contrôle de santé réussisse.
+          docker compose up -d --wait --wait-timeout 600 || { echo "::error::un service ne devient pas sain"; echec=1; }
           for url in http://localhost:8000/ http://localhost:8000/sante http://localhost:5122/ http://localhost:8043/ http://localhost:8044/ http://localhost:8044/SKILL.md; do
             if curl -sf --retry 60 --retry-delay 3 --retry-all-errors -m 10 -o /dev/null "$url"; then echo "::notice::ok $url"; else echo "::error::ne répond pas : $url"; echec=1; fi
           done

@@ -310,6 +310,11 @@ dialog::backdrop {
 	display: none;
 }
 
+/* L'article sans mise en forme garde ses retours à la ligne. */
+article .texte-brut {
+	white-space: pre-wrap;
+}
+
 /* Le dos de la carte spéciale, à retourner. */
 article .dos-carte {
 	display: block;
