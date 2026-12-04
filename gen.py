@@ -44,6 +44,18 @@ def ecrire_json(chemin: Path, donnees) -> None:
         fichier.write("\n")
 
 
+def ligne_index(nom: str, article: dict) -> str:
+    """Une ligne de l'index pour le terminal : nom, année, titre et mots-clés, séparés par des tabulations."""
+    champs = [nom, str(article.get("date", "????"))[:4], article.get("titre", nom), ",".join(article.get("tags", []))]
+    return "\t".join(" ".join(str(champ).split()) for champ in champs)
+
+
+def ecrire_index_texte(chemin: Path, master: dict, lisibles: set) -> None:
+    """L'index que le serveur bare metal montre à curl, sans avoir à lire du JSON."""
+    dans_l_ordre = sorted(lisibles & set(master), key=lambda nom: (str(master[nom].get("date", "")), nom))
+    chemin.write_text("".join(ligne_index(nom, master[nom]) + "\n" for nom in dans_l_ordre), encoding="utf-8")
+
+
 def generer(base: Path) -> None:
     """Régénère public/resource à partir des articles du dossier donné."""
     articles = base / "articles"
@@ -80,6 +92,7 @@ def generer(base: Path) -> None:
     ecrire_json(ressource / "master.json", master)
     ecrire_json(ressource / "licences.json", lire_licences(base))
     ecrire_json(ressource / "passages.json", lire_passages(base))
+    ecrire_index_texte(ressource / "index.tsv", master, nom_md)
 
     # Les images placées à côté des articles sont liées elles aussi.
     images = [f for f in sorted(articles.glob("*")) if f.suffix.lower() in IMAGES]
