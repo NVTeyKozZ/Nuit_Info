@@ -32,6 +32,23 @@ humain peut reprendre le code ou les projets Godot et les éditer sans l'aide d'
 
 </details>
 
+## Quand quelque chose casse
+
+| Panne ou entrée invalide | Réaction |
+|---|---|
+| Coupure réseau, serveur en erreur | trois essais, puis un message et un bouton « Réessayer » |
+| Index, portes ou crédits mal formés | les entrées abîmées sont écartées, le reste s'affiche |
+| Bibliothèques de mise en forme absentes | texte brut, jamais de HTML non nettoyé |
+| `.json` d'article mal écrit | la génération s'arrête et nomme le fichier à corriger |
+| Easter egg éteint | sa carte disparaît, puis revient quand il répond |
+| Noyau muet (Docker) | la machine simulée est arrêtée puis relancée |
+| Casino sans modèle d'IA, ou index illisible | croupier par mots-clés, paquet de cartes de secours |
+| Rafale de connexions, requête démesurée | le noyau continue de répondre |
+
+La page, le générateur et le casino ont des tests de ces cas ; le noyau est maltraité par `baremetal/tester.sh`.
+Le chien de garde de Docker n'a été essayé qu'à la main.
+Détails : [doc/Resilience.md](doc/Resilience.md).
+
 ## Lancer (une seule commande)
 
 Il faut [Docker](https://docs.docker.com/engine/install/) avec Compose, Internet, environ **8 Go de mémoire**
