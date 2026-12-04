@@ -63,9 +63,9 @@ function getArticleByIndex(articles, i) {
     return Object.keys(articles)[i];
 }
 
-async function changeArticle(i) {
+async function changeArticle(articles, i) {
     const article = getArticleByIndex(articles, i);
-    const html = convertMarkdownToHtml(article)
+    const html = await convertMarkdownToHtml(article)
     const block = document.querySelector("article");
     block.innerHTML = html;
 }
@@ -73,16 +73,9 @@ async function changeArticle(i) {
 const articles = await loadMaster();
 const slider = document.getElementById("year_slider")
 
-changeArticle()
+changeArticle(articles, 0)
 
 slider.addEventListener("change", async function() {
     const sliderIndex = slider.value;
-    changeArticle(sliderIndex)
+    changeArticle(articles, sliderIndex)
 });
-
-
-console.log(sliderIndex);
-console.log(article)
-.then((html) => {
-    
-})
