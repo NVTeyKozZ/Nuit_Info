@@ -2,52 +2,79 @@
 <html lang="fr">
 	<head>
 		<meta charset="utf-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
 		<link rel="stylesheet" href="index.css" type="text/css"/>
 		<link rel="icon" type="image/png" href="flame.png">
-		<title> exemple </title>
+		<title>La frise des inventions</title>
 	</head>
 	<body>
-		<div class="menu_cont">
-			<button class = "menu_button">☰</button>
-			<div class = "menu">
-				<ul>
-					<li class="menu_item"><a href="">À propos</a></li>
-					<li class="menu_item"><a href="">Licences</a></li>
-					<li class="menu_item"><a href="">Crédits</a></li>
+		<header>
+			<img class="logo" src="flame.png" alt="">
+			<div>
+				<h1>La frise des inventions</h1>
+				<p class="sous_titre">tout est vrai… ou presque 👀</p>
+			</div>
+			<div class="menu_cont">
+				<button class="menu_button" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+				<ul class="menu" hidden>
+					<li class="menu_item"><button type="button" data-fenetre="apropos">À propos</button></li>
+					<li class="menu_item"><button type="button" data-fenetre="licences">Licences</button></li>
+					<li class="menu_item"><button type="button" data-fenetre="credits">Crédits</button></li>
 				</ul>
 			</div>
-		</div>
-		<article>
-			<h1 class="article_title">Lorem Ipsum</h1>
-			<p class="article_text">
-				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer imperdiet purus eget justo scelerisque blandit. Mauris lobortis risus quis efficitur semper. Cras neque sapien, commodo in felis et, cursus tempus nunc. In sapien elit, luctus eu ante nec, fermentum sagittis mi. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Sed ac lorem quis dui sodales convallis vel sed nisi. Duis sit amet hendrerit odio, et rutrum ipsum. Mauris sed rhoncus purus. Quisque mattis mauris metus, placerat finibus orci scelerisque nec. Cras tincidunt magna ut scelerisque blandit. Ut quis dictum nibh.
-				<br>
-				Aenean aliquet eget quam sit amet imperdiet. Quisque quis facilisis lorem, id posuere lorem. Praesent mattis erat consectetur fringilla tristique. Phasellus a ex ut nibh dictum interdum at quis diam. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum rhoncus nibh varius interdum malesuada. Vestibulum sagittis feugiat massa, nec finibus ex. Nullam urna est, bibendum vitae blandit rhoncus, imperdiet vel arcu. Vivamus sapien nisi, euismod sit amet sapien non, tincidunt pellentesque elit.
-				<br>
-				Duis dolor risus, euismod vel est ut, malesuada consectetur ante. Integer sed mi at purus finibus auctor ac eu erat. Ut sed ornare massa, auctor aliquam nisi. Vivamus felis justo, vestibulum et euismod maximus, mollis eget ligula. Nullam sollicitudin dolor eget nibh efficitur finibus. Proin sed massa sit amet urna condimentum accumsan. Nulla facilisi. Ut pellentesque in felis eu cursus. Aenean ullamcorper justo id pulvinar tristique. Nullam efficitur mauris eu nulla malesuada tristique.
-				<br>
-				Etiam nibh metus, lacinia at nunc eu, rhoncus sagittis augue. Morbi dignissim tellus eget consectetur elementum. Nulla rhoncus pretium molestie. Cras vitae elementum ante. Integer arcu dui, dapibus a lorem ut, aliquam egestas dolor. Nunc eget bibendum nunc, fermentum convallis purus. Nullam sit amet ante magna. Vestibulum aliquet ipsum nibh. Donec ut congue dui. Nam laoreet mi ut nulla congue suscipit. Maecenas iaculis ex non nisl feugiat, fermentum fringilla urna rutrum. Maecenas ornare scelerisque nunc. 
-			</p>
-		</article>
-		
-		<div class="year_selector">
-			<button class="year_buttons year_left">
-				<svg width="50px" height="50px" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-				<path d="M8 10L8 14L6 14L-2.62268e-07 8L6 2L8 2L8 6L16 6L16 10L8 10Z" fill="#000000"/>
-				</svg>
-			</button>
-			<!-- Sélecteur d'année (slider etc)-->
-			<input type="range" name="slider" id="year_slider" aria-label="Choisir une année" min=0 max=12>
+		</header>
 
-			 <button class="year_buttons year_right">
-				<svg width="50px" height="50px" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-				<path d="M8 6L8 2L10 2L16 8L10 14L8 14L8 10L-1.74845e-07 10L-3.01991e-07 6L8 6Z" fill="#000000"/>
-				</svg>
-			</button>
-		</div>
+		<form class="recherche" id="formulaire" role="search">
+			<label for="recherche">🔎 Chercher un mot-clé</label>
+			<input type="search" id="recherche" list="liste_tags" placeholder="ex. : ia, apple…" autocomplete="off">
+			<datalist id="liste_tags"></datalist>
+			<ul class="resultats" id="resultats" aria-live="polite"></ul>
+		</form>
 
+		<main>
+			<p class="annee" id="annee" aria-live="polite">….</p>
+			<article id="article">
+				<p>Chargement de la machine à remonter le temps…</p>
+			</article>
+			<ul class="etiquettes" id="etiquettes" aria-label="Mots-clés"></ul>
+			<nav class="voir_aussi" id="voir_aussi" aria-label="Voir aussi"></nav>
+		</main>
+
+		<footer class="year_selector">
+			<button class="year_buttons" id="avant" type="button" aria-label="Invention précédente">←</button>
+			<!-- Sélecteur d'année : une graduation par invention -->
+			<div class="frise">
+				<input type="range" name="slider" id="year_slider" aria-label="Choisir une année" min="0" max="0">
+				<p class="bornes"><span id="debut"></span><span id="position"></span><span id="fin"></span></p>
+			</div>
+			<button class="year_buttons" id="apres" type="button" aria-label="Invention suivante">→</button>
+			<button class="year_buttons hasard" id="hasard" type="button">🎲 Au hasard</button>
+		</footer>
+
+		<dialog id="apropos">
+			<h2>À propos</h2>
+			<p>Un site fait pendant la Nuit de l'Info, en majorité par des L1. Faites glisser le curseur pour voyager d'une invention à l'autre.</p>
+			<p>Astuce : les flèches du clavier marchent aussi.</p>
+			<form method="dialog"><button>Fermer</button></form>
+		</dialog>
+		<dialog id="licences">
+			<h2>Licences</h2>
+			<h3>Textes et images</h3>
+			<ul id="liste_licences"></ul>
+			<h3>Bibliothèques</h3>
+			<p>La page utilise <a href="https://github.com/markedjs/marked">marked</a> (MIT) pour le Markdown et <a href="https://github.com/cure53/DOMPurify">DOMPurify</a> (Apache 2.0 ou MPL 2.0) pour le nettoyer.</p>
+			<form method="dialog"><button>Fermer</button></form>
+		</dialog>
+		<dialog id="credits">
+			<h2>Crédits</h2>
+			<p>Textes et code : l'équipe erreur⁸.</p>
+			<p>Certaines histoires sont inventées. À vous de trouver lesquelles.</p>
+			<form method="dialog"><button>Fermer</button></form>
+		</dialog>
+
+		<script src="index.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/marked@18.4.0/lib/marked.umd.js" integrity="sha384-q0Ed2cIgG59L08dbSZaVh5GSCi24H034ZHkNOQP6BLSNbmwkJR1wgtdzhmCWOcQy" crossorigin="anonymous"></script>
+		<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js" integrity="sha384-0wW2WsM7JTc/TTsxe+kNSzU+dvZH64ADzDeTAofsegjyZ0zHFqR13c2PNlRYidAV" crossorigin="anonymous"></script>
+		<script type="module" src="artical-handler.js"></script>
 	</body>
-	<script src="index.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
-	<script type="module" src="artical-handler.js"></script>
 </html>

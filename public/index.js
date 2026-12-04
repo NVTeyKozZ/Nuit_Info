@@ -1,12 +1,17 @@
-let menu_button = document.querySelector('.menu_button')
-let menu =  document.querySelector('.menu')
+// Le menu en haut à droite et ses petites fenêtres.
+const menuButton = document.querySelector('.menu_button')
+const menu = document.querySelector('.menu')
 
-function menu_change_state(obj) {
-    if (obj.getAttribute('style') == 'display: block;') {
-        obj.setAttribute('style', "display: none")
-    } else {
-        obj.setAttribute('style', 'display: block;')
-    }
+function changerMenu(ouvert) {
+    menu.hidden = !ouvert
+    menuButton.setAttribute('aria-expanded', String(ouvert))
 }
 
-menu_button.addEventListener("click", function () {menu_change_state(menu)})
+menuButton.addEventListener('click', () => changerMenu(menu.hidden))
+
+for (const bouton of document.querySelectorAll('[data-fenetre]')) {
+    bouton.addEventListener('click', () => {
+        changerMenu(false)
+        document.getElementById(bouton.dataset.fenetre).showModal()
+    })
+}

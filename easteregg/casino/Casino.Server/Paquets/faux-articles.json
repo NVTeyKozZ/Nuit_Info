@@ -1,5 +1,5 @@
 {
-  "exclus": [ "20..-Erreur", "2008-mignaturisation_trou_noir", "2031-Réseau-Neuronal" ],
+  "exclus": [ "20..-Erreur", "2008-mignaturisation_trou_noir", "2031-Réseau-Neuronal", "2016-Le_casque_du_bonheur", "2020-Covid_19", "2026-IA-consciente" ],
   "faux": [
     { "id": "dreamly",     "titre": "Dreamly",            "date": "2010-05-12", "description": "Casque vendu au grand public qui enregistre les rêves en vidéo.",                      "explication": "Aucun appareil grand public ne sait filmer les rêves." },
     { "id": "aboiphone",   "titre": "AboiPhone",          "date": "2012-09-03", "description": "Application qui traduit les aboiements d'un chien en phrases complètes et fidèles.",   "explication": "Aucune application ne traduit fidèlement un chien en phrases." },

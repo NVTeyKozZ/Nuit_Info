@@ -1,0 +1,19 @@
+# Construit le noyau, puis le fait tourner dans une machine simulée par QEMU.
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS construction
+RUN apt-get update && apt-get install -y --no-install-recommends curl unzip xz-utils
+ENV PATH="$PATH:/root/.dotnet/tools"
+RUN dotnet tool install -g Cosmos.Tools --version 3.0.99 && cosmos install --auto
+WORKDIR /src
+COPY public public
+COPY baremetal baremetal
+RUN cd baremetal/SiteOS && cosmos build -a x64 -c Release
+
+FROM debian:trixie-slim
+RUN apt-get update && apt-get install -y --no-install-recommends qemu-system-x86
+COPY --from=construction /src/baremetal/SiteOS/output-x64/SiteOS.iso /SiteOS.iso
+COPY docker/demarrer-siteos.sh /demarrer.sh
+# QEMU n'a pas besoin d'être administrateur. Pour KVM : ajouter le groupe kvm de la machine hôte.
+RUN useradd --system --no-create-home siteos
+USER siteos
+EXPOSE 8080
+CMD ["sh", "/demarrer.sh"]

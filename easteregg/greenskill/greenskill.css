@@ -1,0 +1,43 @@
+body {
+	min-height: 100vh;
+	margin: 0;
+	display: grid;
+	place-items: center;
+	color: #10291a;
+	font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+	line-height: 1.6;
+	/* peu d'effets : une page sobre consomme moins */
+	background: #cfe8c9;
+}
+
+main {
+	width: min(620px, 100% - 32px);
+	margin: 24px 0;
+	padding: 24px clamp(18px, 5vw, 40px);
+	background: #fffdf4;
+	border: 2px solid #10291a;
+	border-radius: 15px;
+	box-shadow: 6px 6px 0 #10291a;
+}
+
+.date {
+	display: inline-block;
+	margin: 0;
+	padding: 2px 12px;
+	background: #ffd23f;
+	border: 2px solid #10291a;
+	border-radius: 8px;
+	transform: rotate(-3deg);
+}
+
+code {
+	background: #e8f3e4;
+	padding: 1px 6px;
+	border-radius: 4px;
+	overflow-wrap: anywhere;
+}
+
+a {
+	color: #14532d;
+	font-weight: bold;
+}

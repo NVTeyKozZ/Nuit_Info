@@ -2,8 +2,8 @@
 
 | Suite | Commande | Tests | Comptée par la pipeline |
 |---|---|---|---|
-| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 12 (couverture 100 %) | oui |
-| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 8 | oui |
+| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 14 (couverture 100 %) | oui |
+| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 36 | oui |
 | C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
 
 ## Faits
@@ -27,9 +27,17 @@
 - croupier menteur : un seul bluff, thèmes distincts, conseil piégé, paiement
 - sécurité : pas de chemin libre, pas de mise par l'IA sans accord
 
+### Front (`public/`)
+- frise triée par date, page secrète ignorée, lien direct par `#nom`
+- curseur, boutons, flèches du clavier et tirage au hasard
+- mots-clés et inventions voisines ; HTML nettoyé
+- article ou index absent toléré ; menu et fenêtres
+- recherche par mot-clé, passages secrets proposés seulement si leur serveur répond, licences
+
+### Casino, côté navigateur
+- fenêtre de reconnexion Blazor : états, reprise, rechargement, serveur injoignable
+
 ## À faire
-- [ ] `public/artical-handler.js` et `public/index.js` (branche `front_end`, après fusion)
-- [ ] `ReconnectModal.razor.js` (fichier du modèle Blazor)
 - [ ] `Croupier.cs` : repli par mots-clés sans modèle
 - [ ] clé `CASINO_MCP_CLE` et limite de débit sur `/mcp` (test d'intégration)
 - [ ] scripts Godot : non testés
