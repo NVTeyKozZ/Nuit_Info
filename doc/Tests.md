@@ -2,8 +2,8 @@
 
 | Suite | Commande | Tests | Comptée par la pipeline |
 |---|---|---|---|
-| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 12 (couverture 100 %) | oui |
-| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 19 | oui |
+| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 14 (couverture 100 %) | oui |
+| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 25 | oui |
 | C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
 
 ## Faits
@@ -32,6 +32,7 @@
 - curseur, boutons, flèches du clavier et tirage au hasard
 - mots-clés et inventions voisines ; HTML nettoyé
 - article ou index absent toléré ; menu et fenêtres
+- recherche par mot-clé, passages secrets, licences
 
 ## À faire
 - [ ] `ReconnectModal.razor.js` (fichier du modèle Blazor)
