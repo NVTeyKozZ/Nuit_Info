@@ -12,3 +12,6 @@ services:
   backrooms:
     build: { context: ., dockerfile: docker/backrooms.Dockerfile }
     ports: ["8043:8080"]
+  greenskill:
+    build: { context: ., dockerfile: docker/greenskill.Dockerfile }
+    ports: ["8044:8080"]
