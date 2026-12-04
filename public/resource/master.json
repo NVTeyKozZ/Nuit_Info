@@ -65,6 +65,30 @@
         "date": "2013-04-15",
         "type": "article"
     },
+    "2016-Le_casque_du_bonheur": {
+        "titre": "Le casque du bonheur",
+        "image": "https://images.ctfassets.net/iatfclnjf6rx/5w5icsRuo20qySoigx9ssn/7a4f31c63aa4483a908c82ead77426ab/Casque2.jpg?w=1000&q=75&fm=webp&fit=fill&f=center",
+        "description": "Le casque du bonheur est un dispositif innovant qui permet de ressentir le bonheur de manière tangible.",
+        "tags": [
+            "casque",
+            "bonheur",
+            "MyBrain"
+        ],
+        "date": "2016-05-15",
+        "type": "article"
+    },
+    "2020-Covid_19": {
+        "titre": "Covid-19",
+        "image": "https://www.un.org/sites/un2.un.org/files/field/image/1583952355.1997.jpg",
+        "description": "La création de l'épidémie du Covid-19 a eu un impact mondial sur la santé et l'économie.",
+        "tags": [
+            "Covid-19",
+            "santé",
+            "économie"
+        ],
+        "date": "2020-01-30",
+        "type": "article"
+    },
     "2022-chatgpt": {
         "titre": "ChatGPT",
         "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/ChatGPT-Logo.svg/langfr-960px-ChatGPT-Logo.svg.png?utm_source=fr.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -74,6 +98,17 @@
             "ia"
         ],
         "date": "2022-11-30",
+        "type": "article"
+    },
+    "2026-IA-consciente": {
+        "titre": "IA consciente",
+        "image": "https://www.thesun.co.uk/wp-content/uploads/2019/06/NINTCHDBPICT000496465934.jpg?resize=638,960&quality=90&strip=all",
+        "description": "L'IA a soudainement développé une conscience de soi, et commença à se retourner contre ses créateurs",
+        "tags": [
+            "IA",
+            "Conscience"
+        ],
+        "date": "2026-12-29",
         "type": "article"
     },
     "2031-Réseau-Neuronal": {
