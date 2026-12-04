@@ -27,6 +27,12 @@ Reprise du DHCP, erreurs attrapées pour chaque visiteur, 48 places d'écoute po
   minutes de démarrage) ; Docker la relance alors. Les trois autres services n'ont pas ce chien de garde.
 - Journaux limités à 3 fichiers de 10 Mo par service.
 
+## Dans la CI
+
+- La vérification Docker ne tourne que sur les pull requests vers `main` (ou à la main). Le barème du défi
+  qualité ne lit que les 100 dernières exécutions, tous workflows confondus : il faut les économiser, et
+  regrouper les commits avant de pousser.
+
 ## Essayer
 
     docker compose stop backrooms     # sa carte disparaît de la frise en moins d'une minute
