@@ -63,7 +63,8 @@ await montrerLicences();
 // Sans majuscules, sans accents et sans le # : « Réseau » et « #reseau » se valent.
 const simplifier = (mot) => String(mot).trim().replace(/^#/, "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
-const articles = await loadMaster() ?? {};
+// Une copie : les cartes spéciales viendront s'y ajouter sans modifier l'index lu.
+const articles = { ...await loadMaster() };
 const noms = trierParDate(articles);
 const slider = element("year_slider");
 let courant = 0;
@@ -249,6 +250,30 @@ function montrerEtiquettes(nom) {
     element("voir_aussi").replaceChildren(...(boutons.length ? [creer("strong", "Voir aussi :"), ...boutons] : []));
 }
 
+// Le texte sous le curseur ; les cartes spéciales sont marquées d'une étoile.
+function ecrirePosition() {
+    const etoile = articles[noms[courant]]?.porte ? "★ " : "";
+    element("position").textContent = `${etoile}${courant + 1} / ${noms.length}`;
+}
+
+// Une carte spéciale : un easter egg rencontré dans la frise. On la retourne pour ouvrir la porte.
+function montrerCarte(bloc, passage) {
+    const titre = creer("h1", `🃏 Carte spéciale : ${passage.titre}`);
+    const retourner = creer("button", "Retourner la carte");
+    retourner.type = "button";
+    retourner.className = "dos-carte";
+    retourner.addEventListener("click", () => {
+        const entrer = lienPorte(passage.url, `🚪 Entrer : ${passage.titre}`);
+        entrer.className = "entrer";
+        entrer.addEventListener("click", async () => {
+            await noterPorte(passage.titre);
+        });
+        bloc.replaceChildren(titre, creer("p", passage.description ?? ""), entrer);
+    });
+    bloc.innerHTML = "";
+    bloc.replaceChildren(titre, creer("p", "Un passage s'est glissé entre deux inventions…"), retourner);
+}
+
 async function afficher(i) {
     if (noms.length === 0) {
         element("article").textContent = "La frise est vide pour le moment.";
@@ -258,27 +283,54 @@ async function afficher(i) {
     courant = (i + noms.length) % noms.length;
     const nom = noms[courant];
     const numero = ++demande;
-    const html = await convertMarkdownToHtml(nom);
+    const passage = articles[nom].porte;
+    const html = passage ? null : await convertMarkdownToHtml(nom);
     // Si le curseur a bougé entre-temps, cette réponse est périmée.
     if (numero !== demande) return;
 
     const bloc = element("article");
-    bloc.innerHTML = html;
+    if (passage) montrerCarte(bloc, passage);
+    else bloc.innerHTML = html;
     bloc.classList.remove("tourne");
     void bloc.offsetWidth; // relance l'animation
     bloc.classList.add("tourne");
 
     slider.value = courant;
     element("annee").textContent = annee(articles[nom]);
-    element("position").textContent = `${courant + 1} / ${noms.length}`;
+    ecrirePosition();
     montrerEtiquettes(nom);
     history.replaceState(null, "", `#${encodeURIComponent(nom)}`);
 }
 
-// Le curseur couvre exactement les articles affichables.
-slider.max = Math.max(noms.length - 1, 0);
-element("debut").textContent = noms.length ? annee(articles[noms[0]]) : "";
-element("fin").textContent = noms.length ? annee(articles[noms.at(-1)]) : "";
+// Le curseur couvre exactement ce que la frise contient.
+function reglerFrise() {
+    slider.max = Math.max(noms.length - 1, 0);
+    element("debut").textContent = noms.length ? annee(articles[noms[0]]) : "";
+    element("fin").textContent = noms.length ? annee(articles[noms.at(-1)]) : "";
+}
+
+// Glisse dans la frise une carte spéciale pour chaque easter egg dont le serveur répond.
+async function ajouterCartes(demandee) {
+    const reponses = await Promise.all(passages.map((passage) => serveurActif(passage.url)));
+    const actives = passages.filter((_, i) => reponses[i]);
+    if (actives.length === 0) return;
+    const actuel = noms[courant];
+    for (const passage of actives) {
+        const cle = `porte:${passage.titre}`;
+        articles[cle] = { titre: passage.titre, date: passage.date, tags: [], porte: passage };
+        noms.push(cle);
+    }
+    noms.sort((a, b) => String(articles[a].date).localeCompare(String(articles[b].date)));
+    // On reste sur ce que le visiteur regardait.
+    courant = Math.max(noms.indexOf(actuel), 0);
+    reglerFrise();
+    slider.value = courant;
+    ecrirePosition();
+    element("speciale").hidden = false;
+    if (noms.includes(demandee)) await afficher(noms.indexOf(demandee));
+}
+
+reglerFrise();
 
 element("oublier").addEventListener("click", async () => {
     ouvertes.clear();
@@ -290,6 +342,11 @@ element("formulaire").addEventListener("submit", (e) => e.preventDefault());
 slider.addEventListener("input", () => afficher(Number(slider.value)));
 element("avant").addEventListener("click", () => afficher(courant - 1));
 element("apres").addEventListener("click", () => afficher(courant + 1));
+// Raccourci vers la carte spéciale suivante.
+element("speciale").addEventListener("click", async () => {
+    const suivante = noms.findIndex((nom, i) => i > courant && articles[nom].porte);
+    await afficher(suivante >= 0 ? suivante : noms.findIndex((nom) => articles[nom].porte));
+});
 // La roulette du temps : une autre invention au hasard.
 element("hasard").addEventListener("click", () => {
     const saut = 1 + Math.floor(Math.random() * Math.max(noms.length - 1, 1));
@@ -303,6 +360,6 @@ document.addEventListener("keydown", async (e) => {
 });
 
 // Un lien avec #nom-de-l-article ouvre directement le bon.
-const demandeDansLien = noms.indexOf(decodeURIComponent(location.hash.slice(1)));
+const demandee = decodeURIComponent(location.hash.slice(1));
 // En parallèle : une porte lente à répondre ne retarde pas la frise.
-await Promise.all([afficher(Math.max(demandeDansLien, 0)), montrerCarnet()]);
+await Promise.all([afficher(Math.max(noms.indexOf(demandee), 0)), ajouterCartes(demandee), montrerCarnet()]);
