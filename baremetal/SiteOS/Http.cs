@@ -14,6 +14,9 @@ public static class Http
         if (!avecCorps && ligne[0] != "HEAD") return Texte("405 Method Not Allowed", "Seulement GET et HEAD.", true);
 
         string chemin = Uri.UnescapeDataString(ligne[1].Split('?')[0]);
+        // Pour les surveillances automatiques (Docker, hébergeur).
+        if (chemin == "/sante") return Texte("200 OK", "ok", avecCorps);
+
         // Depuis un terminal, les adresses courtes répondent en texte ; les fichiers restent accessibles.
         if (VientDUnTerminal(requete) && Terminal.Repondre(chemin, Entete(requete, "Host")) is { } reponse)
             return Assembler(reponse.Trouve ? "200 OK" : "404 Not Found", "text/plain; charset=utf-8", Encoding.UTF8.GetBytes(reponse.Texte), avecCorps);
