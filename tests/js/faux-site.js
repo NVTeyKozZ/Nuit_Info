@@ -31,7 +31,8 @@ const reponse = (corps, status) => ({ ok: status === 200, status, json: async ()
 async function fauxFetch(url) {
   monde.appels.push(url);
   const restantes = monde.pannes.get(url) ?? 0;
-  if (restantes > 0 || url?.startsWith('http://eteint')) {
+  // « eteint » : une machine qui ne répond jamais.
+  if (restantes > 0 || url?.includes('//eteint')) {
     monde.pannes.set(url, restantes - 1);
     throw new TypeError('personne ne répond');
   }
