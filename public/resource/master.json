@@ -1,17 +1,4 @@
 {
-    "1937-Toyota": {
-        "titre": "Toyota",
-        "image": "",
-        "description": "Toyota, une avancée majeure dans l'histoire de l'humanité.",
-        "tags": [
-            "toyota",
-            "industrie",
-            "qualité"
-        ],
-        "date": "1937-08-28",
-        "licence": "Texte Toyota : équipe erreur⁸",
-        "type": "article"
-    },
     "2006-Twitter": {
         "titre": "Twitter",
         "image": "https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Ffr.wikipedia.org%2Fwiki%2FFichier%3ALogo_of_Twitter.svg&ved=0CBcQjRxqFwoTCIj77Kr4t5gDFQAAAAAdAAAAABBV&opi=89978449",
@@ -151,6 +138,19 @@
         ],
         "date": "2033-04-22",
         "licence": "Texte et skill GreenSkill : équipe erreur⁸",
+        "type": "article"
+    },
+    "2038-Toyota": {
+        "titre": "Toyota",
+        "image": "",
+        "description": "L'IA qui gère la vie des gens par un score social, et les a rendus gentils.",
+        "tags": [
+            "toyota",
+            "ia",
+            "société"
+        ],
+        "date": "2038-03-12",
+        "licence": "Récit imaginaire Toyota : équipe erreur⁸",
         "type": "article"
     }
 }
