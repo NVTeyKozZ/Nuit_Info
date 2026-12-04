@@ -125,5 +125,19 @@
             "Image de Neoosphère générée par IA"
         ],
         "type": "article"
+    },
+    "2033-GreenSkill": {
+        "titre": "GreenSkill",
+        "image": "",
+        "description": "La compétence qui apprit aux IA à rendre le code moins gourmand.",
+        "tags": [
+            "écologie",
+            "ia",
+            "claude",
+            "sobriété"
+        ],
+        "date": "2033-04-22",
+        "licence": "Texte et skill GreenSkill : équipe erreur⁸",
+        "type": "article"
     }
 }

@@ -17,7 +17,17 @@
             "casino",
             "ia",
             "jeu",
-            "mcp"
+            "mcp",
+            "777"
+        ]
+    },
+    {
+        "titre": "L'atelier GreenSkill",
+        "description": "Le skill d'IA venu de 2033, à emporter.",
+        "url": "http://localhost:8044/",
+        "tags": [
+            "feuille",
+            "greenskill"
         ]
     }
 ]

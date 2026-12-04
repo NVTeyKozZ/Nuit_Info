@@ -1,0 +1,1 @@
+../../articles/2033-GreenSkill.md
