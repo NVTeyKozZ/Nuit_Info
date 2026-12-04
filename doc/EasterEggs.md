@@ -3,6 +3,10 @@
 Chercher un mot secret affiche une carte si le serveur de l'easter egg répond. Ouvrir la porte l'ajoute au
 carnet, qui donne l'indice de la suivante.
 
+Le carnet permet ensuite d'y revenir sans le mot secret : chaque porte déjà ouverte est un lien si son
+serveur répond, sinon elle est notée « porte fermée pour le moment » (recharger la page pour réessayer). Les
+autres restent secrètes : on voit seulement combien répondent.
+
 | Porte | Mots secrets | Indice qu'elle donne |
 |---|---|---|
 | Atelier GreenSkill (port 8044) | feuille, greenskill | vers les backrooms |
