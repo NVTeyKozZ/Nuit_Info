@@ -17,6 +17,7 @@ const SITE = {
 const reponse = (corps, ok = true) => ({ ok, status: ok ? 200 : 404, json: async () => corps, text: async () => corps });
 
 let page;
+let annonce;
 let clavier;
 let adresse;
 
@@ -40,6 +41,7 @@ beforeEach(() => {
     createElement: () => fauxElement(),
     addEventListener: (_, ecouteur) => { clavier = ecouteur; },
   });
+  vi.stubGlobal('window', { addEventListener: (_, ecouteur) => { annonce = ecouteur; } });
   vi.stubGlobal('history', { replaceState: (_, __, url) => { adresse = url; } });
   vi.stubGlobal('marked', { parse: (texte) => `<p>${texte}</p>` });
   vi.stubGlobal('DOMPurify', { sanitize: (html) => html.replaceAll('<script>', '') });
@@ -242,6 +244,27 @@ describe('frise des inventions', () => {
     expect(description.textContent).toBe('Il fait noir.');
     expect([vue.src, vue.title, vue.className]).toEqual(['http://x/', 'Cave', 'porte-ouverte']);
     expect(secours.enfants[0].href).toBe('http://x/');
+  });
+
+  it('agrandit la carte à la hauteur annoncée par son easter egg, et par lui seul', async () => {
+    await charger(AVEC_CARTES);
+    annonce({ source: {}, origin: 'http://x', data: { type: 'hauteur', hauteur: 5 } });
+    await el('apres').declencher('click');
+    carte()[2].declencher('click');
+    const vue = carte()[2];
+    vue.contentWindow = {};
+    vue.style = {};
+    const dire = (message) => {
+      annonce({ source: vue.contentWindow, origin: 'http://x', data: { type: 'hauteur', hauteur: 900 }, ...message });
+      return vue.style.height;
+    };
+
+    expect(dire({ source: {} })).toBeUndefined();
+    expect(dire({ origin: 'http://pirate' })).toBeUndefined();
+    expect(dire({ data: { type: 'autre', hauteur: 50 } })).toBeUndefined();
+    expect(dire({ data: null })).toBeUndefined();
+    expect(dire({ data: { type: 'hauteur', hauteur: 999999 } })).toBeUndefined();
+    expect(dire({})).toBe('908px');
   });
 
   it('saute de carte spéciale en carte spéciale, en boucle', async () => {
