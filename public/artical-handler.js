@@ -105,11 +105,50 @@ async function serveurActif(adresse) {
     }
 }
 
+// Les portes déjà ouvertes sont notées dans le navigateur du visiteur.
+function lireCarnet() {
+    try {
+        return new Set(JSON.parse(localStorage.getItem("portes") ?? "[]"));
+    }
+    catch {
+        return new Set(); // navigation privée ou carnet abîmé : on repart de zéro
+    }
+}
+
+const ouvertes = lireCarnet();
+
+function garderCarnet() {
+    try {
+        localStorage.setItem("portes", JSON.stringify([...ouvertes]));
+    }
+    catch {
+        // sans stockage, le carnet dure le temps de la visite
+    }
+}
+
+function montrerCarnet() {
+    const trouvees = passages.filter((passage) => ouvertes.has(passage.titre));
+    element("carnet").hidden = trouvees.length === 0;
+    element("compte").textContent = `${trouvees.length} / ${passages.length} portes ouvertes`;
+    const lignes = trouvees.map((passage) => creer("li", `${passage.titre} : ${passage.indice || "aucun indice ici."}`));
+    if (trouvees.length === passages.length) {
+        lignes.push(creer("li", "🏆 Toutes les portes sont ouvertes. La frise n'a plus de secret… ou presque."));
+    }
+    element("indices").replaceChildren(...lignes);
+}
+
+function noterPorte(titre) {
+    ouvertes.add(titre);
+    garderCarnet();
+    montrerCarnet();
+}
+
 function cartePassage(passage) {
     const lien = creer("a", `🚪 Passage secret : ${passage.titre}`);
     lien.href = passage.url;
     lien.target = "_blank";
     lien.rel = "noopener";
+    lien.addEventListener("click", () => noterPorte(passage.titre));
     const carte = creer("li", "");
     carte.className = "carte";
     carte.replaceChildren(lien, creer("p", passage.description ?? ""));
@@ -199,6 +238,12 @@ slider.max = Math.max(noms.length - 1, 0);
 element("debut").textContent = noms.length ? annee(articles[noms[0]]) : "";
 element("fin").textContent = noms.length ? annee(articles[noms.at(-1)]) : "";
 
+montrerCarnet();
+element("oublier").addEventListener("click", () => {
+    ouvertes.clear();
+    garderCarnet();
+    montrerCarnet();
+});
 element("recherche").addEventListener("input", () => chercher(element("recherche").value));
 element("formulaire").addEventListener("submit", (e) => e.preventDefault());
 slider.addEventListener("input", () => afficher(Number(slider.value)));
