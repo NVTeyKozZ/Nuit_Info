@@ -173,6 +173,22 @@ describe('frise des inventions', () => {
     expect(el('annee').textContent).toBe('2007');
   });
 
+  it('tolère un article sans date et un passage sans mot-clé', async () => {
+    await charger({ './resource/master.json': { x: { titre: 'X' } }, './resource/x.md': 'x', './resource/passages.json': [{ titre: 'Muet' }] });
+
+    expect(el('annee').textContent).toBe('????');
+    expect(chercher('muet')).toEqual(['Rien sous ce mot-clé.']);
+  });
+
+  it('ignore la réponse périmée quand on change vite', async () => {
+    await charger(SITE);
+
+    await Promise.all([el('apres').declencher('click'), el('avant').declencher('click')]);
+
+    // Seule la dernière demande compte.
+    expect(el('annee').textContent).toBe('2007');
+  });
+
   it('signale un article introuvable', async () => {
     await charger({ './resource/master.json': INDEX });
 
