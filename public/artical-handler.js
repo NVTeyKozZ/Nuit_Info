@@ -187,12 +187,23 @@ function ecrirePosition() {
     element("position").textContent = `${etoile}${courant + 1} / ${noms.length}`;
 }
 
+// La page affichée dans la carte annonce sa hauteur : la carte s'agrandit, sans barre de défilement.
+let vueOuverte = null;
+window.addEventListener("message", (e) => {
+    // On n'écoute que l'easter egg affiché, et seulement depuis son adresse.
+    if (!vueOuverte || e.source !== vueOuverte.contentWindow || e.origin !== new URL(vueOuverte.src).origin) return;
+    const hauteur = Number(e.data?.type === "hauteur" ? e.data.hauteur : 0);
+    // Quelques pixels de marge pour les ombres et les images qui dépassent.
+    if (hauteur > 0 && hauteur < 20000) vueOuverte.style.height = `${hauteur + 8}px`;
+});
+
 // L'easter egg affiché dans la carte, avec une sortie de secours vers un onglet à lui.
 function vueSurPassage(passage) {
     const vue = creer("iframe", "");
     vue.src = passage.url;
     vue.title = passage.titre;
     vue.className = "porte-ouverte";
+    vueOuverte = vue;
     const secours = creer("p", "");
     secours.replaceChildren(lienPorte(passage.url, "Ouvrir en grand dans un nouvel onglet ↗"));
     return [vue, secours];
@@ -208,7 +219,7 @@ function montrerCarte(bloc, passage) {
         bloc.replaceChildren(titre, creer("p", passage.description ?? ""), ...vueSurPassage(passage));
     });
     bloc.innerHTML = "";
-    bloc.replaceChildren(titre, creer("p", "Un passage s'est glissé entre deux inventions…"), retourner);
+    bloc.replaceChildren(titre, creer("p", "Une archive scellée, glissée entre deux inventions. Nous ne l'ouvrons qu'à votre demande…"), retourner);
 }
 
 async function afficher(i) {

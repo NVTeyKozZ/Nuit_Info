@@ -332,9 +332,9 @@ article .dos-carte:hover {
 article .porte-ouverte {
 	display: block;
 	width: 100%;
+	/* hauteur de départ, remplacée par celle que la page annonce */
 	height: min(70vh, 640px);
-	background: var(--papier);
-	border: 3px solid var(--encre);
+	border: 0;
 	border-radius: 12px;
 }
 
