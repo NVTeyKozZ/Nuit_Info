@@ -1,7 +1,8 @@
 body{
 	min-height: 100vh;
-	width: 100vw;
+	width: 97vw;
 	margin: 0px;
+	margin-right: auto;
 	padding: 0px;
 	background-color: #7DCEDB;
 	display: grid;
@@ -11,7 +12,7 @@ body{
 		"menu_cont article article ."	
 		"year_selector year_selector year_selector year_selector";
 	grid-template-columns: 120px 1fr 1fr 120px;
-	grid-template-rows: 120px 1fr 1fr 240px;
+	grid-template-rows: 100px 1fr 1fr 160px;
 }
 
 .menu_cont {
@@ -54,9 +55,7 @@ article {
 	padding: 18px;
 	border: 2px black solid;
 	border-radius: 15px;
-}
-
-.article_text {
+	max-height: 60vh;
 	overflow-y: scroll;
 }
 
@@ -69,4 +68,11 @@ article {
 }
 .year_buttons {
 	margin: auto;
+	background: none;
+	border-radius: 50%;
+	border: 2px solid black;
+}
+.year_buttons:active {
+	background: red;
+	color: blue;
 }
