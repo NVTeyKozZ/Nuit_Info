@@ -13,6 +13,9 @@ autres restent secrètes : on voit seulement combien répondent.
 | LIMINA, les backrooms (port 8043) | porte, backrooms, invention | vers le casino |
 | Le Croupier (port 5122) | casino, jeu, mcp, 777 | vers l'atelier |
 
+Dans les adresses, `localhost` est remplacé par le nom de la machine qui sert la frise : un visiteur venu
+d'ailleurs atteint ainsi les portes lancées à côté du site (`docker compose up`).
+
 Point de départ : l'article GreenSkill (2033). Chaque easter egg décrit sa porte dans son `.json`
 (`url`, `tags`, `description`, `indice`) ; après un changement, lancer `python3 gen.py`.
 
