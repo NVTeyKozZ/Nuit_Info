@@ -39,13 +39,15 @@ L'adversaire est un algorithme (`Casino.Server/Jeux/Duel.cs`), pas le modèle de
 à laquelle vous misez ou vous couchez selon la force de votre carte, puis choisit le coup au meilleur gain moyen,
 avec un peu de hasard. Il ne voit jamais votre carte pendant la main.
 
-## Le croupier menteur (AGI)
+## Le croupier menteur
 
-Trois affirmations sur l'AGI, une seule fausse. Les cartes sont écrites à l'avance dans
-`Casino.Server/Paquets/agi.json` : aucun fait n'est inventé en direct. L'adversaire est un algorithme :
-il resservira les thèmes où vous vous trompez, place le bluff là où vous accusez le moins, et donne un
-conseil qui devient un piège si vous avez tendance à le suivre. L'article AGI reste à ajouter au site ;
-son nom pourra alors être noté dans le champ `article` du paquet (pas encore utilisé).
+Trois articles sur des inventions, un seul faux. Les vrais viennent de `public/resource/master.json`
+(lu au démarrage ; lancer `python3 gen.py` après un ajout), les faux de `Casino.Server/Paquets/faux-articles.json`.
+Les articles fictifs du site, sans date valide ou datés du futur, sont écartés. Si l'index est illisible,
+le paquet `agi.json` sert de secours.
+
+L'adversaire est un algorithme : il ressert les pièges qui vous ont eu, place le bluff là où vous accusez
+le moins, et donne un conseil qui devient un piège si vous avez tendance à le suivre.
 
 ## MCP (transport HTTP)
 

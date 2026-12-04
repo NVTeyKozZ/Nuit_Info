@@ -11,7 +11,21 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-builder.Services.AddSingleton(Paquet.Charger(Path.Combine(builder.Environment.ContentRootPath, "Paquets", "agi.json")));
+builder.Services.AddSingleton(services =>
+{
+    var racine = builder.Environment.ContentRootPath;
+    var index = Path.GetFullPath(builder.Configuration["Casino:Index"] ?? "../../../public/resource/master.json", racine);
+    try
+    {
+        return Paquet.DepuisIndex(index, Path.Combine(racine, "Paquets", "faux-articles.json"));
+    }
+    catch (Exception e) when (e is IOException or System.Text.Json.JsonException or InvalidDataException)
+    {
+        // Sans index lisible, le jeu continue avec le paquet de secours sur l'AGI.
+        services.GetRequiredService<ILogger<Program>>().LogWarning(e, "Index du site inutilisable : paquet AGI utilisé.");
+        return Paquet.Charger(Path.Combine(racine, "Paquets", "agi.json"));
+    }
+});
 builder.Services.AddSingleton<Tables>();
 builder.Services.AddSingleton<Croupier>();
 builder.Services.AddSingleton<Articles>();

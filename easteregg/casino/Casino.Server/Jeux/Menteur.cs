@@ -8,18 +8,47 @@ public record Paquet(string Sujet, CarteAffirmation[] Cartes)
 {
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web);
 
-    public static Paquet Charger(string chemin)
+    private record Entree(string Titre, string Description, string Date, string? Type);
+    private record Invention(string Id, string Titre, string Date, string Description, string Explication);
+    private record Inventions(string[] Exclus, Invention[] Faux);
+
+    public static Paquet Charger(string chemin) =>
+        Verifier(JsonSerializer.Deserialize<Paquet>(File.ReadAllText(chemin), Options)
+            ?? throw new InvalidDataException($"Paquet vide : {chemin}"), chemin);
+
+    /// <summary>
+    /// Les cartes vraies sont les articles de l'index du site, les bluffs des articles inventés.
+    /// Sont écartés des vrais : les articles exclus, ceux sans date valide et ceux datés du futur.
+    /// </summary>
+    public static Paquet DepuisIndex(string index, string inventions)
     {
-        var paquet = JsonSerializer.Deserialize<Paquet>(File.ReadAllText(chemin), Options)
-            ?? throw new InvalidDataException($"Paquet vide : {chemin}");
+        var site = JsonSerializer.Deserialize<Dictionary<string, Entree>>(File.ReadAllText(index), Options) ?? [];
+        var croupier = JsonSerializer.Deserialize<Inventions>(File.ReadAllText(inventions), Options)
+            ?? throw new InvalidDataException($"Fichier vide : {inventions}");
+        var aujourdhui = DateOnly.FromDateTime(DateTime.Today);
+
+        var vraies = site
+            .Where(a => !croupier.Exclus.Contains(a.Key) && a.Value.Type is null or "article")
+            .Where(a => DateOnly.TryParseExact(a.Value.Date, "yyyy-MM-dd", out var jour) && jour <= aujourdhui)
+            .Select(a => new CarteAffirmation(a.Key, true, Presenter(a.Value.Titre, a.Value.Date, a.Value.Description), "Article du site."));
+        var fausses = croupier.Faux
+            .Select(f => new CarteAffirmation(f.Id, false, Presenter(f.Titre, f.Date, f.Description), $"« {f.Titre} » est un article inventé. {f.Explication}"));
+
+        return Verifier(new Paquet("les inventions du site", [.. vraies, .. fausses]), index);
+    }
+
+    private static string Presenter(string titre, string date, string description) => $"{titre} ({date[..4]}) : {description}";
+
+    private static Paquet Verifier(Paquet paquet, string chemin)
+    {
         if (paquet.Cartes.Count(c => !c.Vrai) < 1 || paquet.Cartes.Where(c => c.Vrai).Select(c => c.Theme).Distinct().Count() < 3)
-            throw new InvalidDataException("Il faut au moins un bluff et des cartes vraies sur trois thèmes différents.");
+            throw new InvalidDataException($"Il faut au moins un bluff et trois cartes vraies différentes : {chemin}");
         return paquet;
     }
 }
 
 /// <summary>
-/// Le croupier menteur : trois affirmations, une seule fausse. L'adversaire choisit le bluff d'après vos
+/// Le croupier menteur : trois cartes, une seule fausse. L'adversaire choisit le bluff d'après vos
 /// erreurs, le place là où vous regardez le moins, et donne un conseil qui peut être un piège.
 /// Les cartes sont écrites à l'avance : aucun fait n'est inventé en direct.
 /// </summary>

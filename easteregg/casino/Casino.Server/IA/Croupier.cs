@@ -57,7 +57,7 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
         ("Bonjour !", """{"action": "discuter", "reponse": "Bonjour et bienvenue ! Roulette, machine à sous, cartes ou duel contre moi ?"}"""),
         ("on fait tourner la bille ?", """{"action": "lancer:roulette", "reponse": "Faites vos jeux !"}"""),
         ("j'ai envie de tirer des cartes", """{"action": "lancer:cartes", "reponse": "Je bats le paquet."}"""),
-        ("teste mes connaissances sur l'AGI", """{"action": "lancer:menteur", "reponse": "Voyons si vous repérez mes mensonges."}"""),
+        ("trouve-t-on de faux articles ? teste-moi", """{"action": "lancer:menteur", "reponse": "Voyons si vous repérez mes mensonges."}"""),
         ("je te défie", """{"action": "lancer:duel", "reponse": "Défi accepté."}"""),
         ("mets-moi les rouleaux", """{"action": "lancer:machine", "reponse": "Les rouleaux sont prêts."}"""),
         ("quelles sont mes chances au rouge ?", """{"action": "discuter", "reponse": "18 cases sur 37, soit environ 49 %. Le zéro avantage la maison."}"""),
@@ -126,7 +126,7 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
     }
 
     private static string? JeuCite(string m) =>
-        m.Contains("menteur") || m.Contains("affirmation") || Regex.IsMatch(m, @"\bagi\b") ? "menteur"
+        m.Contains("menteur") || m.Contains("affirmation") || m.Contains("faux article") || Regex.IsMatch(m, @"\bagi\b") ? "menteur"
         : m.Contains("duel") || m.Contains("bluff") || m.Contains("contre toi") ? "duel"
         : m.Contains("roulette") ? "roulette"
         : m.Contains("machine") || m.Contains("rouleaux") ? "machine"
