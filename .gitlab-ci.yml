@@ -11,6 +11,8 @@ generer-ressources:
   # Une seule génération à la fois, pour que deux pushs rapprochés ne se marchent pas dessus.
   resource_group: ressources
   script:
+    # Le dossier cloné par le runner appartient à un autre utilisateur : sans cette exception, git refuse d'y travailler.
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
     - python3 gen.py
     - |
       git add -A public/resource
