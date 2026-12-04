@@ -137,6 +137,8 @@ describe('frise des inventions', () => {
 
     expect(chercher('#ÍA')).toEqual(['A (2007)', 'B (2009)']);
     expect(chercher('we')).toEqual(['A (2007)']);
+    // Seul le début compte : « eb » n'est pas « web ».
+    expect(chercher('eb')).toEqual(['Rien sous ce mot-clé.']);
     expect(chercher('zzz')).toEqual(['Rien sous ce mot-clé.']);
     expect(chercher('  ')).toEqual([]);
   });

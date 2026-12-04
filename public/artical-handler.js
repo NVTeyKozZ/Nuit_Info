@@ -99,7 +99,7 @@ function chercher(saisie) {
         element("resultats").replaceChildren();
         return;
     }
-    const trouves = noms.filter((nom) => (articles[nom].tags ?? []).some((tag) => simplifier(tag).includes(mot)));
+    const trouves = noms.filter((nom) => (articles[nom].tags ?? []).some((tag) => simplifier(tag).startsWith(mot)));
     const lignes = trouves.map((nom) => {
         const ligne = creer("li", "");
         ligne.replaceChildren(boutonArticle(nom));
