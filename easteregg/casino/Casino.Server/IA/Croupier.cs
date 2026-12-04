@@ -14,7 +14,7 @@ public record Reponse(string Texte, string? JeuLance, bool ParModele);
 /// Le croupier : un modèle local (LLamaSharp). Une grammaire GBNF l'oblige à répondre en JSON
 /// avec une action prise dans la liste fermée. Il peut lancer un jeu, jamais miser ni toucher aux jetons.
 /// </summary>
-public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILogger<Croupier> journal) : IDisposable
+public class Croupier(IConfiguration config, IWebHostEnvironment env, ILogger<Croupier> journal) : IDisposable
 {
     private const int LongueurMax = 300;
     private readonly SemaphoreSlim unSeulALaFois = new(1, 1);
@@ -33,13 +33,13 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
         if (!ModeleDisponible) return ParMotsCles(message);
 
         // Le CPU est limité : une génération à la fois, et on ne fait pas attendre indéfiniment.
-        if (!await unSeulALaFois.WaitAsync(TimeSpan.FromSeconds(20), arret))
+        if (!await unSeulALaFois.WaitAsync(TimeSpan.FromSeconds(config.GetValue("Casino:AttenteSecondes", 20.0)), arret))
             return new("Il y a foule à ma table, réessayez dans un instant.", null, false);
         try
         {
             using var delai = CancellationTokenSource.CreateLinkedTokenSource(arret);
             delai.CancelAfter(TimeSpan.FromSeconds(60));
-            return await GenererAsync(message, jeuActif, delai.Token);
+            return Interpreter(await InfererAsync(message, jeuActif, delai.Token), message);
         }
         catch (Exception e) when (!arret.IsCancellationRequested)
         {
@@ -63,7 +63,8 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
         ("quelles sont mes chances au rouge ?", """{"action": "discuter", "reponse": "18 cases sur 37, soit environ 49 %. Le zéro avantage la maison."}"""),
     ];
 
-    private async Task<Reponse> GenererAsync(string message, Jeu? jeuActif, CancellationToken arret)
+    /// <summary>La réponse brute du modèle. Les tests la remplacent pour se passer du fichier d'un gigaoctet.</summary>
+    protected virtual async Task<string> InfererAsync(string message, Jeu? jeuActif, CancellationToken arret)
     {
         if (poids is null)
         {
@@ -111,7 +112,11 @@ public sealed class Croupier(IConfiguration config, IWebHostEnvironment env, ILo
         await foreach (var morceau in executeur.InferAsync(invite, reglages, arret))
             sortie.Append(morceau);
 
-        var brut = sortie.ToString();
+        return sortie.ToString();
+    }
+
+    private static Reponse Interpreter(string brut, string message)
+    {
         var fin = brut.LastIndexOf('}');
         using var json = JsonDocument.Parse(brut[..(fin + 1)]);
         var action = json.RootElement.GetProperty("action").GetString()!;
