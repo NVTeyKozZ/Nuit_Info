@@ -73,9 +73,9 @@ async function changeArticle(articles, i) {
 const articles = await loadMaster();
 const slider = document.getElementById("year_slider")
 
-changeArticle(articles, 0)
+await changeArticle(articles, 0)
 
 slider.addEventListener("change", async function() {
     const sliderIndex = slider.value;
-    changeArticle(articles, sliderIndex)
+    await changeArticle(articles, sliderIndex)
 });
