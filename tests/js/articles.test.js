@@ -291,4 +291,15 @@ describe('frise des inventions', () => {
     expect(el('article').textContent).toContain('vide');
     await el('hasard').declencher('click');
   });
+
+  it('marche sans easter egg ni bouton « Carte spéciale », comme sur GitHub Pages', async () => {
+    document.getElementById = (id) => (id === 'speciale' ? null : el(id));
+
+    await charger({ ...SITE, './resource/passages.json': [] });
+    await el('apres').declencher('click');
+
+    expect(el('annee').textContent).toBe('2009');
+    expect(el('position').textContent).toBe('2 / 3');
+    expect(monde.page.speciale).toBeUndefined();
+  });
 });

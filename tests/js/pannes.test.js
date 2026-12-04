@@ -120,12 +120,12 @@ describe('bibliothèques marked et DOMPurify absentes', () => {
 
   it('redemande avec « Réessayer » la bibliothèque manquante, empreinte comprise', async () => {
     vi.stubGlobal('DOMPurify', undefined);
-    monde.scripts = ['marked', 'DOMPurify'].map((nom) => ({ dataset: { bibliotheque: nom }, src: `https://cdn/${nom}.js`, integrity: `sha384-${nom}` }));
+    monde.scripts = ['marked', 'DOMPurify'].map((nom) => ({ dataset: { bibliotheque: nom }, src: `vendor/${nom}.js`, integrity: `sha384-${nom}` }));
     monde.retenus.add(5000);
     await charger(PIEGE);
 
     const echec = reessayer();
-    expect(monde.ajoutes.map((s) => [s.src, s.integrity, s.crossOrigin])).toEqual([['https://cdn/DOMPurify.js', 'sha384-DOMPurify', 'anonymous']]);
+    expect(monde.ajoutes.map((s) => [s.src, s.integrity])).toEqual([['vendor/DOMPurify.js', 'sha384-DOMPurify']]);
     monde.ajoutes[0].declencher('error');
     await echec;
     expect(el('article').innerHTML).toBe('');

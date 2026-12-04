@@ -1,0 +1,2 @@
+# Copies exactes : une fin de ligne changée ferait refuser le script par le navigateur.
+public/vendor/** -text

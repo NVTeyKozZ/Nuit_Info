@@ -32,7 +32,7 @@ jobs:
           echec=0
           # « --wait » attend que chaque contrôle de santé réussisse.
           docker compose up -d --wait --wait-timeout 600 || { echo "::error::un service ne devient pas sain"; echec=1; }
-          for url in http://localhost:8000/ http://localhost:8000/sante http://localhost:5122/ http://localhost:8043/ http://localhost:8044/ http://localhost:8044/SKILL.md; do
+          for url in http://localhost:8000/ http://localhost:8000/sante http://localhost:8000/vendor/marked.umd.js http://localhost:8000/vendor/purify.min.js http://localhost:5122/ http://localhost:8043/ http://localhost:8044/ http://localhost:8044/SKILL.md; do
             if curl -sf --retry 60 --retry-delay 3 --retry-all-errors -m 10 -o /dev/null "$url"; then echo "::notice::ok $url"; else echo "::error::ne répond pas : $url"; echec=1; fi
           done
           if curl -sf -m 10 -o /dev/null http://localhost:5122/godot/index.html; then echo "::notice::jeux Godot présents"; else echo "::error::jeux Godot absents du casino"; echec=1; fi

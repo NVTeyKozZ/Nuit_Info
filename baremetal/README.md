@@ -28,7 +28,8 @@ simultanés et soixante requêtes à la suite.
 ## Limites
 
 - HTTP seulement (pas de HTTPS), GET et HEAD.
-- La page charge `marked` et `DOMPurify` depuis un CDN : le navigateur du visiteur doit avoir Internet.
+- `marked` et `DOMPurify` sont embarqués avec le site (`public/vendor/`) : aucun CDN. Seules certaines images
+  des articles viennent d'Internet.
 - Sans KVM, la carte e1000e répond en environ 6 s par requête : préférer virtio.
 - Essayé dans QEMU uniquement, pas sur une vraie machine. UEFI x86 non testé.
 - Après un changement dans `public/`, reconstruire l'ISO.
@@ -42,5 +43,5 @@ simultanés et soixante requêtes à la suite.
 
 ## Particularités de Cosmos contournées
 
-- Un `TcpListener` n'attend qu'une connexion à la fois : le serveur en ouvre douze.
+- Un `TcpListener` n'attend qu'une connexion à la fois : le serveur en ouvre 48.
 - Chaque appel de `Run()` écrit sur le port série : la boucle est à l'intérieur.

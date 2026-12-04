@@ -2,8 +2,8 @@
 
 | Suite | Commande | Tests | Comptée par la pipeline |
 |---|---|---|---|
-| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 15 (couverture 100 %) | oui |
-| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 64 | oui |
+| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov=construire_pages --cov-branch` | 23 (couverture 100 %) | oui |
+| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 68 | oui |
 | C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
 
 ## Faits
@@ -15,6 +15,12 @@
 - ancienne sortie remplacée (dossier, fichier ou lien) sans effacer la cible d'un lien
 - JSON invalide : la génération s'arrête
 - lancement direct, avec le dossier du site en argument facultatif
+
+### Version GitHub Pages (`construire_pages.py`)
+- aucun fichier, passage ni crédit d'easter egg ; plus de « Carte spéciale » dans la page
+- uniquement de vrais fichiers ; sources non modifiées ; ancienne construction effacée
+- texte à retirer introuvable : la construction s'arrête
+- la frise marche sans le bouton ni les easter eggs
 
 ### Pont page / jeu Godot (`casino.js`)
 - état transmis à l'iframe, renvoyé quand le jeu est prêt

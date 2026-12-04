@@ -7,7 +7,7 @@
 | Coupure courte, erreur du serveur | trois essais (pauses de 0,5 s puis 1,5 s, 8 s au plus par essai). Un fichier absent (404) n'est pas redemandé |
 | Index illisible | message et bouton « Réessayer » ; nouvel essai automatique ensuite |
 | Article illisible | message et bouton « Réessayer » ; un article déjà lu reste disponible |
-| `marked` ou `DOMPurify` absents ou lents | après 3 s au plus, texte brut (jamais de HTML non nettoyé) et bouton « Réessayer » ; mise en forme refaite s'ils arrivent en retard |
+| `marked` ou `DOMPurify` (servis avec le site, sans CDN) absents ou lents | après 3 s au plus, texte brut (jamais de HTML non nettoyé) et bouton « Réessayer » ; mise en forme refaite s'ils arrivent en retard |
 | Easter egg éteint puis rallumé | portes revérifiées toutes les 30 s, au retour du réseau et de l'onglet ; la carte regardée n'est pas retirée sous les yeux du visiteur |
 | Adresse `#…` mal recopiée | la frise s'ouvre quand même |
 
@@ -15,7 +15,7 @@ Un onglet caché ne vérifie rien.
 
 ## Dans le noyau (`baremetal/`)
 
-Reprise du DHCP, erreurs attrapées pour chaque visiteur, 64 visiteurs au plus, page de santé `/sante`
+Reprise du DHCP, erreurs attrapées pour chaque visiteur, 48 places d'écoute pour absorber les rafales, 64 visiteurs au plus, page de santé `/sante`
 (voir le [README du noyau](../baremetal/README.md)).
 
 ## Dans Docker
@@ -32,10 +32,9 @@ Reprise du DHCP, erreurs attrapées pour chaque visiteur, 64 visiteurs au plus, 
     docker compose stop backrooms     # sa carte disparaît de la frise en moins d'une minute
     docker compose start backrooms    # elle revient
 
-Pour la page seule : dans les outils du navigateur, bloquer `cdn.jsdelivr.net`, puis recharger.
+Pour la page seule : dans les outils du navigateur, bloquer `vendor/*`, puis recharger.
 
 ## Ce qui reste fragile
 
-- Les deux bibliothèques viennent toujours d'un CDN : sans lui, pas de mise en forme.
 - Sans le serveur de la frise, un rechargement de la page échoue : rien n'est gardé hors ligne.
 - Les quatre services tournent sur une seule machine.

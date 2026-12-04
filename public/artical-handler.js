@@ -72,7 +72,7 @@ function sansDoublon(action) {
     };
 }
 
-// marked et DOMPurify viennent d'un autre serveur, qui peut être lent ou injoignable.
+// marked et DOMPurify sont servis avec le site (public/vendor), mais un chargement peut quand même rater.
 const bibliothequesPretes = () => Boolean(globalThis.marked && globalThis.DOMPurify);
 
 // On les attend un peu, jamais indéfiniment : la frise passe avant la mise en forme.
@@ -90,7 +90,6 @@ function rechargerScript(ancien) {
         const script = creer("script", "");
         script.src = ancien.src;
         script.integrity = ancien.integrity;
-        script.crossOrigin = "anonymous";
         script.addEventListener("load", fini);
         script.addEventListener("error", fini);
         setTimeout(fini, 5000);
@@ -469,8 +468,8 @@ element("formulaire").addEventListener("submit", (e) => e.preventDefault());
 slider.addEventListener("input", () => afficher(Number(slider.value)));
 element("avant").addEventListener("click", () => afficher(courant - 1));
 element("apres").addEventListener("click", () => afficher(courant + 1));
-// Raccourci vers la carte spéciale suivante.
-element("speciale").addEventListener("click", async () => {
+// Raccourci vers la carte spéciale suivante. La version publiée sur GitHub Pages n'a pas ce bouton.
+element("speciale")?.addEventListener("click", async () => {
     const suivante = noms.findIndex((nom, i) => i > courant && articles[nom].porte);
     await afficher(suivante >= 0 ? suivante : noms.findIndex((nom) => articles[nom].porte));
 });
