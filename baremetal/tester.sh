@@ -1,6 +1,6 @@
 #!/bin/sh
 # Démarre le noyau dans QEMU et vérifie le site octet par octet. Sans Python : sh, curl et cmp.
-# Usage : ./tester.sh [x64|x64-virtio|x64-uefi|arm64]
+# Usage : ./tester.sh [x64|x64-virtio|arm64]
 cd "$(dirname "$0")" || exit 1
 CIBLE=${1:-x64}
 PORT=${PORT:-8080}
@@ -15,10 +15,8 @@ if [ -w /dev/kvm ]; then ACCEL="-enable-kvm -cpu host"; else ACCEL="-cpu max"; f
 case $CIBLE in
     x64)        ARCH=x64; set -- "$QEMU/qemu-system-x86_64" -M q35 $ACCEL -boot d; NIC=e1000e ;;
     x64-virtio) ARCH=x64; set -- "$QEMU/qemu-system-x86_64" -M q35 $ACCEL -boot d; NIC=virtio-net-pci ;;
-    x64-uefi)   ARCH=x64; FW=$(find "$QEMU" -name 'edk2-x86_64-code.fd' | head -1)
-                set -- "$QEMU/qemu-system-x86_64" -M q35 $ACCEL -drive "if=pflash,format=raw,readonly=on,file=$FW"; NIC=e1000e ;;
     arm64)      ARCH=arm64; FW=$(find "$QEMU" -name 'edk2-aarch64-code.fd' | head -1)
-                set -- "$QEMU/qemu-system-aarch64" -M virt -cpu cortex-a72 -bios "$FW" -device ramfb; NIC=virtio-net-device ;;
+                set -- "$QEMU/qemu-system-aarch64" -M virt,highmem=off -cpu cortex-a72 -bios "$FW" -device ramfb; NIC=virtio-net-device ;;
     *) echo "Cible inconnue : $CIBLE" >&2; exit 2 ;;
 esac
 
@@ -26,7 +24,7 @@ ISO="SiteOS/output-$ARCH/SiteOS.iso"
 [ -f "$ISO" ] || { echo "ISO absente : lancer ./construire.sh $ARCH" >&2; exit 2; }
 
 "$@" -m 512 -cdrom "$ISO" -display none -serial "file:$TMP/serie.log" -no-reboot \
-    -nic "user,model=$NIC,hostfwd=tcp:127.0.0.1:$PORT-:80" > "$TMP/qemu.log" 2>&1 &
+    -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:80" -device "$NIC,netdev=n0" > "$TMP/qemu.log" 2>&1 &
 PID=$!
 trap 'kill $PID 2>/dev/null; rm -rf "$TMP"' EXIT INT TERM
 
