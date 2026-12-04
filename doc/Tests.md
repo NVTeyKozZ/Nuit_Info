@@ -2,8 +2,8 @@
 
 | Suite | Commande | Tests | Comptée par la pipeline |
 |---|---|---|---|
-| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 12 (couverture 100 %) | oui |
-| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 14 | oui |
+| Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 14 (couverture 100 %) | oui |
+| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 34 | oui |
 | C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
 
 ## Faits
@@ -28,12 +28,16 @@
 - sécurité : pas de chemin libre, pas de mise par l'IA sans accord
 
 ### Front (`public/`)
-- index lu dans `resource/`, premier article affiché, curseur ajusté, HTML nettoyé
-- article ou index absent toléré ; ouverture et fermeture du menu
+- frise triée par date, page secrète ignorée, lien direct par `#nom`
+- curseur, boutons, flèches du clavier et tirage au hasard
+- mots-clés et inventions voisines ; HTML nettoyé
+- article ou index absent toléré ; menu et fenêtres
+- recherche par mot-clé, passages secrets, licences
+
+### Casino, côté navigateur
+- fenêtre de reconnexion Blazor : états, reprise, rechargement, serveur injoignable
 
 ## À faire
-- [ ] `findArticles` (`public/artical-handler.js`), pas encore utilisée par la page
-- [ ] `ReconnectModal.razor.js` (fichier du modèle Blazor)
 - [ ] `Croupier.cs` : repli par mots-clés sans modèle
 - [ ] clé `CASINO_MCP_CLE` et limite de débit sur `/mcp` (test d'intégration)
 - [ ] scripts Godot : non testés

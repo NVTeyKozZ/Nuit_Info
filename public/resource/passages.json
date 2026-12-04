@@ -1,0 +1,23 @@
+[
+    {
+        "titre": "LIMINA",
+        "description": "Une porte. Elle n'était pas là avant.",
+        "url": "http://localhost:8043/",
+        "tags": [
+            "Backrooms",
+            "Porte",
+            "Invention"
+        ]
+    },
+    {
+        "titre": "Le Croupier",
+        "description": "Discutez avec un croupier IA et jouez à des jeux de hasard, avec des jetons fictifs.",
+        "url": "http://localhost:5122",
+        "tags": [
+            "casino",
+            "ia",
+            "jeu",
+            "mcp"
+        ]
+    }
+]
