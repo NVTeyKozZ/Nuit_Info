@@ -1,71 +1,128 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fauxElement } from './faux-dom.js';
 
-const INDEX = { '2007-a': { titre: 'A', tags: [] }, '2009-b': { titre: 'B', tags: [] } };
+// Volontairement dans le désordre ; la page secrète (avec une url) n'est pas dans la frise.
+const INDEX = {
+  b: { titre: 'B', date: '2009-01-01', tags: ['Ia'] },
+  a: { titre: 'A', date: '2007-01-01', tags: ['ia', 'web'] },
+  c: { titre: 'C', date: '2031-01-01' },
+  secret: { titre: 'S', date: '2043-01-01', url: 'page.html' },
+};
+const SITE = {
+  './resource/master.json': INDEX,
+  './resource/a.md': 'premier ![image](a.png)',
+  './resource/b.md': 'second <script>',
+  './resource/c.md': 'troisième',
+};
 const reponse = (corps, ok = true) => ({ ok, status: ok ? 200 : 404, json: async () => corps, text: async () => corps });
 
-let bloc;
-let curseur;
-let changer;
-let demandes;
+let page;
+let clavier;
+let adresse;
 
-async function charger(fichiers) {
-  demandes = [];
-  vi.stubGlobal('fetch', async (url) => {
-    demandes.push(url);
-    return url in fichiers ? reponse(fichiers[url]) : reponse('', false);
-  });
+const el = (id) => (page[id] ??= fauxElement());
+const attendre = () => new Promise((fini) => setTimeout(fini));
+
+async function charger(fichiers, hash = '') {
+  vi.stubGlobal('fetch', async (url) => (url in fichiers ? reponse(fichiers[url]) : reponse('', false)));
+  vi.stubGlobal('location', { hash });
   vi.resetModules();
   await import('../../public/artical-handler.js');
 }
 
 beforeEach(() => {
-  bloc = { innerHTML: '' };
-  curseur = { max: 0, value: 0, addEventListener: (_, ecouteur) => { changer = ecouteur; } };
-  vi.stubGlobal('document', { querySelector: () => bloc, getElementById: () => curseur });
+  page = {};
+  vi.stubGlobal('document', {
+    getElementById: el,
+    createElement: () => fauxElement(),
+    addEventListener: (_, ecouteur) => { clavier = ecouteur; },
+  });
+  vi.stubGlobal('history', { replaceState: (_, __, url) => { adresse = url; } });
   vi.stubGlobal('marked', { parse: (texte) => `<p>${texte}</p>` });
   vi.stubGlobal('DOMPurify', { sanitize: (html) => html.replaceAll('<script>', '') });
-  vi.spyOn(console, 'log').mockImplementation(() => {});
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
-const SITE = {
-  './resource/master.json': INDEX,
-  './resource/2007-a.md': 'premier ![image](a.png)',
-  './resource/2009-b.md': 'second <script>',
-};
-
-describe('affichage des articles', () => {
-  it("lit l'index dans resource/ et affiche le premier article", async () => {
+describe('frise des inventions', () => {
+  it('commence par la plus ancienne et ignore la page secrète', async () => {
     await charger(SITE);
 
-    expect(demandes).toEqual(['./resource/master.json', './resource/2007-a.md']);
-    expect(bloc.innerHTML).toBe('<p>premier ![image](./resource/a.png)</p>');
+    expect(el('article').innerHTML).toBe('<p>premier ![image](./resource/a.png)</p>');
+    expect(el('annee').textContent).toBe('2007');
+    expect(el('position').textContent).toBe('1 / 3');
+    expect([el('debut').textContent, el('fin').textContent]).toEqual(['2007', '2031']);
+    expect(el('year_slider').max).toBe(2);
+    expect(adresse).toBe('#a');
   });
 
-  it('règle le curseur sur le nombre d’articles', async () => {
-    await charger(SITE);
+  it("ouvre l'article demandé dans l'adresse", async () => {
+    await charger(SITE, '#c');
 
-    expect(curseur.max).toBe(1);
+    expect(el('annee').textContent).toBe('2031');
   });
 
-  it("change d'article avec le curseur et nettoie le HTML", async () => {
+  it('suit le curseur et nettoie le HTML', async () => {
     await charger(SITE);
-    curseur.value = 1;
+    el('year_slider').value = '1';
 
-    await changer();
+    await el('year_slider').declencher('input');
 
-    expect(bloc.innerHTML).toBe('<p>second </p>');
+    expect(el('article').innerHTML).toBe('<p>second </p>');
+  });
+
+  it('boucle avec les boutons', async () => {
+    await charger(SITE);
+
+    await el('avant').declencher('click');
+    expect(el('annee').textContent).toBe('2031');
+
+    await el('apres').declencher('click');
+    expect(el('annee').textContent).toBe('2007');
+  });
+
+  it('change toujours d’invention au hasard', async () => {
+    await charger(SITE);
+    for (let i = 0; i < 20; i++) {
+      const avant = el('position').textContent;
+      await el('hasard').declencher('click');
+      expect(el('position').textContent).not.toBe(avant);
+    }
+  });
+
+  it('obéit aux flèches du clavier, sauf sur le curseur', async () => {
+    await charger(SITE);
+
+    clavier({ key: 'ArrowRight', target: {} });
+    await attendre();
+    expect(el('annee').textContent).toBe('2009');
+
+    clavier({ key: 'ArrowLeft', target: {} });
+    await attendre();
+    clavier({ key: 'ArrowRight', target: el('year_slider') });
+    await attendre();
+    expect(el('annee').textContent).toBe('2007');
+  });
+
+  it('propose les inventions qui partagent un mot-clé', async () => {
+    await charger(SITE);
+    const [, voisin] = el('voir_aussi').enfants;
+
+    expect(el('etiquettes').enfants.map((e) => e.textContent)).toEqual(['#ia', '#web']);
+    expect(voisin.textContent).toBe('B (2009)');
+    await voisin.declencher('click');
+    expect(el('annee').textContent).toBe('2009');
   });
 
   it('signale un article introuvable', async () => {
     await charger({ './resource/master.json': INDEX });
 
-    expect(bloc.innerHTML).toContain('Article introuvable');
+    expect(el('article').innerHTML).toContain('Article introuvable');
   });
 
   it('ne plante pas sans index', async () => {
     await charger({});
 
-    expect(curseur.max).toBe(0);
+    expect(el('article').textContent).toContain('vide');
+    await el('hasard').declencher('click');
   });
 });
