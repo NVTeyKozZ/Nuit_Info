@@ -1,6 +1,6 @@
 async function loadMaster() {
     try {
-        const response = await fetch('./master.json');
+        const response = await fetch('./resource/master.json');
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -50,11 +50,11 @@ async function loadMarkdown(name) {
 }
 
 async function convertMarkdownToHtml(articleName) {
-    let markdown = await loadMarkdown(articleName)
+    let markdown = await loadMarkdown(articleName) ?? "# Article introuvable"
     markdown = markdown.replaceAll("![image](", "![image](./resource/")
 
-    const html = marked.parse(markdown)
-    console.log(html)
+    // Le HTML issu d'un article est nettoyé : il ne doit pas pouvoir exécuter de script.
+    const html = DOMPurify.sanitize(marked.parse(markdown))
 
     return html;
 }
@@ -70,8 +70,11 @@ async function changeArticle(articles, i) {
     block.innerHTML = html;
 }
 
-const articles = await loadMaster();
+const articles = await loadMaster() ?? {};
 const slider = document.getElementById("year_slider")
+// Le curseur couvre exactement les articles de l'index.
+slider.max = Math.max(Object.keys(articles).length - 1, 0)
+slider.value = 0
 
 await changeArticle(articles, 0)
 
