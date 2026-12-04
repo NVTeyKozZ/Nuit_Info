@@ -344,7 +344,7 @@ describe('frise des inventions', () => {
     expect(el('speciale').hidden).toBe(false);
   });
 
-  it('rencontre la carte en avançant, la retourne, puis ouvre la porte', async () => {
+  it("rencontre la carte en avançant, la retourne, et l'easter egg s'affiche dedans", async () => {
     await charger(AVEC_CARTES);
 
     await el('apres').declencher('click');
@@ -352,11 +352,12 @@ describe('frise des inventions', () => {
     expect(el('position').textContent).toBe('★ 2 / 5');
     expect(carte()[0].textContent).toBe('🃏 Carte spéciale : Cave');
 
-    carte()[2].declencher('click');
-    expect(carte()[1].textContent).toBe('Il fait noir.');
-    expect(carte()[2].href).toBe('http://x/');
-
     await carte()[2].declencher('click');
+
+    const [, description, vue, secours] = carte();
+    expect(description.textContent).toBe('Il fait noir.');
+    expect([vue.src, vue.title, vue.className]).toEqual(['http://x/', 'Cave', 'porte-ouverte']);
+    expect(secours.enfants[0].href).toBe('http://x/');
     expect(stockage.get('portes')).toBe('["Cave"]');
   });
 
@@ -368,15 +369,15 @@ describe('frise des inventions', () => {
     };
 
     expect([await sauter(), await sauter(), await sauter()]).toEqual(['2008', '2040', '2008']);
-    carte()[2].declencher('click');
-    expect(carte()[2].textContent).toBe('🚪 Entrer : Cave');
+    await carte()[2].declencher('click');
+    expect(carte()[2].title).toBe('Cave');
   });
 
   it("ouvre une carte demandée dans l'adresse, même sans description", async () => {
     await charger(AVEC_CARTES, `#${encodeURIComponent('porte:Grenier')}`);
 
     expect(el('annee').textContent).toBe('2040');
-    carte()[2].declencher('click');
+    await carte()[2].declencher('click');
     expect(carte()[1].textContent).toBe('');
   });
 
