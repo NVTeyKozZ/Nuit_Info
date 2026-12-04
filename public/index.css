@@ -100,3 +100,133 @@ h1 {
 	width: 100%;
 	margin-bottom: 8px;
 }
+
+main {
+	flex: 1;
+	position: relative;
+	width: min(780px, 100% - 32px);
+	margin: 18px auto;
+}
+
+.annee {
+	position: absolute;
+	top: -18px;
+	left: -8px;
+	margin: 0;
+	padding: 4px 16px;
+	font-weight: bold;
+	font-size: 1.5rem;
+	background: var(--flamme);
+	border: 2px solid var(--encre);
+	border-radius: 8px;
+	transform: rotate(-5deg);
+}
+
+article {
+	min-height: 260px;
+	padding: 38px clamp(18px, 5vw, 48px) 26px;
+	line-height: 1.65;
+	background: var(--papier);
+	border: 2px solid var(--encre);
+	border-radius: 15px;
+	box-shadow: var(--ombre);
+	overflow-wrap: anywhere;
+}
+
+article.tourne {
+	animation: page 0.35s ease-out;
+}
+
+@keyframes page {
+	from {
+		opacity: 0;
+		transform: translateX(30px) rotate(1deg);
+	}
+}
+
+article h1 {
+	border-bottom: 4px solid var(--soleil);
+	padding-bottom: 6px;
+}
+
+article img {
+	display: block;
+	max-width: min(100%, 230px);
+	margin: 18px auto;
+	border: 2px solid var(--encre);
+	border-radius: 10px;
+}
+
+.etiquettes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 20px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.etiquettes li {
+	padding: 3px 12px;
+	background: var(--soleil);
+	border: 2px solid var(--encre);
+	border-radius: 20px;
+}
+
+.voir_aussi {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-top: 16px;
+}
+
+.year_selector {
+	position: sticky;
+	bottom: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	padding: 14px 20px;
+	background: var(--papier);
+	border-top: 2px solid var(--encre);
+}
+
+.frise {
+	flex: 1;
+	min-width: 180px;
+	max-width: 620px;
+}
+
+#year_slider {
+	width: 100%;
+	accent-color: var(--flamme);
+	cursor: grab;
+}
+
+.bornes {
+	display: flex;
+	justify-content: space-between;
+	margin: 0;
+	font-size: 0.85rem;
+}
+
+dialog {
+	width: min(440px, 100% - 32px);
+	background: var(--papier);
+	border: 2px solid var(--encre);
+	border-radius: 15px;
+	box-shadow: var(--ombre);
+}
+
+dialog::backdrop {
+	background: rgba(27, 27, 31, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	article.tourne {
+		animation: none;
+	}
+}
