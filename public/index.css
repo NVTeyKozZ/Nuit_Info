@@ -282,3 +282,17 @@ dialog::backdrop {
 	background: var(--soleil);
 	border-radius: 20px;
 }
+
+.resultats .carte {
+	max-width: 320px;
+	padding: 12px;
+	background: var(--papier);
+	border: 2px solid var(--encre);
+	border-radius: 12px;
+	box-shadow: var(--ombre);
+}
+
+.carte p {
+	margin: 8px 0 0;
+	font-weight: normal;
+}

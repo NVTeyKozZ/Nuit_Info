@@ -93,28 +93,59 @@ function trouverPassages(mot) {
     return passages.filter((passage) => (passage.tags ?? []).some((tag) => simplifier(tag) === mot));
 }
 
-function chercher(saisie) {
+// Une porte n'est proposée que si le serveur derrière elle répond.
+async function serveurActif(adresse) {
+    try {
+        // « no-cors » : on veut seulement savoir si quelqu'un répond, pas lire la réponse.
+        await fetch(adresse, { mode: "no-cors", cache: "no-store", signal: AbortSignal.timeout(2000) });
+        return true;
+    }
+    catch {
+        return false;
+    }
+}
+
+function cartePassage(passage) {
+    const lien = creer("a", `🚪 Passage secret : ${passage.titre}`);
+    lien.href = passage.url;
+    lien.target = "_blank";
+    lien.rel = "noopener";
+    const carte = creer("li", "");
+    carte.className = "carte";
+    carte.replaceChildren(lien, creer("p", passage.description ?? ""));
+    return carte;
+}
+
+function montrerResultats(lignes) {
+    element("resultats").replaceChildren(...(lignes.length ? lignes : [creer("li", "Rien sous ce mot-clé.")]));
+}
+
+let rechercheEnCours = 0;
+
+async function chercher(saisie) {
+    const numero = ++rechercheEnCours;
     const mot = simplifier(saisie);
     if (!mot) {
         element("resultats").replaceChildren();
         return;
     }
-    const trouves = noms.filter((nom) => (articles[nom].tags ?? []).some((tag) => simplifier(tag).startsWith(mot)));
-    const lignes = trouves.map((nom) => {
-        const ligne = creer("li", "");
-        ligne.replaceChildren(boutonArticle(nom));
-        return ligne;
-    });
-    for (const passage of trouverPassages(mot)) {
-        const lien = creer("a", `🚪 Passage secret : ${passage.titre}`);
-        lien.href = passage.url;
-        lien.target = "_blank";
-        lien.rel = "noopener";
-        const ligne = creer("li", "");
-        ligne.replaceChildren(lien);
-        lignes.push(ligne);
+    const lignes = noms
+        .filter((nom) => (articles[nom].tags ?? []).some((tag) => simplifier(tag).startsWith(mot)))
+        .map((nom) => {
+            const ligne = creer("li", "");
+            ligne.replaceChildren(boutonArticle(nom));
+            return ligne;
+        });
+    const portes = trouverPassages(mot);
+    if (portes.length === 0) {
+        montrerResultats(lignes);
+        return;
     }
-    element("resultats").replaceChildren(...(lignes.length ? lignes : [creer("li", "Rien sous ce mot-clé.")]));
+    element("resultats").replaceChildren(...lignes);
+    const actives = await Promise.all(portes.map((porte) => serveurActif(porte.url)));
+    // La saisie a pu changer pendant qu'on frappait à la porte.
+    if (numero !== rechercheEnCours) return;
+    montrerResultats([...lignes, ...portes.filter((_, i) => actives[i]).map(cartePassage)]);
 }
 
 function montrerEtiquettes(nom) {
@@ -123,9 +154,9 @@ function montrerEtiquettes(nom) {
         // Cliquer sur un mot-clé lance la recherche.
         const bouton = creer("button", `#${tag}`);
         bouton.type = "button";
-        bouton.addEventListener("click", () => {
+        bouton.addEventListener("click", async () => {
             element("recherche").value = tag;
-            chercher(tag);
+            await chercher(tag);
         });
         const ligne = creer("li", "");
         ligne.replaceChildren(bouton);
@@ -178,11 +209,11 @@ element("hasard").addEventListener("click", () => {
     const saut = 1 + Math.floor(Math.random() * Math.max(noms.length - 1, 1));
     return afficher(courant + saut);
 });
-document.addEventListener("keydown", (e) => {
+document.addEventListener("keydown", async (e) => {
     // Dans le curseur ou la recherche, les flèches gardent leur rôle habituel.
     if (e.target === slider || e.target === element("recherche")) return;
-    if (e.key === "ArrowLeft") afficher(courant - 1);
-    if (e.key === "ArrowRight") afficher(courant + 1);
+    if (e.key === "ArrowLeft") await afficher(courant - 1);
+    if (e.key === "ArrowRight") await afficher(courant + 1);
 });
 
 // Un lien avec #nom-de-l-article ouvre directement le bon.
