@@ -308,3 +308,12 @@ dialog::backdrop {
 .carnet[hidden] {
 	display: none;
 }
+
+.carnet a {
+	color: var(--encre);
+	font-weight: bold;
+}
+
+.carnet li p {
+	margin: 2px 0 8px;
+}

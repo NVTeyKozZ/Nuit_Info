@@ -24,12 +24,12 @@ let adresse;
 const el = (id) => (page[id] ??= fauxElement());
 const attendre = () => new Promise((fini) => setTimeout(fini));
 
-async function charger(fichiers, hash = '') {
+async function charger(fichiers, hash = '', hostname = '') {
   vi.stubGlobal('fetch', async (url) => {
     if (url.startsWith('http://eteint')) throw new TypeError('personne ne répond');
     return url in fichiers ? reponse(fichiers[url]) : reponse('', false);
   });
-  vi.stubGlobal('location', { hash });
+  vi.stubGlobal('location', { hash, hostname });
   vi.resetModules();
   await import('../../public/artical-handler.js');
 }
@@ -202,9 +202,11 @@ describe('frise des inventions', () => {
   };
   const ouvrir = async (mot) => {
     await chercherEtAttendre(mot);
-    el('resultats').enfants[0].enfants[0].declencher('click');
+    await el('resultats').enfants[0].enfants[0].declencher('click');
   };
-  const carnet = () => el('indices').enfants.map((l) => l.textContent);
+  // Une ligne du carnet : la porte et son indice (le trophée n'a que du texte).
+  const carnet = () => el('indices').enfants.map((l) => l.enfants.map((e) => e.textContent).join(' | ') || l.textContent);
+  const lienDuCarnet = (i) => el('indices').enfants[i].enfants[0];
 
   it('note les portes ouvertes et donne leurs indices', async () => {
     await charger(DEUX_PORTES);
@@ -214,7 +216,7 @@ describe('frise des inventions', () => {
 
     expect(el('carnet').hidden).toBe(false);
     expect(el('compte').textContent).toBe('1 / 2 portes ouvertes');
-    expect(carnet()).toEqual(['Cave : montez']);
+    expect(carnet()).toEqual(['🚪 Cave | montez']);
     expect(stockage.get('portes')).toBe('["Cave"]');
   });
 
@@ -223,11 +225,94 @@ describe('frise des inventions', () => {
     await charger(DEUX_PORTES);
 
     await ouvrir('grenier');
-    expect(carnet()).toEqual(['Cave : montez', 'Grenier : aucun indice ici.', expect.stringContaining('Toutes les portes')]);
+    expect(carnet()).toEqual(['🚪 Cave | montez', '🚪 Grenier | Aucun indice ici.', expect.stringContaining('Toutes les portes')]);
+    expect(el('restantes').textContent).toBe('');
 
-    el('oublier').declencher('click');
+    await el('oublier').declencher('click');
     expect(el('carnet').hidden).toBe(true);
     expect(stockage.get('portes')).toBe('[]');
+  });
+
+  const PORTES_VARIEES = {
+    ...SITE,
+    './resource/passages.json': [
+      { titre: 'Cave', url: 'http://x/', tags: ['cave'], indice: 'montez' },
+      { titre: 'Puits', url: 'http://eteint/', tags: ['puits'], indice: 'creusez' },
+      { titre: 'Grenier', url: 'http://x/', tags: ['grenier'] },
+      { titre: 'Tour', url: 'http://x/', tags: ['tour'] },
+      { titre: 'Douve', url: 'http://eteint/', tags: ['douve'] },
+    ],
+    'http://x/': '',
+  };
+
+  it('fait des portes déjà ouvertes des liens, seulement si leur serveur répond', async () => {
+    stockage.set('portes', '["Cave","Puits"]');
+    await charger(PORTES_VARIEES);
+
+    expect(el('carnet').hidden).toBe(false);
+    expect(carnet()).toEqual(['🚪 Cave | montez', 'Puits (porte fermée pour le moment) | creusez']);
+    expect(lienDuCarnet(0)).toMatchObject({ href: 'http://x/', target: '_blank', rel: 'noopener' });
+    expect(lienDuCarnet(1).href).toBeUndefined();
+  });
+
+  it('compte les portes actives à découvrir sans les nommer', async () => {
+    stockage.set('portes', '["Cave"]');
+    await charger(PORTES_VARIEES);
+
+    expect(el('restantes').textContent).toBe('2 portes actives à découvrir.');
+    expect(carnet()).toEqual(['🚪 Cave | montez']);
+
+    await ouvrir('grenier');
+    expect(el('restantes').textContent).toBe('1 porte active à découvrir.');
+  });
+
+  it('ne frappe à aucune porte tant que le carnet est vide', async () => {
+    await charger(PORTES_VARIEES);
+    const appels = vi.spyOn(globalThis, 'fetch');
+
+    await el('oublier').declencher('click');
+
+    expect(appels).not.toHaveBeenCalled();
+    expect(el('restantes').textContent).toBe('');
+  });
+
+  it('affiche la frise sans attendre les portes, et oublie leur réponse après un effacement', async () => {
+    stockage.set('portes', '["Cave"]');
+    let repondre;
+    const attente = new Promise((fini) => { repondre = fini; });
+    vi.stubGlobal('location', { hash: '' });
+    vi.stubGlobal('fetch', async (url) => {
+      if (url === 'http://x/') await attente;
+      return url in PORTES_VARIEES ? reponse(PORTES_VARIEES[url]) : reponse('', false);
+    });
+    vi.resetModules();
+    const chargement = import('../../public/artical-handler.js');
+    await vi.waitFor(() => expect(el('annee').textContent).toBe('2007'));
+    expect(carnet()).toEqual(['Cave (on frappe…) | montez']);
+
+    const effacement = el('oublier').declencher('click');
+    repondre();
+    await Promise.all([chargement, effacement]);
+
+    expect(el('carnet').hidden).toBe(true);
+    expect(carnet()).toEqual([]);
+  });
+
+  it('cherche les portes « localhost » sur la machine qui sert la frise', async () => {
+    stockage.set('portes', '["Cave","Ailleurs"]');
+    await charger({
+      ...SITE,
+      './resource/passages.json': [
+        { titre: 'Cave', url: 'http://localhost:8043/', tags: ['cave'] },
+        { titre: 'Ailleurs', url: 'http://localhost.exemple/', tags: ['ailleurs'] },
+        { titre: 'Muet' },
+      ],
+      'http://frise.exemple:8043/': '',
+      'http://localhost.exemple/': '',
+    }, '', 'frise.exemple');
+
+    expect(lienDuCarnet(0).href).toBe('http://frise.exemple:8043/');
+    expect(lienDuCarnet(1).href).toBe('http://localhost.exemple/');
   });
 
   it('se passe de stockage quand le navigateur le refuse', async () => {
