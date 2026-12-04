@@ -301,7 +301,7 @@
                     .filter((entry) => entry.transferSize > 100000)
                     .sort((a, b) => b.transferSize - a.transferSize)
                     .map((entry) => ({
-                        file: entry.name.replace(/.*\//, ''),
+                        file: entry.name.slice(entry.name.lastIndexOf('/') + 1),
                         'wire kB': Math.round(entry.transferSize / 1000),
                         ms: Math.round(entry.duration),
                     }));
