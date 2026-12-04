@@ -8,7 +8,7 @@ projet. Apprendre le JSON, le HTML, les tests unitaires, l'intégration et autre
 de prompter Claude avec le soutien des autres et des idées folles. Je connais de nombreux domaines, dont le bas
 niveau. D'où la raison d'un site bare metal. Cependant, la fatigue m'atteint, le moral descend. Et Toyota nous
 détruit moralement. Nous sommes à bout. Bien que nous nous accrochions. Vous pouvez remonter au commit
-[`3853a40`](https://git.unistra.fr/nuitinfol1l3/thesite/-/commit/3853a40) où nous n'étions pas encore en train
+[`3853a40`](https://github.com/NVTeyKozZ/Nuit_Info/commit/3853a40) où nous n'étions pas encore en train
 de brute-forcer avec l'IA un site web. Ce site web ne sera pas parachevé, mais au moins achevé.
 
 ## Lancer (une seule commande)
@@ -16,8 +16,8 @@ de brute-forcer avec l'IA un site web. Ce site web ne sera pas parachevé, mais 
 Il faut [Docker](https://docs.docker.com/engine/install/) avec Compose, Internet, environ **8 Go de mémoire**
 et 15 Go de disque.
 
-    git clone https://git.unistra.fr/nuitinfol1l3/thesite.git
-    cd thesite
+    git clone https://github.com/NVTeyKozZ/Nuit_Info.git
+    cd Nuit_Info
     docker compose up --build -d
 
 La première construction est longue (téléchargements, dont un modèle d'IA de 1 Go).
