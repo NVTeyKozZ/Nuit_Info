@@ -1,4 +1,7 @@
 import json
+import runpy
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -103,3 +106,13 @@ def test_json_invalide_arrete_la_generation(tmp_path):
 
     with pytest.raises(json.JSONDecodeError):
         generer(tmp_path)
+
+
+def test_lancement_direct_sur_un_dossier_donne(tmp_path, monkeypatch):
+    ecrire(tmp_path, "a", {"titre": "A"}, "# A")
+    script = Path(__file__).resolve().parents[1] / "gen.py"
+    monkeypatch.setattr(sys, "argv", [str(script), str(tmp_path)])
+
+    runpy.run_path(str(script), run_name="__main__")
+
+    assert "a" in index(tmp_path)

@@ -1,6 +1,7 @@
 import json
 import os
 import shutil
+import sys
 from pathlib import Path
 
 
@@ -47,4 +48,6 @@ def generer(base: Path) -> None:
 
 
 if __name__ == "__main__":
-    generer(Path(__file__).resolve().parent)
+    # Sans argument, le dossier du script ; sinon le dossier du site donné.
+    dossier = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
+    generer(dossier.resolve())
