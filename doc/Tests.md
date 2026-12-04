@@ -3,7 +3,7 @@
 | Suite | Commande | Tests | Comptée par la pipeline |
 |---|---|---|---|
 | Python (`tests/`) | `pip install -r requirements.txt` puis `pytest --cov=gen --cov-branch` | 14 (couverture 100 %) | oui |
-| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 36 | oui |
+| JavaScript (`tests/js/`) | `npm install` puis `npm test` | 39 | oui |
 | C# (`easteregg/casino/Casino.Tests`) | `dotnet test easteregg/casino/Casino.Tests` | 46 | non (C# non pris en charge) |
 
 ## Faits
@@ -33,6 +33,8 @@
 - mots-clés et inventions voisines ; HTML nettoyé
 - article ou index absent toléré ; menu et fenêtres
 - recherche par mot-clé, passages secrets proposés seulement si leur serveur répond, licences
+
+- carnet des portes : indices, victoire, effacement, stockage refusé
 
 ### Casino, côté navigateur
 - fenêtre de reconnexion Blazor : états, reprise, rechargement, serveur injoignable

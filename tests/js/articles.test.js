@@ -17,6 +17,7 @@ const SITE = {
 const reponse = (corps, ok = true) => ({ ok, status: ok ? 200 : 404, json: async () => corps, text: async () => corps });
 
 let page;
+let stockage;
 let clavier;
 let adresse;
 
@@ -35,6 +36,8 @@ async function charger(fichiers, hash = '') {
 
 beforeEach(() => {
   page = {};
+  stockage = new Map();
+  vi.stubGlobal('localStorage', { getItem: (c) => stockage.get(c) ?? null, setItem: (c, v) => stockage.set(c, v) });
   vi.stubGlobal('document', {
     getElementById: el,
     createElement: () => fauxElement(),
@@ -187,6 +190,54 @@ describe('frise des inventions', () => {
     await lente;
 
     expect(resultats()).toEqual(['A (2007)']);
+  });
+
+  const DEUX_PORTES = {
+    ...SITE,
+    './resource/passages.json': [
+      { titre: 'Cave', url: 'http://x/', tags: ['cave'], indice: 'montez' },
+      { titre: 'Grenier', url: 'http://x/', tags: ['grenier'] },
+    ],
+    'http://x/': '',
+  };
+  const ouvrir = async (mot) => {
+    await chercherEtAttendre(mot);
+    el('resultats').enfants[0].enfants[0].declencher('click');
+  };
+  const carnet = () => el('indices').enfants.map((l) => l.textContent);
+
+  it('note les portes ouvertes et donne leurs indices', async () => {
+    await charger(DEUX_PORTES);
+    expect(el('carnet').hidden).toBe(true);
+
+    await ouvrir('cave');
+
+    expect(el('carnet').hidden).toBe(false);
+    expect(el('compte').textContent).toBe('1 / 2 portes ouvertes');
+    expect(carnet()).toEqual(['Cave : montez']);
+    expect(stockage.get('portes')).toBe('["Cave"]');
+  });
+
+  it('félicite quand toutes les portes sont ouvertes, puis peut tout oublier', async () => {
+    stockage.set('portes', '["Cave"]');
+    await charger(DEUX_PORTES);
+
+    await ouvrir('grenier');
+    expect(carnet()).toEqual(['Cave : montez', 'Grenier : aucun indice ici.', expect.stringContaining('Toutes les portes')]);
+
+    el('oublier').declencher('click');
+    expect(el('carnet').hidden).toBe(true);
+    expect(stockage.get('portes')).toBe('[]');
+  });
+
+  it('se passe de stockage quand le navigateur le refuse', async () => {
+    const refus = () => { throw new Error('interdit'); };
+    vi.stubGlobal('localStorage', { getItem: refus, setItem: refus });
+    await charger(DEUX_PORTES);
+
+    await ouvrir('cave');
+
+    expect(el('compte').textContent).toBe('1 / 2 portes ouvertes');
   });
 
   it("n'envoie pas le formulaire et laisse les flèches à la recherche", async () => {
